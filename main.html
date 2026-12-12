@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14130f">
-<title>Kelime Öğren</title>
+<title>WordLearn</title>
 <style>
 :root{--bg:#14130f;--card:#1e1d18;--bd:#35332a;--tx:#f1eee4;--mu:#9a9686;--ac:#e0b44c;--gr:#4cc38a;--rd:#ee6055;--or:#f0a23b;--der:#6cb2ff;--die:#ff7b7b;--das:#5fd35f;--fs:16px}
 [data-theme=light]{--bg:#f3f1ea;--card:#fffdf8;--bd:#dcd8c8;--tx:#23211a;--mu:#6f6b5c;--ac:#9a6b00;--gr:#23915f;--rd:#c8372d;--or:#c97a00;--der:#1565c0;--die:#d32f2f;--das:#2e7d32}
@@ -44,7 +44,7 @@ select{flex:1;min-width:0;background:var(--card);border:1px solid var(--bd);bord
 .hint{font-size:.7rem;color:var(--mu);text-align:center;margin-top:.8rem}
 .empty{padding:2.5rem 1rem;color:var(--mu)}
 .mini{font-size:.8rem;color:var(--mu);line-height:1.5}
-/* ⭐ özel kelime kartı */
+
 .card.oz{border-color:var(--ac)}
 .tq{font-size:1.35rem;line-height:1.6;margin:1.1rem 0 .4rem}
 .tq u{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;color:var(--ac);font-weight:700}
@@ -71,53 +71,93 @@ select{flex:1;min-width:0;background:var(--card);border:1px solid var(--bd);bord
 .toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--bd);padding:.6rem 1rem;border-radius:10px;font-size:.85rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:99;max-width:90vw}
 .toast.on{opacity:1}
 .del{cursor:pointer;opacity:.7;padding:0 .4rem}
-#lock{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;gap:.8rem;align-items:center;justify-content:center;z-index:100}
-#lock input{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.7rem;text-align:center;letter-spacing:.3rem;width:10rem}
-#lock .save{width:10rem;margin:0}
 #pl{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));z-index:40;display:flex;gap:.5rem;align-items:center}
 #pl .t{flex:1;min-width:0}#pl .t b{display:block;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pl .t span{font-size:.8rem;color:var(--mu)}
 #pl button{width:2.6rem;height:2.6rem;padding:0;border-radius:50%;flex:none}
+
+:root{--bg:#10131a;--card:#191e29;--bd:#2b3242;--tx:#edf0f7;--mu:#99a2b6;--ac:#8b9cff}
+[data-theme=light]{--bg:#f4f6fb;--card:#fff;--bd:#dde2ee;--tx:#1b2030;--mu:#5f687d;--ac:#4357d6}
+.seg button.on,.save,.ozn{background:var(--ac);color:var(--bg)}
+button{border-radius:12px;transition:transform .12s,border-color .2s,filter .2s}
+button:hover{border-color:var(--ac);filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ic{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.bar select{font-weight:600}
+.hl{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;font-size:.8rem;color:var(--mu)}
+.card{border-radius:24px;padding:1.5rem 1.2rem;box-shadow:0 12px 32px rgba(0,0,0,.18);animation:in .28s ease-out}
+.word{font-size:2.7rem}.mean{transition:filter .3s}
+.ans.a4{position:sticky;bottom:.5rem;background:var(--bg);padding:.4rem 0}
+.sheet{animation:up .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(hover:none){.hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tools button{width:4.2rem;height:3.6rem;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem}
+.tools span{font-size:.65rem;color:var(--mu)}
+.kutular{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.5rem}
+.kutular div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:.4rem}
+.kutular b{display:block;font-size:1.2rem;color:var(--tx)}
+.soru{text-align:center;font-size:.85rem;color:var(--mu);margin-top:1rem}
+.ans button small{margin:.2rem 0 0}
+.menu{display:flex;justify-content:space-between;width:100%;margin-bottom:.5rem;padding:1rem}
+.tools3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem}
+.tools3 button{padding:.9rem .3rem;font-size:.85rem;font-weight:600}
+.kalan{font-size:1rem;margin-top:.4rem}.kalan b{font-size:1.3rem;color:var(--ac)}
 </style>
 </head>
 <body>
-<div id="lock" style="display:none"><h2>Kelime Öğren</h2><input type="password" id="pw" placeholder="Şifre" onkeydown="if(event.key==='Enter')unlock()"><button class="save" onclick="unlock()">Giriş</button><div id="pwe" style="color:var(--rd);font-size:.8rem"></div></div>
 <div class="wrap">
   <div class="bar">
     <div class="seg" id="langSeg"><button data-l="en" onclick="setLang('en')">EN</button><button data-l="de" onclick="setLang('de')">DE</button></div>
     <select id="filter" onchange="setFilter(this.value)"></select>
-    <button onclick="openAdd()" aria-label="Kelime ekle">➕</button>
-    <button onclick="openSettings()" aria-label="Ayarlar">⚙️</button>
-    <button onclick="location.href='cevir.html'" aria-label="Reddit Oku" title="Reddit Oku">📰</button>
-    <button onclick="location.href='spotify.html'" aria-label="Spotify Oku" title="Spotify Oku">🎙️</button>
-    <button onclick="location.href='grupchat.html'" aria-label="Grup Chat" title="Grup Chat">💬</button>
+    <button onclick="openAdd()" aria-label="Add word"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button onclick="openSettings()" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg></button>
   </div>
-  <div class="stats" id="stats">Firebase'e bağlanıyor…</div>
-  <div id="main"><div class="card empty">Yükleniyor…</div></div>
-  <div class="hint">Klavye: ← İyi · ↑ Zor · → Tekrar · E Kolay (ya da 1/2/3/4) · ↓ sesi tekrar · artikel testinde 1/2/3 artikel · M grup</div>
+  <label class="hl">Explanation language<select id="hl" onchange="setHl(this.value)"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="ru">Русский</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="az">Azərbaycanca</option></select></label>
+  <div class="stats" id="stats">Connecting…</div>
+  <div id="main"><div class="card empty">Loading…</div></div>
 </div>
 <div id="modal" onclick="if(event.target===this)closeModal()"></div>
 <div class="toast" id="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getFirestore, collection, getDocs, doc, updateDoc, setDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, doc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-const PASS='654881', ORTA_UST=5, BILMIREM_ESK=2;
-const OZEL_GOSTERIM=5, OZEL_SERI=4, OZEL_AGIRLIK=3; /* 5 gösterimden sonra hâlâ eksideyse ⭐ butonu çıkar · öğrenmiş sayılmak için üst üste 4 doğru (en az 2 ayrı günde) */
-const LANGS={en:{col:'sozler',tts:'en-US',ad:'İngilizce'},de:{col:'sozler_de',tts:'de-DE',ad:'Almanca'}};
-/* Anki (SM-2) ayarları: AnkiDroid varsayılanları. Adımlar dakika, aralıklar gün. */
+const ORTA_UST=5, BILMIREM_ESK=2;
+const OZEL_GOSTERIM=5, OZEL_SERI=4, OZEL_AGIRLIK=3;
+const LANGS={en:{col:'sozler',tts:'en-US',ad:'English'},de:{col:'sozler_de',tts:'de-DE',ad:'German'}};
+
 const ANKI={LEARN:[1,10],RELEARN:[10],GRAD:1,EASYIV:4,EASE:2.5,EASYB:1.3,HARD:1.2,IVMOD:1,NEWIVL:0,MIN:1,MAX:36500,NEW_LIM:20,REV_LIM:200,AHEAD:1200,LEECH:8,MATURE:21};
 const db=getFirestore(initializeApp({
-  apiKey:"AIzaSyCo8L-ziEftkkDz8tDm0X0nKdUME4bKQNM",authDomain:"sozler-fc7c0.firebaseapp.com",
-  projectId:"sozler-fc7c0",storageBucket:"sozler-fc7c0.firebasestorage.app",
-  messagingSenderId:"234991221431",appId:"1:234991221431:web:da04cfca423a00704cab32"}));
+  apiKey:"AIzaSyCSFslU0d76yQ6LHrdFxr2DGssincjWp6U",authDomain:"learnenglishwithai-43286.firebaseapp.com",
+  projectId:"learnenglishwithai-43286",storageBucket:"learnenglishwithai-43286.firebasestorage.app",
+  messagingSenderId:"460111657255",appId:"1:460111657255:web:2ce83e7987d034bf515102"}));
 
+const ovPut=(r,f)=>{const k='ov:'+r.parent.id,o=ls(k,{});f(o,r.id);st(k,o)};
+const updateDoc=async(r,d)=>ovPut(r,(o,i)=>{o[i]={...o[i],d:{...o[i]?.d,...d}}});
+const setDoc=async(r,d)=>ovPut(r,(o,i)=>{o[i]={r:1,d}});
+const deleteDoc=async r=>ovPut(r,(o,i)=>{o[i]={x:1}});
+const writeBatch=()=>{const q=[];return{set:(r,d)=>q.push(()=>setDoc(r,d)),update:(r,d)=>q.push(()=>updateDoc(r,d)),commit:async()=>{for(const f of q)await f()}}};
+const ILK='durum adim ease aralik sonraki_tekrar son_gorulme lapse puan bes_gecme yazilmali gosterim ozel ozel_seri ozel_ilk ozel_cumleler ozel_ogrenildi sehv artikel_dogru artikel_yanlis ai3 cumle_tr'.split(' ');
+async function readWords(col){
+  const m=new Map((await getDocs(collection(db,col))).docs.map(d=>{const x={id:d.id,...d.data()};ILK.forEach(k=>delete x[k]);return[d.id,x]}));
+  for(const [id,o] of Object.entries(ls('ov:'+col,{}))){
+    if(o.x)m.delete(id);else if(o.r)m.set(id,{id,...o.d});else if(m.has(id))Object.assign(m.get(id),o.d);
+  }
+  return[...m.values()];
+}
+const H=()=>S.set.hl||'az', HN=()=>({'en':'English','zh-CN':'Simplified Chinese','ru':'Russian','es':'Spanish','pt-BR':'Brazilian Portuguese','de':'German','fr':'French','ja':'Japanese','ko':'Korean','tr':'Turkish','az':'Azerbaijani'})[H()];
+const meaning=async w=>(w.dil||'az')===H()?w.karsiligi:H()===S.lang?'Tap Dictionary for the definition':(await translate(temel(w.kelime)))||w.karsiligi;
+function setHl(v){S.set.hl=v;applySet();closeModal();if(S.words[S.lang])show()}
+function trDict(){if(H()==='en')return;[...document.querySelectorAll('#dictBody .d')].slice(0,6).forEach(el=>translate(el.textContent.slice(2),'en').then(t=>t&&el.insertAdjacentHTML('beforeend',`<div class="tr">${esc(t)}</div>`)))}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const st=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const today=()=>new Date().toISOString().slice(0,10);
-/* anahtar için ikinci depo (IndexedDB): localStorage silinse bile anahtar kaybolmaz */
+
 const idb=(()=>{try{
   const o=indexedDB.open('kv',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');
   const p=new Promise(r=>{o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)});
@@ -129,11 +169,11 @@ async function getKey(){let k=ls('gkey','');if(!k){try{k=(await idb.get('gkey'))
 const S={lang:ls('lang','en'),words:{en:null,de:null},cur:null,filter:'all',answered:false,waiting:false,xr:[],wq:'',oz:false,ozQ:null,extra:false,
   set:Object.assign({theme:'dark',font:1,srs:true,blur:true,test:false,gem:false,ozelAlis:true},ls('set',{})),dict:'',trc:{}};
 const W=()=>S.words[S.lang]||[];
-const A=()=>W().filter(w=>!w.sehv); /* hatalı işaretliler hariç */
+const A=()=>W().filter(w=>!w.sehv);
 const grup=p=>p<BILMIREM_ESK?'Bilmirem':p<ORTA_UST?'Orta':'Yaxsi';
-const GAD={Bilmirem:'Yeni / Öğrenme',Orta:'Genç',Yaxsi:'Olgun'};
+const GAD={Bilmirem:'New',Orta:'Learning',Yaxsi:'Well known'};
 
-/* ── almanca yardımcılar ── */
+
 const ART=['der','die','das'], ALL_ART=new Set(['der','die','das','ein','eine','einen','einem','einer','eines','dem','den','des','sich']);
 function temel(k){
   if(S.lang!=='de')return k;
@@ -150,17 +190,15 @@ function kelimeRenk(k){
   return 'var(--tx)';
 }
 
-/* ── Anki (SM-2) algoritması ──
-   Durumlar: new (yeni) · learn (öğrenme) · review (tekrar) · relearn (yeniden öğrenme).
-   Alanlar: durum, adim, ease, aralik (gün), sonraki_tekrar (sn), lapse. Eski kelimeler (durum yok): aralik>=1 ise review, değilse new. */
+
 const dur=w=>w.durum||((w.aralik||0)>=1?'review':'new');
-/* Anki grupları: Yeni+Öğrenme+Yeniden öğrenme = Bilmirem · Genç (aralık <21 gün) = Orta · Olgun (aralık ≥21 gün) = Yaxsi. puan bu duruma göre otomatik ayarlanır (diğer sayfalar puan'dan okuyor) */
+
 const puanOf=w=>dur(w)==='review'?((w.aralik||0)>=ANKI.MATURE?6:3):0;
 function gunBasi(){const d=new Date(Date.now()-4*3600e3);d.setHours(4,0,0,0);return d.getTime()/1000}
 function gunAd(){const d=new Date(Date.now()-4*3600e3);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function gunluk(){let g=ls('gunluk',{});if(!g||g.d!==gunAd())g={d:gunAd()};if(!g[S.lang])g[S.lang]={y:0,t:0};return g}
 function fuzz(i){if(i<3)return i;const f=i<7?.25:i<20?.15:.05,lo=Math.max(2,Math.round(i*(1-f))),hi=Math.round(i*(1+f));return lo+Math.floor(Math.random()*(hi-lo+1))}
-/* r: 1 Tekrar · 2 Zor · 3 İyi · 4 Kolay. fz=false → önizleme. Döner {u: yeni alanlar, sn: sonraki gösterime saniye} */
+
 function sched(w,r,fz){
   const now=Date.now()/1000,d=dur(w),e=w.ease||ANKI.EASE,M=ANKI.IVMOD,u={son_gorulme:now,ease:e};let sn=0;
   if(d!=='review'){
@@ -188,14 +226,14 @@ function sched(w,r,fz){
   u.ease=Math.max(1.3,Math.round((r===2?e-.15:r===4?e+.15:e)*100)/100);
   return{u,sn:n*86400};
 }
-function fmtS(s){if(s<60)return'<1dk';if(s<3600)return Math.round(s/60)+'dk';if(s<86400)return Math.round(s/3600)+'sa';const g=s/86400;if(g<30)return(Math.round(g*10)/10)+'g';if(g<365)return(Math.round(g/30*10)/10)+'ay';return(Math.round(g/365*10)/10)+'yıl'}
+function fmtS(s){const g=s/86400;return(s<3600?Math.max(1,Math.round(s/60))+' min':s<86400?Math.round(s/3600)+' h':g<30?Math.round(g)+' d':g<365?Math.round(g/30)+' mo':Math.round(g/365)+' y')}
 
-/* ── kelime seçimi ── */
+
 function havuz(){
   const f=S.filter, test=S.lang==='de'&&S.set.test;
   return W().filter(w=>{
     if(f==='sehv')return !!w.sehv;
-    if(w.sehv)return false; /* hatalı kelimeler hiçbir yerde çıkmaz */
+    if(w.sehv)return false;
     if(f==='ozel')return !!w.ozel;
     if(test&&!artikeller(w.kelime).length)return false;
     if(f==='yaz')return !!w.yazilmali;
@@ -204,7 +242,7 @@ function havuz(){
     return true;
   });
 }
-/* Anki sırası: zamanı gelen öğrenme kartları → tekrarlar → yeni kartlar (günlük limitle) → 20 dk içindeki öğrenme kartları */
+
 function sec(){
   const p=havuz(); if(!p.length)return null;
   const cur=S.cur?.id, rnd=a=>{const b=a.filter(w=>w.id!==cur),c=b.length?b:a;return c[Math.floor(Math.random()*c.length)]};
@@ -221,31 +259,30 @@ function sec(){
   return null;
 }
 
-/* ── ekran ── */
+
 function groups(){return [...new Set(W().map(w=>w.qrup).filter(q=>q&&!['Bilmirem','Orta','Yaxsi','Default'].includes(q)))].sort()}
 function buildFilter(){
   const yaz=W().filter(w=>w.yazilmali).length, oz=W().filter(w=>w.ozel&&!w.sehv).length, sh=W().filter(w=>w.sehv).length;
-  $('#filter').innerHTML=`<option value="all">Tümü</option><option value="Bilmirem">Yeni + Öğrenme</option><option value="Orta">Genç (&lt;21 gün)</option><option value="Yaxsi">Olgun (21+ gün)</option><option value="yaz">✍️ Yazılmalı (${yaz})</option><option value="ozel">⭐ Özel (${oz})</option><option value="sehv">🚫 Hatalı (${sh})</option>`+
+  $('#filter').innerHTML=`<option value="all">All words</option><option value="Bilmirem">New</option><option value="Orta">Learning</option><option value="Yaxsi">Well known</option><option value="yaz">Writing list (${yaz})</option><option value="sehv">Marked as wrong (${sh})</option>`+
     groups().map(g=>`<option value="g:${esc(g)}">🗂️ ${esc(g)}</option>`).join('');
   $('#filter').value=S.filter;
   if($('#filter').value!==S.filter){S.filter='all';$('#filter').value='all'}
 }
 function stats(){
-  const c=A(),n=Date.now()/1000,g={Bilmirem:0,Orta:0,Yaxsi:0};
-  c.forEach(w=>g[grup(w.puan||0)]++);
-  const oz=c.filter(w=>w.ozel).length;
-  const gl=gunluk()[S.lang], ny=c.filter(w=>dur(w)==='new').length, ld=c.filter(w=>{const d=dur(w);return d==='learn'||d==='relearn'}).length, rv=c.filter(w=>dur(w)==='review'&&(w.sonraki_tekrar||0)<=n).length;
-  $('#stats').innerHTML=`${LANGS[S.lang].ad} · ${c.length} kelime<br>Yeni/Öğrenme ${g.Bilmirem} · Genç ${g.Orta} · Olgun ${g.Yaxsi}`+(oz?` · ⭐ ${oz}`:'')+(S.set.srs?`<br><span style="color:var(--der)">Yeni ${Math.min(ny,Math.max(0,ANKI.NEW_LIM-gl.y))}</span> · <span style="color:var(--rd)">Öğrenme ${ld}</span> · <span style="color:var(--gr)">Tekrar ${Math.min(rv,Math.max(0,ANKI.REV_LIM-gl.t))}</span>`:'');
+  const c=A(),n=Date.now()/1000,gl=gunluk()[S.lang];
+  const ny=c.filter(w=>dur(w)==='new').length, ld=c.filter(w=>dur(w).endsWith('learn')).length, rv=c.filter(w=>dur(w)==='review'&&(w.sonraki_tekrar||0)<=n).length;
+  const kutu=(x,t)=>`<div><b>${x}</b>${t}</div>`;
+  $('#stats').innerHTML=`${LANGS[S.lang].ad}: ${c.length} words`+(S.set.srs?`<div class="kalan">Left today: <b>${Math.min(ny,Math.max(0,ANKI.NEW_LIM-gl.y))+ld+Math.min(rv,Math.max(0,ANKI.REV_LIM-gl.t))}</b></div><div class="kutular">${kutu(Math.min(ny,Math.max(0,ANKI.NEW_LIM-gl.y)),'New today')}${kutu(ld,'Learning')}${kutu(Math.min(rv,Math.max(0,ANKI.REV_LIM-gl.t)),'To review')}</div>`:'');
 }
 function applySet(){
   document.documentElement.dataset.theme=S.set.theme;
   document.documentElement.style.setProperty('--fs',[16,18,20][S.set.font-1]+'px');
   document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
-  st('set',S.set);
+  st('set',S.set);$('#hl').value=H();
 }
 const metaHtml=(w,etiket='')=>{
   const g=grup(w.puan||0), gc=g==='Yaxsi'?'var(--gr)':g==='Orta'?'var(--or)':'var(--rd)';
-  return `<div class="meta"><span>${etiket||('🗂️ '+esc(w.qrup||'Default')+(w.yazilmali?' · ✍️':''))}</span><span class="del" onclick="openEdit()" title="Düzenle / sil">✏️</span><span><b style="color:${gc}">●</b> ${GAD[g]}${dur(w)==='review'?' · '+(w.aralik||0)+'g':''}</span></div>`;
+  return `<div class="meta"><span>${etiket||(w.qrup&&w.qrup!=='Default'?'Group: '+esc(w.qrup):'')}</span><span class="del" onclick="openEdit()" title="Edit / delete">✏️</span><span><b style="color:${gc}">●</b> ${GAD[g]}</span></div>`;
 };
 function show(){
   S.answered=false;S.oz=false;S.ozQ=null;
@@ -254,12 +291,11 @@ function show(){
     S.cur=null;
     const bitti=havuz().length&&S.set.srs&&S.filter!=='sehv';
     $('#main').innerHTML=bitti
-      ?`<div class="card empty">🎉 Bugünlük bitti!<br><br><button onclick="S.extra=true;show()">Fazladan çalış</button></div>`
-      :`<div class="card empty">${W().length?'Bu filtrede kelime yok.':'Henüz kelime yok.'}<br><br><div class="row"><button onclick="openAdd()">➕ Kelime ekle</button><button onclick="openXls()">📥 Excel'den yükle</button></div></div>`;
+      ?`<div class="card empty">🎉 Done for today!<br><br>Do you want to keep studying?<br><br><button class="save" onclick="S.extra=true;show()">Yes, continue</button></div>`
+      :`<div class="card empty">${W().length?'No words in this filter.':'No words yet.'}<br><br><div class="row"><button onclick="openAdd()">➕ Add word</button><button onclick="openXls()">📥 Import from Excel</button></div></div>`;
     stats();return;
   }
   S.cur=w;
-  if(w.ozel&&!w.sehv&&S.set.ozelAlis!==false)return showOzel(w);
   showNormal(w);
 }
 function showNormal(w){
@@ -267,18 +303,16 @@ function showNormal(w){
   const test=S.lang==='de'&&S.set.test&&artikeller(w.kelime).length>0;
   S.waiting=test;
   const lb=[1,2,3,4].map(r=>fmtS(sched(w,r,false).sn));
-  const ozBtn=(w.ozel||((w.gosterim||0)>=OZEL_GOSTERIM&&(w.puan||0)<BILMIREM_ESK))?`<button id="ozb" onclick="toggleOzel()" aria-label="Özel" title="Özel kelime yap">${w.ozel?'⭐':'☆'}</button>`:'';
   $('#main').innerHTML=`
   <div class="card">
     ${metaHtml(w)}
     <div class="word" id="word" onclick="say();$('#mean').classList.remove('blur')" style="color:${kelimeRenk(w.kelime)}">${test?'❓ '+esc(temel(w.kelime)):esc(w.kelime)}</div>
     <div class="tools">
-      <button onclick="say()" aria-label="Dinle">🔊</button>
-      <button onclick="openDict()" aria-label="Sözlük">📖</button>
-      <button onclick="aiExplain()" aria-label="AI">🤖</button>
-      <button onclick="mic()" aria-label="Konuş">🎤</button>
-      <button onclick="openGroup()" aria-label="Grup">🗂️</button>
-      ${ozBtn}
+      <button onclick="say()" aria-label="Listen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6"/></svg><span>Listen</span></button>
+      <button onclick="openDict()" aria-label="Dictionary"><svg class="ic" viewBox="0 0 24 24"><path d="M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1v14"/></svg><span>Dictionary</span></button>
+      <button onclick="aiExplain()" aria-label="AI"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg><span>AI explain</span></button>
+      <button onclick="mic()" aria-label="Speak"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3"/></svg><span>Speak</span></button>
+      <button onclick="openGroup()" aria-label="Group"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg><span>Add to group</span></button>
     </div>
     <div class="art ${test?'on':''}" id="art">${ART.map(a=>`<button style="background:var(--${a})" onclick="pickArt('${a}')">${a}</button>`).join('')}</div>
     <div class="verdict" id="verdict"></div>
@@ -286,13 +320,15 @@ function showNormal(w){
     <div class="ex" id="ex"></div><div class="tr" id="tr"></div>
     <div class="spk" id="spk"></div>
   </div>
+  <div class="soru">How well did you remember this word?</div>
   <div class="ans a4">
-    <button class="r" onclick="answer(-1)"><small>${lb[0]}</small>Tekrar</button>
-    <button class="o" onclick="answer(-.5)"><small>${lb[1]}</small>Zor</button>
-    <button class="g" onclick="answer(1)"><small>${lb[2]}</small>İyi</button>
-    <button class="e" onclick="answer(2)"><small>${lb[3]}</small>Kolay</button>
+    <button class="r" onclick="answer(-1)">Again<small>${lb[0]}</small></button>
+    <button class="o" onclick="answer(-.5)">Hard<small>${lb[1]}</small></button>
+    <button class="g" onclick="answer(1)">Good<small>${lb[2]}</small></button>
+    <button class="e" onclick="answer(2)">Easy<small>${lb[3]}</small></button>
   </div>
-  <button class="skip" onclick="show()">Geç →</button>`;
+  <button class="skip" onclick="show()">Skip for now</button>`;
+  meaning(w).then(m=>{if(S.cur===w&&$('#mean'))$('#mean').textContent=m});
   stats();
   S.pendingEx=w.ornek_cumle&&w.ornek_cumle!=='Örnek yok'?w.ornek_cumle:'';
   if(!test)showExample();
@@ -309,32 +345,27 @@ function showExample(){
     return known.has(k)?`<span class="k" onclick="wordInfo(this.textContent)">${esc(t)}</span>`:`<span class="c" onclick="wordInfo(this.textContent)">${esc(t)}</span>`;
   }).join('');
   const w0=S.cur;
-  const pr=S.lang==='de'
-    ? (w0?.cumle_tr?Promise.resolve(w0.cumle_tr):deTr('s',c).then(r=>{
-        if(r&&w0){w0.cumle_tr=r;updateDoc(doc(db,LANGS.de.col,w0.id),{cumle_tr:r}).catch(()=>{})}
-        return r}))
-    : translate(c);
-  pr.then(r=>{const el=$('#tr');if(el&&S.pendingEx===c)el.textContent=r||'(çeviri alınamadı)'});
+  const pr=S.lang==='de'?deTr('s',c):translate(c);
+  pr.then(r=>{const el=$('#tr');if(el&&S.pendingEx===c)el.textContent=r||'(translation failed)'});
 }
 
-/* ── cevap ── (delay<0 → otomatik sonraki kelimeye geçme) · d: -1 Tekrar, -.5 Zor, 1 İyi, 2 Kolay */
+
 async function answer(d,delay=450){
   const w=S.cur; if(!w||S.answered)return;
   S.answered=true;
   if(S.waiting)revealArt();
   const r=d<=-1?1:d<0?2:d>=2?4:3;
   let bg=w.bes_gecme||0, yz=!!w.yazilmali;
-  if(r===1&&dur(w)==='review'&&(w.aralik||0)>=ANKI.MATURE){bg++;if(bg>=3)yz=true} /* olgun kart 3 kez unutuldu */
-  if(yz&&!w.yazilmali)toast('✍️ Yazılmalı listesine eklendi');
+  if(r===1&&dur(w)==='review'&&(w.aralik||0)>=ANKI.MATURE){bg++;if(bg>=3)yz=true}
+  if(yz&&!w.yazilmali)toast('✍️ Added to writing list');
   const upd={bes_gecme:bg,yazilmali:yz,gosterim:(w.gosterim||0)+1};
   const gl=gunluk(), dd=dur(w);
   if(dd==='new')gl[S.lang].y++; else if(dd==='review')gl[S.lang].t++;
   st('gunluk',gl);
   const su=sched(w,r,true).u; Object.assign(upd,su); upd.puan=puanOf({...w,...su});
-  if((upd.lapse||0)>=ANKI.LEECH&&!w.ozel&&!w.ozel_ogrenildi){upd.ozel=true;upd.ozel_seri=0;upd.ozel_ilk='';toast('⭐ '+ANKI.LEECH+' kez unuttun, Özel listeye alındı')}
   Object.assign(w,upd);
   $('#mean')?.classList.remove('blur');
-  updateDoc(doc(db,LANGS[S.lang].col,w.id),upd).catch(e=>toast('Kayıt hatası: '+e.message));
+  updateDoc(doc(db,LANGS[S.lang].col,w.id),upd).catch(e=>toast('Save error: '+e.message));
   if(delay>=0)setTimeout(()=>{if(S.cur===w)show()},delay);
 }
 function revealArt(){
@@ -348,115 +379,21 @@ function pickArt(a){
   const w=S.cur; if(!S.waiting||!w||S.answered)return;
   const dogru=artikeller(w.kelime), ok=dogru.includes(a);
   revealArt();
-  $('#verdict').innerHTML=ok?'<span style="color:var(--gr)">✓ Doğru!</span>':`<span style="color:var(--rd)">✗ Yanlış — doğrusu: ${dogru.join('/')}</span>`;
+  $('#verdict').innerHTML=ok?'<span style="color:var(--gr)">✓ Correct!</span>':`<span style="color:var(--rd)">✗ Wrong. Correct answer: ${dogru.join('/')}</span>`;
   const key=ok?'artikel_dogru':'artikel_yanlis'; w[key]=(w[key]||0)+1;
   updateDoc(doc(db,LANGS[S.lang].col,w.id),{[key]:w[key]}).catch(()=>{});
   answer(ok?1:-1,ok?1200:2500);
 }
 
-/* ═══════════ ⭐ ÖZEL KELİME: Türkçe cümle testi ═══════════
-   Özel kelime çıkınca Gemini, kelimenin Türkçe karşılığını içeren yeni bir Türkçe cümle yazar.
-   Karşılık kelimenin altı çizilir, 3 seçenekten doğru Almanca/İngilizce karşılığı seçilir.
-   Öğrenildi kuralı: üst üste OZEL_SERI doğru + serinin ilk doğrusu başka bir günde (yani en az 2 ayrı gün).
-   Yanlışta seri sıfırlanır. Aynı cümle tekrar gösterilmez (son 15 cümle kelimeyle birlikte saklanır). */
-const ozAd=k=>(k||'').replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();
-const ozEq=(a,b)=>a.toLowerCase()===b.toLowerCase();
-async function ozelUret(w){
-  const L=LANGS[S.lang].ad, tk=temel(w.kelime), eski=(w.ozel_cumleler||[]).slice(-3);
-  const p=`${L}: ${tk} = ${w.karsiligi}
-Bu anlamı kullanan, en fazla 10 kelimelik Türkçe bir cümle yaz.${eski.length?' Bunlara benzemesin: '+eski.join(' / '):''}
-Format (başka hiçbir şey yazma): cümle|cümledeki karşılık kelimesi`;
-  let tok=0;
-  for(let i=0;i<2;i++){
-    const r=await gem(p,80,'Türkçe yaz, Azerbaycanca değil.',.9);
-    tok+=S.tokLast||0;
-    const [c0,a0]=r.split('\n')[0].split('|'), c=(c0||'').trim(), a=(a0||'').trim();
-    const idx=c.toLocaleLowerCase('tr').indexOf(a.toLocaleLowerCase('tr'));
-    if(c&&a&&idx>=0&&!eski.includes(c))return{c,a,idx,tok};
-  }
-  throw new Error('Cümle üretilemedi ('+tok+' token)');
-}
-function ozSecenek(w){
-  const dogru=ozAd(w.kelime), art=S.lang==='de'&&artikeller(w.kelime).length>0, d=[];
-  const pool=A().filter(x=>x.id!==w.id&&!ozEq(ozAd(x.kelime),dogru)&&(S.lang!=='de'||(artikeller(x.kelime).length>0)===art)).sort(()=>Math.random()-.5);
-  for(const x of pool){const t=ozAd(x.kelime);if(!d.some(y=>ozEq(y,t)))d.push(t);if(d.length>=2)break}
-  return [dogru,...d].sort(()=>Math.random()-.5);
-}
-async function showOzel(w){
-  S.oz=true;S.answered=false;S.waiting=false;S.ozQ=null;
-  $('#main').innerHTML=`<div class="card oz">${metaHtml(w,'⭐ Özel kelime')}<div class="tq" id="tq">⏳ Cümle hazırlanıyor…</div></div><button class="skip" onclick="show()">Geç →</button>`;
-  stats();
-  let q;
-  try{q=await ozelUret(w)}catch(e){
-    if(S.cur!==w||!S.oz)return;
-    toast('Özel kart açılamadı, normal kart gösteriliyor: '+e.message);
-    return showNormal(w);
-  }
-  if(S.cur!==w||!S.oz)return;
-  const opts=ozSecenek(w); S.ozQ={q,opts,w};
-  const pre=q.c.slice(0,q.idx), mid=q.c.slice(q.idx,q.idx+q.a.length), post=q.c.slice(q.idx+q.a.length);
-  const seri=w.ozel_seri||0;
-  $('#main').innerHTML=`<div class="card oz">${metaHtml(w,'⭐ Özel kelime · seri '+seri+'/'+OZEL_SERI)}
-    <div class="tq">${esc(pre)}<u>${esc(mid)}</u>${esc(post)}</div>
-    <div class="tqq">Altı çizili kelimenin <b>${LANGS[S.lang].ad}</b> karşılığı hangisi?</div>
-    <div id="ozo">${opts.map((o,i)=>`<button class="ch" onclick="ozPick(${i})">${esc(o)}</button>`).join('')}</div>
-    <div class="verdict" id="verdict"></div>
-    <div class="ozr" id="ozr"></div>
-    <div class="mini" style="margin-top:.6rem">🤖 Bu cümle: ${q.tok} token</div>
-  </div>
-  <button class="skip" id="ozs" onclick="show()">Geç →</button>`;
-}
-function ozPick(i){
-  const Q=S.ozQ, w=S.cur;
-  if(!Q||!w||Q.w!==w||!S.oz||S.answered)return;
-  const dogru=ozAd(w.kelime), ok=ozEq(Q.opts[i],dogru);
-  document.querySelectorAll('#ozo button').forEach((b,j)=>{
-    b.disabled=true;
-    if(ozEq(Q.opts[j],dogru))b.classList.add('ok'); else if(j===i)b.classList.add('no');
-  });
-  let seri=w.ozel_seri||0, ilk=w.ozel_ilk||'', ogr=false, msg='';
-  if(ok){
-    if(!seri)ilk=today();
-    seri++;
-    if(seri>=OZEL_SERI){ if(ilk!==today())ogr=true; else msg=' · yarın da bilirsen öğrenilmiş sayılacak'; }
-  }else{seri=0;ilk=''}
-  const o={ozel_seri:seri,ozel_ilk:ilk,ozel_cumleler:[...(w.ozel_cumleler||[]),Q.q.c].slice(-15)};
-  if(ogr){o.ozel=false;o.ozel_ogrenildi=true}
-  Object.assign(w,o);
-  const v=$('#verdict');
-  if(ogr)v.innerHTML='<span style="color:var(--gr)">🎉 Bu kelimeyi öğrendin! Özel listeden çıktı</span>';
-  else if(ok)v.innerHTML=`<span style="color:var(--gr)">✓ Doğru! Seri ${Math.min(seri,OZEL_SERI)}/${OZEL_SERI}${esc(msg)}</span>`;
-  else v.innerHTML=`<span style="color:var(--rd)">✗ Yanlış — doğrusu: ${esc(dogru)} · seri sıfırlandı</span>`;
-  $('#ozr').innerHTML=`<div class="w" style="color:${kelimeRenk(w.kelime)}">${esc(w.kelime)}</div><div style="font-size:1.1rem">${esc(w.karsiligi)}</div>`+
-    (w.ornek_cumle&&w.ornek_cumle!=='Örnek yok'?`<div class="mini" style="margin-top:.4rem;font-style:italic">${esc(w.ornek_cumle)}</div>`:'')+
-    `<button class="ozn" onclick="show()">Devam →</button>`;
-  $('#ozs')?.remove();
-  say(dogru);
-  answer(ok?1:-1,-1); /* puan / SRS güncellenir, otomatik geçiş yok */
-  if(ogr)toast('🎉 Özel kelime öğrenildi');
-  updateDoc(doc(db,LANGS[S.lang].col,w.id),o).catch(e=>toast('Kayıt hatası: '+e.message));
-  if(ogr)buildFilter();
-}
-async function toggleOzel(){
-  const w=S.cur; if(!w)return;
-  w.ozel=!w.ozel;
-  if(w.ozel){w.ozel_seri=0;w.ozel_ilk='';w.ozel_ogrenildi=false}
-  try{await updateDoc(doc(db,LANGS[S.lang].col,w.id),{ozel:w.ozel,ozel_seri:w.ozel_seri||0,ozel_ilk:w.ozel_ilk||'',ozel_ogrenildi:!!w.ozel_ogrenildi})}catch(e){toast('Hata: '+e.message)}
-  buildFilter();stats();
-  if(S.oz&&!w.ozel){toast('Özelden çıkarıldı');return show()}
-  const b=$('#ozb'); if(b)b.textContent=w.ozel?'⭐':'☆';
-  toast(w.ozel?'⭐ Özel kelime oldu — sık çıkacak ve Türkçe cümle testiyle sorulacak':'Özelden çıkarıldı');
-}
 
-/* ── hatalı kelime ── */
 async function markSehv(){
   const w=S.cur; if(!w)return;
   w.sehv=!w.sehv;
-  try{await updateDoc(doc(db,LANGS[S.lang].col,w.id),{sehv:w.sehv})}catch(e){toast('Hata: '+e.message)}
-  closeModal();buildFilter();toast(w.sehv?'🚫 Hatalı listesine alındı, artık çıkmayacak':'Hatalı işareti kaldırıldı');show();
+  try{await updateDoc(doc(db,LANGS[S.lang].col,w.id),{sehv:w.sehv})}catch(e){toast('Error: '+e.message)}
+  closeModal();buildFilter();toast(w.sehv?'🚫 Marked as wrong, it will not appear again':'Mark removed');show();
 }
 
-/* ── ses ── */
+
 function say(t){
   t=t||S.cur?.kelime; if(!t||!window.speechSynthesis)return;
   speechSynthesis.cancel();
@@ -464,46 +401,37 @@ function say(t){
 }
 function mic(){
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!R)return toast('Tarayıcı konuşma tanımayı desteklemiyor (Chrome kullan)');
+  if(!R)return toast('Speech recognition is not supported (use Chrome)');
   if(!S.cur)return;
   const r=new R(); r.lang=LANGS[S.lang].tts; r.maxAlternatives=3;
   const n=s=>s.toLowerCase().replace(/[^a-zäöüß]/g,''), hedef=n(temel(S.cur.kelime));
-  $('#spk').textContent='🎤 Dinliyorum…';
+  $('#spk').textContent='🎤 Listening…';
   r.onresult=e=>{
     const alts=[...e.results[0]].map(a=>a.transcript), ok=alts.some(a=>n(a)===hedef);
-    $('#spk').innerHTML=ok?`<span style="color:var(--gr)">✓ Doğru: ${esc(alts[0])}</span>`:`<span style="color:var(--rd)">✗ Anladığım: ${esc(alts[0])}</span>`;
+    $('#spk').innerHTML=ok?`<span style="color:var(--gr)">✓ Correct: ${esc(alts[0])}</span>`:`<span style="color:var(--rd)">✗ I heard: ${esc(alts[0])}</span>`;
   };
-  r.onerror=e=>{$('#spk').textContent='Hata: '+e.error};
-  r.onend=()=>{if($('#spk')?.textContent.startsWith('🎤'))$('#spk').textContent='Ses algılanamadı'};
+  r.onerror=e=>{$('#spk').textContent='Error: '+e.error};
+  r.onend=()=>{if($('#spk')?.textContent.startsWith('🎤'))$('#spk').textContent='No speech detected'};
   r.start();
 }
 
-/* ── Almanca→Türkçe (Gemini, bağlama göre, önbellekli) ── */
-const SYS_TR='Almanca→Türkçe çevirmensin. Sadece istenen çıktıyı yaz, açıklama ekleme. Türkçe yaz (Azerbaycanca DEĞİL).';
-const kc=r=>({k:(r.match(/^K:\s*(.+)$/m)||[])[1]?.trim()||r.split('\n')[0].replace(/^K:\s*/,'').trim(),c:(r.match(/^C:\s*(.+)$/m)||[])[1]?.trim()||''});
+
 async function deTr(kind,a,b=''){
-  const c=S.trc.g||(S.trc.g=ls('trg',{})), key=kind+'|'+a+'|'+b;
-  if(c[key])return c[key];
-  const P={
-    w:b?`Almanca cümle: "${b}"\nKelime: "${a}"\nBu kelimenin BU cümlede kullanılan anlamının Türkçesi (çekimli veya ayrılabilir önekli ise cümledeki işleviyle). Sadece 1-3 kelime.`
-       :`Almanca: "${a}"\nEn yaygın Türkçe karşılığı. Sadece 1-3 kelime.`,
-    s:`Almanca cümleyi doğal Türkçeye çevir. Sadece çeviri:\n${a}`,
-    ws:`Almanca kelime: "${a}"\nÖrnek cümle: "${b}"\nTam iki satır yaz:\nK: kelimenin bu cümledeki Türkçe anlamı (1-3 kelime; cümlede kelime geçmiyorsa en yaygın anlamı)\nC: cümlenin doğal Türkçe çevirisi`
-  }[kind];
-  try{
-    const r=await gem(P,kind==='w'?80:400,SYS_TR);
-    c[key]=r; const ks=Object.keys(c); if(ks.length>1500)delete c[ks[0]];
-    st('trg',c); return r;
-  }catch(e){toast('Çeviri hatası: '+e.message);return ''}
+  if(kind==='ws')return `K: ${await deTr('w',a,b)}\nC: ${await translate(b,'de')}`;
+  if(kind==='w'&&await getKey()){
+    try{return await gem(`German word "${a}"${b?` in the sentence "${b}"`:''}. Its meaning in ${HN()}, 1-3 words only.`,80,'Output only the translation.')}catch{}
+  }
+  return translate(a,'de');
 }
 
-/* ── çeviri / sözlük ── */
-async function translate(text,lang=S.lang){
-  const key='tr_'+lang, c=S.trc[key]||(S.trc[key]=ls(key,{}));
-  if(c[text])return c[text];
+
+async function translate(text,from=S.lang){
+  const to=H(); if(from===to)return text;
+  const c=S.trc.m||(S.trc.m=ls('tr2',{})), k=from+'|'+to+'|'+text;
+  if(c[k])return c[k];
   try{
-    const j=await(await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${lang}|az`)).json();
-    if(j.responseStatus===200){c[text]=j.responseData.translatedText;st(key,c);return c[text]}
+    const j=await(await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0,450))}&langpair=${from}|${to}`)).json();
+    if(j.responseStatus==200){c[k]=j.responseData.translatedText;st('tr2',c);return c[k]}
   }catch{}
   return '';
 }
@@ -540,9 +468,9 @@ async function loadDict(k){
         if(html)break;
       }
     }
-    S.dict=html||'<div class="empty">Tanım bulunamadı.</div>';
-  }catch{S.dict='<div class="empty">Sözlük yüklenemedi.</div>'}
-  const el=$('#dictBody'); if(el&&S.cur?.kelime===k)el.innerHTML=S.dict;
+    S.dict=html||'<div class="empty">No definition found.</div>';
+  }catch{S.dict='<div class="empty">Could not load the dictionary.</div>'}
+  const el=$('#dictBody'); if(el&&S.cur?.kelime===k){el.innerHTML=S.dict;trDict()}
 }
 async function findArtikel(k){
   const t=temel(k);
@@ -558,49 +486,46 @@ async function findArtikel(k){
   return null;
 }
 
-/* ── pencereler ── */
+
 function modal(html){const m=$('#modal');m.innerHTML=`<div class="sheet">${html}</div>`;m.classList.add('on')}
 function closeModal(){$('#modal').classList.remove('on')}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 function openDict(){
   if(!S.cur)return;
-  modal(`<h3>📖 ${esc(S.cur.kelime)}<button onclick="closeModal()">✕</button></h3><div class="dict" id="dictBody">${S.dict||'<div class="empty">Yükleniyor…</div>'}</div>`);
+  modal(`<h3>📖 ${esc(S.cur.kelime)}<button onclick="closeModal()">✕</button></h3><div class="dict" id="dictBody">${S.dict||'<div class="empty">Loading…</div>'}</div>`);trDict();
 }
-function openSettings(){
+function openSettings(b){
+  S.sec=b;
   const s=S.set, chk=(k,l)=>`<div class="opt"><span>${l}</span><input type="checkbox" ${s[k]?'checked':''} onchange="setOpt('${k}',this.checked)"></div>`;
-  modal(`<h3>Ayarlar<button onclick="closeModal()">✕</button></h3>
-    <div class="opt"><span>Tema</span><div class="seg"><button class="${s.theme==='dark'?'on':''}" onclick="setOpt('theme','dark',1)">🌙</button><button class="${s.theme==='light'?'on':''}" onclick="setOpt('theme','light',1)">☀️</button></div></div>
-    <div class="opt"><span>Yazı boyutu</span><div class="seg">${[1,2,3].map(i=>`<button class="${s.font===i?'on':''}" onclick="setOpt('font',${i},1)">${i}</button>`).join('')}</div></div>
-    ${chk('srs','🔁 Anki algoritması')}${chk('ozelAlis','⭐ Özel kelime alıştırması (kapalıysa normal kart)')}${chk('blur','Anlamı gizle (dokununca açılır)')}
-    ${S.lang==='de'?chk('test','🎯 Artikel testi (1/2/3)'):''}
-    ${chk('gem','🎧 Dinlemede Gemini sesi (kota harcar)')}
-    <div class="opt"><span>Yazılmalı kelimeler</span><button onclick="openYaz()">✍️ Aç</button></div>
-    <div class="opt"><span>Yeni kelime</span><button onclick="openAdd()">➕ Ekle</button></div>
-    <div class="opt"><span>Excel'den toplu yükle</span><button onclick="openXls()">📥 Yükle</button></div>
-    <div class="opt"><span>🎧 Yolda dinle modu</span><button onclick="startListen()">▶ Başlat</button></div>
-    <div class="opt"><span>📰 Reddit Oku</span><button onclick="location.href='cevir.html'">Aç</button></div>
-    <div class="opt"><span>🎙️ Spotify Oku</span><button onclick="location.href='spotify.html'">Aç</button></div>
-    <div class="opt"><span>💬 Grup Chat</span><button onclick="location.href='grupchat.html'">Aç</button></div>
-    <div class="opt"><span>AI anahtarı (Gemini)</span><button onclick="openKey()">🔑</button></div>
-    <div class="opt"><span>Panodan çevir</span><button onclick="clipTr()">📋 Çevir</button></div>`);
+  const row=(l,t,f)=>`<div class="opt"><span>${l}</span><button onclick="${f}">${t}</button></div>`;
+  const B={
+    gorunum:['Appearance',()=>`<div class="opt"><span>Theme</span><div class="seg"><button class="${s.theme==='dark'?'on':''}" onclick="setOpt('theme','dark',1)">Dark</button><button class="${s.theme==='light'?'on':''}" onclick="setOpt('theme','light',1)">Light</button></div></div>
+      <div class="opt"><span>Text size</span><div class="seg">${['Small','Medium','Large'].map((t,i)=>`<button class="${s.font===i+1?'on':''}" onclick="setOpt('font',${i+1},1)">${t}</button>`).join('')}</div></div>`],
+    calisma:['Study',()=>chk('srs','Smart repetition')+chk('blur','Hide meaning (tap to reveal)')+(S.lang==='de'?chk('test','Article quiz (der, die, das)'):'')],
+    kelime:['My words',()=>row('New word','Add','openAdd()')+row('Import from Excel','Import','openXls()')+row('Writing list','Open','openYaz()')+row('Translate clipboard','Translate','clipTr()')],
+    ai:['AI',()=>row('Gemini key','Set up','openKey()')],
+  };
+  const tools=`<div class="tools3">${[['Reddit Reader','reddit'],['Spotify Reader','spotify'],['Writing Practice','writing_practice']].map(([t,p])=>`<button onclick="location.href='${p}.html'">${t}</button>`).join('')}</div>`;
+  modal(b?`<h3><button onclick="openSettings()">‹ Back</button>${B[b][0]}<button onclick="closeModal()">✕</button></h3>${B[b][1]()}`
+    :`<h3>Settings<button onclick="closeModal()">✕</button></h3>${tools}${Object.entries(B).map(([k,v])=>`<button class="menu" onclick="openSettings('${k}')">${v[0]}<span>›</span></button>`).join('')}`);
 }
 function setOpt(k,v,reopen){
   S.set[k]=v;applySet();
-  if(reopen)openSettings();
-  if(k==='srs'||k==='test'){if(k==='test'&&v&&!W().some(w=>artikeller(w.kelime).length)){S.set.test=false;applySet();toast('Artikelli kelime yok');return}show()}
-  else if(k==='blur'||k==='ozelAlis')show();
+  if(reopen)openSettings(S.sec);
+  if(k==='srs'||k==='test'){if(k==='test'&&v&&!W().some(w=>artikeller(w.kelime).length)){S.set.test=false;applySet();toast('No words with articles');return}show()}
+  else if(k==='blur')show();
 }
 
-/* ── kelime ekle (otomatik doldurma, Enter, "kaydet ve yenisi") ── */
+
 function openAdd(k=''){
   autoFill.k='';S.addC=null;
-  modal(`<h3>Kelime ekle · ${LANGS[S.lang].ad}<button onclick="closeModal()">✕</button></h3>
-    <label>Kelime${S.lang==='de'?' (ör. der Tisch — artikel otomatik bulunur)':''}</label>
+  modal(`<h3>Add word · ${LANGS[S.lang].ad}<button onclick="closeModal()">✕</button></h3>
+    <label>Word${S.lang==='de'?' (e.g. der Tisch, article is found automatically)':''}</label>
     <input id="aK" value="${esc(k)}" autocomplete="off" onblur="autoFill()" onkeydown="if(event.key==='Enter'){event.preventDefault();autoFill()}">
-    <label>Karşılığı (boşsa otomatik çevrilir)</label><div class="row"><input id="aM" autocomplete="off"><button onclick="addTr()">🌐</button></div>
-    <label>Örnek cümle</label><div class="row"><input id="aE" autocomplete="off"><button onclick="addEx()">🔍</button></div>
-    <button class="save" onclick="addSave()">💾 Kaydet</button>
-    <button class="save sec" onclick="addSave(true)">💾 Kaydet ve yenisini ekle</button>`);
+    <label>Meaning (auto-translated if empty)</label><div class="row"><input id="aM" autocomplete="off"><button onclick="addTr()">🌐</button></div>
+    <label>Example sentence</label><div class="row"><input id="aE" autocomplete="off"><button onclick="addEx()">🔍</button></div>
+    <button class="save" onclick="addSave()">💾 Save</button>
+    <button class="save sec" onclick="addSave(true)">💾 Save and add another</button>`);
   if(k)autoFill();else setTimeout(()=>$('#aK')?.focus(),60);
 }
 async function autoFill(){
@@ -620,7 +545,7 @@ async function addTr(){
   }else{
     tr=await translate(temel(k));
   }
-  $('#aM').value=tr; if(!tr)toast('Çeviri başarısız, kendin yaz');
+  $('#aM').value=tr; if(!tr)toast('Translation failed, type it yourself');
 }
 async function addEx(silent){
   const k=$('#aK').value.trim(); if(!k)return;
@@ -636,34 +561,33 @@ async function addEx(silent){
       if(ex){$('#aE').value=strip(ex);return}
     }
   }catch{}
-  if(!silent)toast('Örnek bulunamadı, kendin yaz');
+  if(!silent)toast('No example found, type one yourself');
 }
 async function addSave(again){
   const kelime=$('#aK').value.trim(), karsiligi=$('#aM').value.trim(), ornek=$('#aE').value.trim()||'Örnek yok';
-  if(!kelime||!karsiligi||karsiligi==='⏳')return toast('Kelime ve karşılık zorunlu');
-  const id=kelime.replace(/[\/\\]/g,'|'), data={kelime,karsiligi,ornek_cumle:ornek,puan:0,bes_gecme:0,bes_ustunde_mi:false,yazilmali:false,qrup:'Default',
+  if(!kelime||!karsiligi||karsiligi==='⏳')return toast('Word and meaning are required');
+  const id=kelime.replace(/[\/\\]/g,'|'), data={kelime,karsiligi,ornek_cumle:ornek,puan:0,bes_gecme:0,bes_ustunde_mi:false,yazilmali:false,qrup:'Default',dil:H(),
     ...(S.lang==='de'&&S.addC&&S.addC.e===ornek?{cumle_tr:S.addC.c}:{})};
-  if(W().some(w=>w.id===id)&&!confirm('Bu kelime zaten var. Üzerine yazılsın mı? (puan sıfırlanır)'))return;
+  if(W().some(w=>w.id===id)&&!confirm('This word already exists. Overwrite? (progress resets)'))return;
   try{
     await setDoc(doc(db,LANGS[S.lang].col,id),data);
     const i=W().findIndex(w=>w.id===id); if(i>=0)W()[i]={id,...data};else W().push({id,...data});
-    buildFilter();stats();toast(`'${kelime}' eklendi`);
+    buildFilter();stats();toast(`'${kelime}' added`);
     if(again)openAdd();else closeModal();
     if(!S.cur)show();
-  }catch(e){toast('Hata: '+e.message)}
+  }catch(e){toast('Error: '+e.message)}
 }
 
-/* ── düzenle / sil ── */
+
 function openEdit(){
   const w=S.cur; if(!w)return;
   S.editC=null;
   modal(`<h3>✏️ ${esc(w.kelime)}<button onclick="closeModal()">✕</button></h3>
-    <label>Karşılığı</label><div class="row"><input id="eM" value="${esc(w.karsiligi)}">${S.lang==='de'?'<button onclick="editTr()">🌐</button>':''}</div>
-    <label>Örnek cümle</label><input id="eE" value="${esc(w.ornek_cumle==='Örnek yok'?'':w.ornek_cumle||'')}">
-    <button class="save" onclick="saveEdit()">💾 Kaydet</button>
-    <button class="save sec" onclick="toggleOzel();closeModal()">${w.ozel?'☆ Özel kelimeden çıkar':'⭐ Özel kelime yap'}</button>
-    <button class="save sec" onclick="markSehv()">${w.sehv?'♻️ Hatalı işaretini kaldır':'🚫 Hatalı olarak işaretle (bir daha çıkmasın)'}</button>
-    <button class="save" style="background:var(--rd);color:#fff" onclick="closeModal();delWord()">🗑️ Kelimeyi sil</button>`);
+    <label>Meaning</label><div class="row"><input id="eM" value="${esc(w.karsiligi)}">${S.lang==='de'?'<button onclick="editTr()">🌐</button>':''}</div>
+    <label>Example sentence</label><input id="eE" value="${esc(w.ornek_cumle==='Örnek yok'?'':w.ornek_cumle||'')}">
+    <button class="save" onclick="saveEdit()">💾 Save</button>
+    <button class="save sec" onclick="markSehv()">${w.sehv?'♻️ Remove wrong mark':'🚫 Mark as wrong (never show again)'}</button>
+    <button class="save" style="background:var(--rd);color:#fff" onclick="closeModal();delWord()">🗑️ Delete word</button>`);
 }
 async function editTr(){
   const w=S.cur,e=$('#eE').value.trim(),t=temel(w.kelime);
@@ -672,60 +596,60 @@ async function editTr(){
   else $('#eM').value=await deTr('w',t);
 }
 async function saveEdit(){
-  const w=S.cur, m=$('#eM').value.trim(), e=$('#eE').value.trim()||'Örnek yok'; if(!m||m==='⏳')return toast('Karşılık boş olamaz');
+  const w=S.cur, m=$('#eM').value.trim(), e=$('#eE').value.trim()||'Örnek yok'; if(!m||m==='⏳')return toast('Meaning cannot be empty');
   const ct=(S.lang==='de'&&S.editC&&S.editC.e===e)?S.editC.c:'';
   Object.assign(w,{karsiligi:m,ornek_cumle:e,cumle_tr:ct}); w.ai3='';
   try{
     await updateDoc(doc(db,LANGS[S.lang].col,w.id),{karsiligi:m,ornek_cumle:e,ai3:'',cumle_tr:ct});
-    closeModal();toast('Kaydedildi');
+    closeModal();toast('Saved');
     const me=$('#mean'); if(me)me.textContent=m;
     S.pendingEx=e==='Örnek yok'?'':e; if(!S.waiting&&!S.oz)showExample();
-  }catch(x){toast('Hata: '+x.message)}
+  }catch(x){toast('Error: '+x.message)}
 }
 async function delWord(){
   const w=S.cur; if(!w)return;
-  if(!confirm(`'${w.kelime}' silinsin mi?`))return;
+  if(!confirm(`'${w.kelime}' will be deleted. Continue?`))return;
   try{
     await deleteDoc(doc(db,LANGS[S.lang].col,w.id));
     S.words[S.lang]=W().filter(x=>x.id!==w.id);
-    S.cur=null; buildFilter(); toast('Silindi'); show();
-  }catch(e){toast('Hata: '+e.message)}
+    S.cur=null; buildFilter(); toast('Deleted'); show();
+  }catch(e){toast('Error: '+e.message)}
 }
 
-/* ── Excel'den yükle: A=kelime, B=karşılığı, C=örnek cümle ── */
+
 function loadXlsx(){
   return window.XLSX?Promise.resolve():new Promise((ok,no)=>{
     const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-    s.onload=ok;s.onerror=()=>no(new Error('Excel kütüphanesi yüklenemedi (internet?)'));document.head.appendChild(s);
+    s.onload=ok;s.onerror=()=>no(new Error('Could not load the Excel library (check your internet)'));document.head.appendChild(s);
   });
 }
 function openXls(){
   S.xr=[];
-  modal(`<h3>📥 Excel'den yükle<button onclick="closeModal()">✕</button></h3>
-    <div class="mini">A sütunu: öğrenilecek kelime · B sütunu: çevirisi · C sütunu: örnek cümle (.xlsx, .xls, .csv). İlk sayfa okunur, başlık satırı otomatik atlanır, aynı kelimeler tekrar eklenmez.</div>
-    <label>Hangi dile eklensin?</label>
-    <select id="xL"><option value="en" ${S.lang==='en'?'selected':''}>İngilizce</option><option value="de" ${S.lang==='de'?'selected':''}>Almanca</option></select>
-    <label>Grup adı (isteğe bağlı)</label><input id="xG" placeholder="Default">
-    <label>Dosya</label><input type="file" id="xF" accept=".xlsx,.xls,.csv" onchange="xlsPick(this.files[0])">
+  modal(`<h3>📥 Import from Excel<button onclick="closeModal()">✕</button></h3>
+    <div class="mini">Column A: word · Column B: translation · Column C: example sentence (.xlsx, .xls, .csv). Only the first sheet is read, the header row is skipped, duplicates are ignored.</div>
+    <label>Add to which language?</label>
+    <select id="xL"><option value="en" ${S.lang==='en'?'selected':''}>English</option><option value="de" ${S.lang==='de'?'selected':''}>German</option></select>
+    <label>Group name (optional)</label><input id="xG" placeholder="Default">
+    <label>File</label><input type="file" id="xF" accept=".xlsx,.xls,.csv" onchange="xlsPick(this.files[0])">
     <div id="xI" class="mini" style="margin-top:.6rem"></div>
-    <button class="save" id="xB" onclick="xlsGo()" disabled>⬆️ Yükle</button>`);
+    <button class="save" id="xB" onclick="xlsGo()" disabled>⬆️ Import</button>`);
 }
 async function xlsPick(f){
-  if(!f)return; $('#xI').textContent='⏳ Okunuyor…';
+  if(!f)return; $('#xI').textContent='⏳ Reading…';
   try{
     await loadXlsx();
     const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
     const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
     const r=rows.map(x=>[String(x[0]).trim(),String(x[1]).trim(),String(x[2]).trim()]).filter(x=>x[0]&&x[1]);
     if(r.length&&/^(kelime|word|wort|almanca|ingilizce|german|english)/i.test(r[0][0]))r.shift();
-    S.xr=r; $('#xI').innerHTML=`✓ ${r.length} satır bulundu.<br>İlk satır: ${esc(r[0]?.join(' · ')||'—')}`; $('#xB').disabled=!r.length;
-  }catch(e){$('#xI').textContent='Hata: '+e.message}
+    S.xr=r; $('#xI').innerHTML=`✓ ${r.length} rows found.<br>First row: ${esc(r[0]?.join(' · ')||'—')}`; $('#xB').disabled=!r.length;
+  }catch(e){$('#xI').textContent='Error: '+e.message}
 }
 async function xlsGo(){
   const L=$('#xL').value, g=$('#xG').value.trim()||'Default', rows=S.xr; if(!rows.length)return;
   $('#xB').disabled=true;
   try{
-    if(!S.words[L])S.words[L]=(await getDocs(collection(db,LANGS[L].col))).docs.map(d=>({id:d.id,...d.data()}));
+    if(!S.words[L])S.words[L]=await readWords(LANGS[L].col);
     const have=new Set(S.words[L].map(w=>w.id)), seen=new Set(), add=[];
     for(const [k,m,e] of rows){
       const id=k.replace(/[\/\\]/g,'|');
@@ -737,35 +661,35 @@ async function xlsGo(){
       const b=writeBatch(db); add.slice(i,i+400).forEach(({id,...d})=>b.set(doc(db,LANGS[L].col,id),d)); await b.commit();
     }
     S.words[L].push(...add);
-    closeModal();toast(`${LANGS[L].ad}: ${add.length} kelime eklendi, ${rows.length-add.length} tekrar atlandı`);
+    closeModal();toast(`${LANGS[L].ad}: ${add.length} words added, ${rows.length-add.length} duplicates skipped`);
     if(L===S.lang){buildFilter();if(S.cur)stats();else show()}else setLang(L);
-  }catch(e){$('#xI').textContent='Hata: '+e.message;$('#xB').disabled=false}
+  }catch(e){$('#xI').textContent='Error: '+e.message;$('#xB').disabled=false}
 }
 
-/* ── gruplar / yazılmalı / pano ── */
+
 function openGroup(){
   const w=S.cur; if(!w)return;
   modal(`<h3>🗂️ ${esc(w.kelime)}<button onclick="closeModal()">✕</button></h3>
-    <div class="mini">Mevcut grup: ${esc(w.qrup||'Default')}</div>
-    <label>Mevcut gruplardan seç</label><select id="gS"><option value="">—</option>${groups().map(g=>`<option ${w.qrup===g?'selected':''}>${esc(g)}</option>`).join('')}</select>
-    <label>veya yeni grup adı</label><input id="gN">
-    <button class="save" onclick="saveGroup()">💾 Kaydet</button>`);
+    <div class="mini">Current group: ${esc(w.qrup||'Default')}</div>
+    <label>Choose an existing group</label><select id="gS"><option value="">—</option>${groups().map(g=>`<option ${w.qrup===g?'selected':''}>${esc(g)}</option>`).join('')}</select>
+    <label>or a new group name</label><input id="gN">
+    <button class="save" onclick="saveGroup()">💾 Save</button>`);
 }
 async function saveGroup(){
-  const w=S.cur, q=$('#gN').value.trim()||$('#gS').value; if(!q)return toast('Grup seç ya da yaz');
+  const w=S.cur, q=$('#gN').value.trim()||$('#gS').value; if(!q)return toast('Choose or type a group');
   w.qrup=q; closeModal(); buildFilter();
-  try{await updateDoc(doc(db,LANGS[S.lang].col,w.id),{qrup:q});toast(`${w.kelime} → ${q}`)}catch(e){toast('Hata: '+e.message)}
+  try{await updateDoc(doc(db,LANGS[S.lang].col,w.id),{qrup:q});toast(`${w.kelime} → ${q}`)}catch(e){toast('Error: '+e.message)}
   const m=document.querySelector('.meta span');if(m&&!S.oz)m.textContent=`🗂️ ${q}${w.yazilmali?' · ✍️':''}`;
 }
 function openYaz(){
   const l=W().filter(w=>w.yazilmali).sort((a,b)=>a.kelime.localeCompare(b.kelime));
-  modal(`<h3>✍️ Yazılmalı (${l.length})<button onclick="closeModal()">✕</button></h3>
-    <button onclick="copyYaz()" style="width:100%;margin-bottom:.5rem">📋 Tümünü kopyala</button>
-    ${l.map(w=>`<div class="li"><span>${esc(w.kelime)}</span><button onclick="unYaz('${esc(w.id)}')">✕</button></div>`).join('')||'<div class="empty">Liste boş.</div>'}`);
+  modal(`<h3>✍️ Writing list (${l.length})<button onclick="closeModal()">✕</button></h3>
+    <button onclick="copyYaz()" style="width:100%;margin-bottom:.5rem">📋 Copy all</button>
+    ${l.map(w=>`<div class="li"><span>${esc(w.kelime)}</span><button onclick="unYaz('${esc(w.id)}')">✕</button></div>`).join('')||'<div class="empty">The list is empty.</div>'}`);
 }
 function copyYaz(){
   const t=W().filter(w=>w.yazilmali).map(w=>w.kelime).sort().join('\n');
-  (navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Kopyalandı')).catch(()=>toast('Kopyalanamadı'));
+  (navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Copied')).catch(()=>toast('Could not copy'));
 }
 function unYaz(id){
   const w=W().find(x=>x.id===id); if(!w)return;
@@ -774,117 +698,121 @@ function unYaz(id){
 }
 async function clipTr(){
   let t='';try{t=(await navigator.clipboard.readText()).trim()}catch{}
-  if(!t)return toast('Pano boş veya okunamadı');
-  modal(`<h3>Pano çevirisi<button onclick="closeModal()">✕</button></h3><p>${esc(t)}</p><hr style="border-color:var(--bd);margin:.8rem 0"><p id="ct" style="color:var(--ac)">⏳</p>`);
-  const r=S.lang==='de'?await deTr('s',t):await translate(t); $('#ct').textContent=r||'Çeviri başarısız';
+  if(!t)return toast('Clipboard is empty or unreadable');
+  modal(`<h3>Clipboard translation<button onclick="closeModal()">✕</button></h3><p>${esc(t)}</p><hr style="border-color:var(--bd);margin:.8rem 0"><p id="ct" style="color:var(--ac)">⏳</p>`);
+  const r=S.lang==='de'?await deTr('s',t):await translate(t); $('#ct').textContent=r||'Translation failed';
 }
 
-/* ── Gemini anahtarı (kodda anahtar YOK; sadece bu cihazda saklanır) ── */
+
 async function openKey(){
   const k=await getKey(), u=ls('gusage',{});
   modal(`<h3>🔑 Gemini<button onclick="closeModal()">✕</button></h3>
-    <div class="mini">Kayıtlı anahtar: <b>${k?esc(k.slice(0,4)+'…'+k.slice(-4)):'yok'}</b></div>
-    <label>Yeni API anahtarı (boş bırakırsan mevcut kalır)</label><input id="gk" placeholder="AIza…" autocomplete="off">
-    <div class="mini" style="margin-top:.5rem">📊 Bugün (bu cihaz): ${u.d===today()?`${u.req} istek · ${u.tok} token`:'0 istek · 0 token'}<br>Anahtarı asla koda yazma: herkese açık sayfadaki anahtarı Google otomatik iptal eder.</div>
+    <div class="mini">AI features need your own free Gemini key. It is stored only in this browser.
+      <ol style="margin:.5rem 0 .8rem 1.2rem"><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--ac)">Google AI Studio</a> and open it.</li><li>Sign in, or create an account.</li><li>Press the <b>Create API key</b> button.</li><li>Give the key a name.</li><li>No project yet? Choose <b>Create new project</b>, then create the key.</li><li>Press <b>Copy key</b>, paste it below and save.</li></ol></div>
+    <div class="mini">Saved key: <b>${k?esc(k.slice(0,4)+'…'+k.slice(-4)):'none'}</b></div>
+    <label>New API key (leave empty to keep the current one)</label><input id="gk" placeholder="AIza…" autocomplete="off">
+    <div class="mini" style="margin-top:.5rem">📊 Today (this device): ${u.d===today()?`${u.req} requests · ${u.tok} token`:'0 requests · 0 token'}<br>Never put the key in code: Google revokes keys exposed on public pages.</div>
     <label>Model</label><input id="gm" value="${esc(ls('gmodel','')==='gemini-2.5-flash-lite'?'gemini-3.5-flash-lite':ls('gmodel','gemini-3.5-flash-lite'))}">
-    <button class="save" onclick="saveKey()">💾 Kaydet</button>
-    <button class="save sec" onclick="testKey()">🧪 Kaydet ve test et</button>`);
+    <button class="save" onclick="saveKey()">💾 Save</button>
+    <button class="save sec" onclick="testKey()">🧪 Save and test</button>`);
 }
 async function saveKey(close=true){
   const v=$('#gk').value.trim(); if(v){st('gkey',v);try{await idb.set('gkey',v)}catch{}}
   st('gmodel',$('#gm').value.trim()||'gemini-3.5-flash-lite');
-  if(close){closeModal();toast('Kaydedildi')}
+  if(close){closeModal();toast('Saved')}
 }
 async function testKey(){
-  await saveKey(false);toast('⏳ Test ediliyor…');
-  try{await gem('Reply with OK',200);toast('✓ Anahtar çalışıyor')}catch(e){toast('✗ '+e.message)}
+  await saveKey(false);toast('⏳ Testing…');
+  try{await gem('Reply with OK',200);toast('✓ The key works')}catch(e){toast('✗ '+e.message)}
 }
 async function gem(prompt,max,sys,temp){
   const key=await getKey();
-  if(!key)throw new Error('Önce ⚙️ Ayarlar → 🔑 bölümüne Gemini anahtarını gir.');
+  if(!key)throw new Error('Add your Gemini key first: Settings → AI.');
   const m=ls('gmodel',''), model=(!m||m==='gemini-2.5-flash-lite')?'gemini-3.5-flash-lite':m;
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
     method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
-    body:JSON.stringify({systemInstruction:{parts:[{text:sys||'Sen bir dil öğretmenisin. Cevabın TAMAMI Türkçe olmalı (sadece Almanca/İngilizce kelime ve örnekler orijinal dilde kalır). Never answer in English. Düz metin yaz, markdown kullanma.'}]},contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:temp??0,maxOutputTokens:max}})});
+    body:JSON.stringify({systemInstruction:{parts:[{text:sys||`You are a language teacher. Answer entirely in ${HN()} (studied words and examples stay in the original). Plain text, no markdown.`}]},contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:temp??0,maxOutputTokens:max}})});
   const j=await r.json();
   if(!r.ok)throw new Error(j.error?.message||r.status);
   const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
-  if(!t)throw new Error('Boş cevap');
+  if(!t)throw new Error('Empty response');
   try{
     const u=ls('gusage',{}), x=u.d===today()?u:{d:today(),req:0,tok:0};
     S.tokLast=j.usageMetadata?.totalTokenCount||0; x.req++; x.tok+=S.tokLast; st('gusage',x);
-    if(!sys)toast(`🤖 ${j.usageMetadata?.totalTokenCount||'?'} token · bugün ${x.req} istek`);
+    if(!sys)toast(`🤖 ${j.usageMetadata?.totalTokenCount||'?'} token · today ${x.req} istek`);
   }catch{}
   return t;
 }
 
-/* ── cümledeki kelimeye dokununca: ÖNCE ücretsiz çeviri, AI sadece butonla ── */
+
 async function wordInfo(t){
   S.wq=t.replace(/^'+|'+$/g,'');
   modal(`<h3>${esc(S.wq)}<button onclick="closeModal()">✕</button></h3>
     <div id="wiB" style="font-size:1.3rem;margin:.6rem 0 1rem">⏳</div>
-    <div class="row"><button onclick="say(S.wq)">🔊</button><button onclick="wordAI(S.wq)">🤖 AI açıkla</button><button onclick="openAdd(S.wq)">➕ Ekle</button></div>`);
+    <div class="row"><button onclick="say(S.wq)">🔊</button><button onclick="wordAI(S.wq)">🤖 AI explain</button><button onclick="openAdd(S.wq)">➕ Add</button></div>`);
   say(S.wq);
   const r=S.lang==='de'?await deTr('w',S.wq,S.pendingEx||''):await translate(S.wq.toLowerCase());
-  const el=$('#wiB'); if(el)el.textContent=r||'Çeviri alınamadı';
+  const el=$('#wiB'); if(el)el.textContent=r||'Translation failed';
 }
 async function wordAI(t){
-  const sent=S.pendingEx||'', key=`${S.lang}|${t.toLowerCase()}|${sent}`, c=ls('wai2',{}), body=()=>$('#waBody');
+  const sent=S.pendingEx||'', key=`${H()}|${S.lang}|${t.toLowerCase()}|${sent}`, c=ls('wai2',{}), body=()=>$('#waBody');
   S.wq=t;
+  if(!await getKey())return openKey();
   modal(`<h3>🤖 ${esc(t)}<button onclick="closeModal()">✕</button></h3>
     <div id="waBody" style="line-height:1.7;white-space:pre-wrap">⏳</div>
-    <button onclick="openAdd(S.wq)" style="width:100%;margin-top:.8rem">➕ Veritabanına ekle</button>`);
+    <button onclick="openAdd(S.wq)" style="width:100%;margin-top:.8rem">➕ Add to my words</button>`);
   if(c[key]){body().textContent=c[key];return}
   const de=S.lang==='de', L=de?'German':'English';
   const prompt=`${L} sentence: "${sent}"
-Explain the word "${t}" in Turkish, plain text, max 45 words: its Turkish meaning in THIS sentence; if it is an inflected form, give the base form (infinitive/singular) and why it changed (person, tense, case, plural, Partizip...)${de?'; if a noun, give article + plural':''}. Write in TURKISH.`;
+Explain the word "${t}" in ${HN()}, plain text, max 45 words: its ${HN()} meaning in THIS sentence; if it is an inflected form, give the base form (infinitive/singular) and why it changed (person, tense, case, plural, Partizip...)${de?'; if a noun, give article + plural':''}. Write in ${HN()}.`;
   try{
     const r=await gem(prompt,400);
     c[key]=r; const ks=Object.keys(c); if(ks.length>300)delete c[ks[0]];
     st('wai2',c); if(body())body().textContent=r;
-  }catch(e){if(body())body().textContent='Hata: '+e.message}
+  }catch(e){if(body())body().textContent='Error: '+e.message}
 }
 
-/* ── kelime kartı için AI açıklama ── */
+
 function renderAI(t){
   const w=S.cur, el=$('#aiBody'); if(!el||!w)return;
-  const m=t.match(/^Düzeltme:\s*(.+)$/m);
+  const m=t.match(/^Correction:\s*(.+)$/m);
   S.fix=m?m[1].trim().replace(/[.。]+$/,''):'';
   if(!m||!S.fix||S.fix.toLowerCase()===(w.karsiligi||'').toLowerCase()){el.textContent=t;return}
-  el.innerHTML=esc(t).replace(esc(m[0]),`Düzeltme: <span class="c" style="color:var(--der);text-decoration:underline dotted;cursor:pointer" onclick="fixTr()">${esc(S.fix)}</span>`);
+  el.innerHTML=esc(t).replace(esc(m[0]),`Correction: <span class="c" style="color:var(--der);text-decoration:underline dotted;cursor:pointer" onclick="fixTr()">${esc(S.fix)}</span>`);
 }
 async function fixTr(){
   const w=S.cur; if(!w||!S.fix)return;
-  if(!confirm(`Çeviri değiştirilsin mi?\n\n${w.karsiligi}  →  ${S.fix}`))return;
+  if(!confirm(`Change the translation?\n\n${w.karsiligi}  →  ${S.fix}`))return;
   w.karsiligi=S.fix;
   const m=$('#mean'); if(m)m.textContent=w.karsiligi;
-  try{await updateDoc(doc(db,LANGS[S.lang].col,w.id),{karsiligi:w.karsiligi});toast('Çeviri güncellendi')}catch(e){toast('Hata: '+e.message)}
+  try{await updateDoc(doc(db,LANGS[S.lang].col,w.id),{karsiligi:w.karsiligi});toast('Translation updated')}catch(e){toast('Error: '+e.message)}
   renderAI(w.ai3||'');
 }
 async function aiExplain(force){
   const w=S.cur; if(!w)return;
+  if(!await getKey())return openKey();
   modal(`<h3>🤖 ${esc(w.kelime)}<button onclick="closeModal()">✕</button></h3>
     <div id="aiBody" style="line-height:1.7;white-space:pre-wrap">⏳</div>
     <button onclick="aiExplain(true)" style="width:100%;margin-top:.8rem">🔄 Yenile</button>`);
-  if(w.ai3&&force!==true){renderAI(w.ai3);return}
+  if(w.ai3&&w.ai3l===H()&&force!==true){renderAI(w.ai3);return}
   const ex=w.ornek_cumle&&w.ornek_cumle!=='Örnek yok'?w.ornek_cumle:'', de=S.lang==='de', L=de?'German':'English';
   const prompt=`${L} vocabulary card. Entry: "${w.kelime}" (given TR: ${w.karsiligi}).${ex?` Example sentence: "${ex}".`:''}
-Answer in Turkish, plain text, no markdown, max 80 words. Use only these lines, skip the ones that don't apply:
-Kök: ONLY if the entry is an inflected form (conjugated verb, plural, case, comparative, participle) or its spelling differs from the dictionary form: write the base form (${de?'infinitive / nominative singular':'infinitive / singular'}) and explain WHY it looks like this (person, tense, case, plural, stem-vowel change such as a→ä, etc.)
-Düzeltme: ONLY if the given TR is wrong for this entry: the correct Turkish translation in 1-3 words, nothing else (no explanation on this line).
-Anlam: real meaning(s) of the base word${ex?', and which one is used in the sentence':''}.
-Kullanım: ${ex?'tense/structure in the sentence (Präsens, Perfekt, Präteritum, Futur, Passiv, Konjunktiv, Imperativ, separable prefix, etc.)':'-'}
-Mastar: infinitive (verbs only)
+Answer in ${HN()}, plain text, no markdown, max 80 words. Use only these lines, skip the ones that don't apply:
+Base: ONLY if the entry is an inflected form (conjugated verb, plural, case, comparative, participle) or its spelling differs from the dictionary form: write the base form (${de?'infinitive / nominative singular':'infinitive / singular'}) and explain WHY it looks like this (person, tense, case, plural, stem-vowel change such as a→ä, etc.)
+Correction: ONLY if the given TR is wrong for this entry: the correct ${HN()} translation in 1-3 words, nothing else (no explanation on this line).
+Meaning: real meaning(s) of the base word${ex?', and which one is used in the sentence':''}.
+Usage: ${ex?'tense/structure in the sentence (Präsens, Perfekt, Präteritum, Futur, Passiv, Konjunktiv, Imperativ, separable prefix, etc.)':'-'}
+Infinitive: infinitive (verbs only)
 ${de?'Perfekt: haben/sein + Partizip II (verbs only)\nArtikel: der/die/das + plural (nouns only)':''}
-Write every line in TURKISH.`;
+Keep the line labels in English; write the content in ${HN()}.`;
   try{
     const t=await gem(prompt,800);
-    w.ai3=t; renderAI(t);
-    updateDoc(doc(db,LANGS[S.lang].col,w.id),{ai3:t}).catch(()=>{});
-  }catch(e){const b=$('#aiBody');if(b)b.textContent='Hata: '+e.message}
+    w.ai3=t;w.ai3l=H(); renderAI(t);
+    updateDoc(doc(db,LANGS[S.lang].col,w.id),{ai3:t,ai3l:H()}).catch(()=>{});
+  }catch(e){const b=$('#aiBody');if(b)b.textContent='Error: '+e.message}
 }
 
-/* ── dil / filtre / yükleme ── */
+
 function setFilter(v){S.filter=v;S.extra=false;show()}
 async function setLang(l){
   S.lang=l;st('lang',l);S.filter='all';S.cur=null;S.waiting=false;S.oz=false;S.extra=false;
@@ -892,162 +820,29 @@ async function setLang(l){
   applySet();
   await load(l);
 }
-function senkron(l){ /* eski puanları Anki durumuna göre bir kerelik düzelt (diğer sayfalar da doğru gruplasın) */
+function senkron(l){
   const diff=S.words[l].filter(w=>grup(w.puan||0)!==grup(puanOf(w)));
   if(!diff.length)return;
   diff.forEach(w=>{w.puan=puanOf(w)});
-  (async()=>{try{for(let i=0;i<diff.length;i+=400){const b=writeBatch(db);diff.slice(i,i+400).forEach(w=>b.update(doc(db,LANGS[l].col,w.id),{puan:w.puan}));await b.commit()}toast(`${diff.length} kelimenin grubu Anki durumuna göre güncellendi`)}catch(e){toast('Grup güncelleme hatası: '+e.message)}})();
+  (async()=>{try{for(let i=0;i<diff.length;i+=400){const b=writeBatch(db);diff.slice(i,i+400).forEach(w=>b.update(doc(db,LANGS[l].col,w.id),{puan:w.puan}));await b.commit()}toast(`${diff.length} words regrouped`)}catch(e){toast('Group update error: '+e.message)}})();
 }
 async function load(l){
   if(!S.words[l]){
-    $('#stats').textContent=`${LANGS[l].ad} kelimeleri yükleniyor…`;
-    $('#main').innerHTML='<div class="card empty">Yükleniyor…</div>';
+    $('#stats').textContent=`${LANGS[l].ad} words loading…`;
+    $('#main').innerHTML='<div class="card empty">Loading…</div>';
     try{
-      S.words[l]=(await getDocs(collection(db,LANGS[l].col))).docs.map(d=>({id:d.id,...d.data()}));
-    }catch(e){$('#stats').textContent='Firebase hatası: '+e.message;return}
+      S.words[l]=await readWords(LANGS[l].col);
+    }catch(e){$('#stats').textContent='Firebase error: '+e.message;return}
     senkron(l);
   }
   if(S.lang!==l)return;
   buildFilter();show();
 }
 
-/* ── 🎧 Yolda dinle ──
-   K: uzun sessiz ses döngüsü → Chrome/Android bunu "müzik" sayar, bildirimde kontroller çıkar, ekran kapanınca sayfa uyumaz.
-   V: kelime ve anlam sesleri (Google ses servisi; olmazsa tarayıcı sesi). Kelime → 2 sn → anlam → 2 sn → sonraki. ── */
-const L={k:new Audio(),v:new Audio(),on:false,paused:false,list:[],i:0,seg:0,txt:[],t:null,g:null,sil:null};
-/* Gemini ses üretimi: her kelime/anlam bir kez üretilir, cihazda saklanır (sonra internetsiz de çalar) */
-const TTS_MODEL='gemini-3.1-flash-tts-preview', ttsMem=new Map();
-function wavBlob(pcm,rate=24000){
-  const n=pcm.byteLength,b=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>[...t].forEach((c,k)=>b.setUint8(o+k,c.charCodeAt(0)));
-  w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);
-  b.setUint32(24,rate,true);b.setUint32(28,rate*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,n,true);
-  new Uint8Array(b.buffer,44).set(new Uint8Array(pcm));
-  return new Blob([b],{type:'audio/wav'});
-}
-function ttsGet(text,lang,cacheOnly){
-  const key='tts|'+lang+'|'+text;
-  if(!ttsMem.has(key))ttsMem.set(key,(async()=>{
-    let buf=null;try{buf=await idb.get(key)}catch{}
-    if(!buf){
-      if(cacheOnly)throw new Error('kayıtlı ses yok');const k=await getKey(); if(!k)throw new Error('Gemini anahtarı yok (⚙️→🔑)');
-      const who={de:'German',en:'English',tr:'Turkish'}[lang];
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL}:generateContent`,{method:'POST',
-        headers:{'Content-Type':'application/json','x-goog-api-key':k},
-        body:JSON.stringify({contents:[{parts:[{text:`Say slowly and clearly in ${who}: ${text}`}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Kore'}}}}})});
-      const j=await r.json(); if(!r.ok)throw new Error(j.error?.message||r.status);
-      const b64=j.candidates?.[0]?.content?.parts?.find(x=>x.inlineData)?.inlineData?.data; if(!b64)throw new Error('ses dönmedi');
-      const bin=atob(b64),u8=new Uint8Array(bin.length);for(let q=0;q<bin.length;q++)u8[q]=bin.charCodeAt(q);
-      buf=u8.buffer;try{await idb.set(key,buf)}catch{}
-    }
-    return URL.createObjectURL(wavBlob(buf));
-  })().catch(e=>{ttsMem.delete(key);throw e}));
-  return ttsMem.get(key);
-}
-const plTexts=w=>[(w.kelime||'').replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim(),(w.karsiligi||'').replace(/[\/]/g,', ')];
-async function plPrefetch(){ /* sıradaki kelimelerin sesini önceden hazırla */
-  if(L.pf||!S.set.gem||L.noG)return;L.pf=true;
-  try{for(let d=1;d<=4&&L.on;d++){const w=L.list[(L.i+d)%L.list.length],[a,b]=plTexts(w);await ttsGet(a,S.lang);await ttsGet(b,'tr')}}catch{}
-  L.pf=false;
-}
-function silence(sec){
-  const sr=8000,n=sr*sec,b=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
-  w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);
-  b.setUint32(24,sr,true);b.setUint32(28,sr,true);b.setUint16(32,1,true);b.setUint16(34,8,true);w(36,'data');b.setUint32(40,n,true);
-  for(let i=0;i<n;i++)b.setUint8(44+i,128);
-  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
-}
-function plState(p){try{navigator.mediaSession.playbackState=p?'playing':'paused'}catch{}const b=$('#plP');if(b)b.textContent=p?'⏸':'▶'}
-function startListen(){
-  const p=havuz(); if(!p.length)return toast('Bu filtrede kelime yok');
-  closeModal(); stopListen();
-  L.list=[...p].sort(()=>Math.random()-.5); L.i=0; L.on=true; L.paused=false; L.noG=false; L.sil=L.sil||silence(12);
-  L.k.src=L.sil; L.k.loop=true; L.k.play().catch(()=>toast('Ses başlatılamadı, tekrar dene'));
-  L.v.src=L.sil; L.v.play().then(()=>L.v.pause()).catch(()=>{}); /* iOS için ses kanalını bu dokunuşta aç */
-  if(!$('#pl')){document.body.insertAdjacentHTML('beforeend',`<div id="pl"><div class="t"><b id="plW"></b><span id="plM"></span><span id="plD" style="display:block;color:var(--or);font-size:.7rem"></span></div>
-    <button onclick="plPrev()">⏮</button><button id="plP" onclick="plToggle()">⏸</button><button onclick="plNext()">⏭</button><button onclick="stopListen()">✕</button></div>`)}
-  document.body.style.paddingBottom='5rem';
-  try{const ms=navigator.mediaSession;[['play',()=>plToggle(true)],['pause',()=>plToggle(false)],['nexttrack',plNext],['previoustrack',plPrev],['stop',stopListen]].forEach(([k,f])=>{try{ms.setActionHandler(k,f)}catch{}})}catch{}
-  plLoad();
-}
-function plLoad(){
-  if(!L.on)return;
-  const w=L.list[L.i%L.list.length], wt=(w.kelime||'').replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim(), mt=(w.karsiligi||'').replace(/[\/]/g,', ');
-  L.txt=[wt,mt]; L.seg=0; plPrefetch();
-  $('#plW').textContent=w.kelime; $('#plM').textContent=w.karsiligi;
-  try{navigator.mediaSession.metadata=new MediaMetadata({title:w.kelime,artist:w.karsiligi,album:'Yolda dinle · '+LANGS[S.lang].ad})}catch{}
-  plState(true); plSpeak();
-}
-const dbg=t=>{const e=$('#plD');if(e)e.textContent=t};
-function plSpeak(){
-  if(!L.on||L.paused)return;
-  clearTimeout(L.t);clearTimeout(L.g);speechSynthesis?.cancel();
-  const t=L.txt[L.seg], lang=L.seg?'tr':S.lang, v=L.v, q=encodeURIComponent(t.slice(0,180)); let done=false;
-  const next=()=>{if(done)return;done=true;clearTimeout(L.g);L.t=setTimeout(()=>{if(!L.on||L.paused)return;L.seg++;if(L.seg>=2){L.i++;plLoad()}else plSpeak()},2000)};
-  /* 3) son çare: tarayıcı sesi (cancel'dan hemen sonra speak() sessiz kalıyordu → 300 ms bekle, nesneyi sakla) */
-  const speech=()=>{
-    if(done)return;clearTimeout(L.g);
-    if(!window.speechSynthesis){dbg('⚠️ Bu tarayıcıda ses yok');return next()}
-    const tl=L.seg?'tr-TR':LANGS[S.lang].tts; let started=false;
-    const go=n=>{ /* ana 🔊 butonu gibi: ses (voice) seçmeden, sadece dil ver. Hata olursa bir kez daha dene */
-      const u=new SpeechSynthesisUtterance(t); L.u=u; u.lang=tl; if(n===0)u.rate=.9;
-      u.onstart=()=>{started=true;dbg('🔊 tarayıcı sesi')};
-      u.onend=next;
-      u.onerror=e=>{
-        if(e.error==='canceled'||e.error==='interrupted')return;
-        if(n<2){dbg('↻ ses hatası ('+e.error+'), tekrar deniyorum…');speechSynthesis.cancel();setTimeout(()=>{if(!done)go(n+1)},500)}
-        else{dbg('⚠️ Telefon sesi okuyamadı ('+e.error+'). Ayarlar → Metin okuma → '+(L.seg?'Türkçe':LANGS[S.lang].ad)+' ses paketini indir');next()}
-      };
-      speechSynthesis.cancel();
-      setTimeout(()=>{if(done)return;speechSynthesis.resume();speechSynthesis.speak(u)},300);
-    };
-    go(0);
-    L.g=setTimeout(()=>{if(!started){dbg('⚠️ Ses başlamadı (telefon ses motoru yanıt vermiyor)');next()}},9000);
-  };
-  /* 2) Google ses adresleri */
-  const urls=[`https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${lang}&q=${q}`,`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${lang}&q=${q}`];
-  const tryAudio=i=>{
-    if(done)return; if(i>=urls.length)return speech();
-    let used=false; const fail=()=>{if(used)return;used=true;tryAudio(i+1)};
-    v.onerror=fail; v.onended=next; v.onplaying=()=>dbg('🔊 Google sesi');
-    v.src=urls[i]; v.play().catch(fail);
-  };
-  /* 1) Gemini (açıksa) ya da daha önce kaydedilmiş ses */
-  dbg('⏳ ses hazırlanıyor…');
-  ttsGet(t,lang,!S.set.gem||L.noG).then(u=>{
-    if(done||!L.on)return;
-    v.onended=next; v.onplaying=()=>dbg('🔊 kayıtlı/Gemini sesi'); v.onerror=()=>tryAudio(0);
-    v.src=u; v.play().catch(()=>tryAudio(0));
-  }).catch(e=>{
-    if(S.set.gem&&!L.noG&&/quota|429|exhaust|limit/i.test(e.message)){L.noG=true;toast('Gemini limiti doldu, ücretsiz sese geçildi')}
-    tryAudio(0);
-  });
-  L.g=setTimeout(()=>{if(!done)speech()},20000);
-}
-function plToggle(play){
-  if(!L.on)return;
-  if(play===undefined)play=L.paused;
-  L.paused=!play;
-  if(play){L.k.play().catch(()=>{});plState(true);plSpeak()}
-  else{clearTimeout(L.t);clearTimeout(L.g);L.v.pause();L.k.pause();speechSynthesis?.cancel();plState(false)}
-}
-function plNext(){if(!L.on)return;L.i++;if(L.paused)L.paused=false,L.k.play().catch(()=>{});plLoad()}
-function plPrev(){if(!L.on)return;L.i=Math.max(0,L.i-1);if(L.paused)L.paused=false,L.k.play().catch(()=>{});plLoad()}
-function stopListen(){
-  L.on=false;clearTimeout(L.t);clearTimeout(L.g);
-  for(const a of [L.k,L.v]){a.onended=a.onerror=null;a.pause();a.removeAttribute('src')}
-  try{speechSynthesis?.cancel();navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch{}
-  $('#pl')?.remove();document.body.style.paddingBottom='';
-}
 
-/* ── klavye ── */
 document.addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||$('#modal').classList.contains('on'))return;
   const k=e.key;
-  if(S.oz){ /* özel kart: 1/2/3 = seçenek, cevaptan sonra Enter/Boşluk/→ = devam */
-    if(!S.answered&&(k==='1'||k==='2'||k==='3'))ozPick(+k-1);
-    else if(S.answered&&(k==='Enter'||k===' '||k==='ArrowRight')){e.preventDefault();show()}
-    return;
-  }
   if(k==='ArrowLeft')answer(1);else if(k==='ArrowRight')answer(-1);else if(k==='ArrowUp'){e.preventDefault();answer(-.5)}
   else if(k==='ArrowDown'){e.preventDefault();say()}
   else if(k==='e'||k==='E')answer(2);
@@ -1056,13 +851,12 @@ document.addEventListener('keydown',e=>{
   else if(k==='m'||k==='M')openGroup();
 });
 
-Object.assign(window,{startListen,stopListen,plToggle,plNext,plPrev,S,$,setLang,setFilter,show,say,mic,answer,pickArt,openDict,openSettings,setOpt,openAdd,autoFill,addTr,addEx,addSave,openEdit,saveEdit,openXls,xlsPick,xlsGo,
+Object.assign(window,{setHl,S,$,setLang,setFilter,show,say,mic,answer,pickArt,openDict,openSettings,setOpt,openAdd,autoFill,addTr,addEx,addSave,openEdit,saveEdit,openXls,xlsPick,xlsGo,
   openGroup,saveGroup,openYaz,copyYaz,unYaz,clipTr,closeModal,delWord,aiExplain,wordInfo,wordAI,fixTr,openKey,saveKey,testKey,editTr,
-  ozPick,toggleOzel,markSehv,
-  unlock(){if($('#pw').value===PASS){st('auth',PASS);$('#lock').style.display='none';start()}else{$('#pwe').textContent='Şifre yanlış';$('#pw').value=''}}});
+  markSehv});
 
 function start(){applySet();try{navigator.storage?.persist?.()}catch{}load(S.lang)}
-if(ls('auth')===PASS)start();else{$('#lock').style.display='flex'}
+start();
 </script>
 </body>
 </html>
