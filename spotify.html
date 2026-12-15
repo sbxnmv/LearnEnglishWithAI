@@ -3,149 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14130f">
+<meta name="theme-color" content="#10131a">
 <title>Spotify Oku</title>
+<meta name="claude:search" content="Podcast bölümünü açıp İngilizce konuşmayı yazıya çeviren, çalarken kelimeleri vurgulayan ve seçilen kelime veya cümlenin Türkçe anlamını gösteren dil öğrenme sayfası. Koyu, yumuşak ve sade görünür; telefonda tek ekrana sığar.">
 <style>
-:root{--bg:#14130f;--card:#1e1d18;--bd:#35332a;--tx:#f1eee4;--mu:#9a9686;--ac:#e0b44c;--gr:#4cc38a;--rd:#ee6055;--der:#6cb2ff;--fs:16px}
-[data-theme=light]{--bg:#f3f1ea;--card:#fffdf8;--bd:#dcd8c8;--tx:#23211a;--mu:#6f6b5c;--ac:#9a6b00;--gr:#23915f;--rd:#c8372d;--der:#1565c0}
+:root{--bg:#10131a;--card:#191e29;--bd:#2b3242;--tx:#edf0f7;--mu:#99a2b6;--ac:#8b9cff;--gr:#4cc38a;--rd:#ee6055;--or:#f0a23b;--der:#6cb2ff;--fs:16px}
+[data-theme=light]{--bg:#f4f6fb;--card:#fff;--bd:#dde2ee;--tx:#1b2030;--mu:#5f687d;--ac:#4357d6;--gr:#23915f;--rd:#c8372d;--or:#c97a00;--der:#1565c0}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html{font-size:var(--fs)}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:manipulation}
-button,input,textarea,select{font:inherit;color:inherit}
-button,.fb{cursor:pointer;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:.5rem .8rem;display:inline-block;text-align:center}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);height:100dvh;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:manipulation}
+button,input,textarea{font:inherit;color:inherit}
+button,.fb{cursor:pointer;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:.5rem .8rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;text-align:center;transition:transform .12s,border-color .2s}
+button:hover,.fb:hover{border-color:var(--ac)}
 button:active{transform:scale(.97)}button:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 a{color:var(--der)}
-.wrap{max-width:640px;margin:0 auto;padding:.7rem .9rem 3rem}
-.wrap.pn{padding-bottom:58dvh}
-.bar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.7rem}
-.bar b{font-size:1.05rem}
-input[type=text],textarea{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.65rem}
-textarea{resize:vertical}
-.row{display:flex;gap:.5rem}.row>input{flex:1;min-width:0}
-.go{background:var(--ac);color:#14130f;border:0;font-weight:700;padding:.65rem 1rem}
-.mini{font-size:.78rem;color:var(--mu);line-height:1.5;margin-top:.5rem}
-.err{color:var(--rd);font-size:.85rem;margin-top:.7rem;line-height:1.5;white-space:pre-wrap}
-.ok{color:var(--gr);font-size:.82rem;margin-top:.5rem}
-details.set{margin-top:.6rem;font-size:.85rem}
-details.set summary{color:var(--mu);cursor:pointer;padding:.3rem 0}
-details.set label{display:block;font-size:.78rem;color:var(--mu);margin:.7rem 0 .25rem}
-.prog{height:6px;background:var(--bd);border-radius:3px;margin-top:.5rem;overflow:hidden}
+.ic{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fb span{display:inline-flex}
+.go{background:var(--ac);color:var(--bg);border:0;font-weight:700}
+.mini{font-size:.78rem;color:var(--mu);line-height:1.5}
+.err{color:var(--rd);font-size:.85rem;line-height:1.5;white-space:pre-wrap}
+.ok{color:var(--gr);font-size:.82rem}
+.emp{padding:1.5rem .5rem;text-align:center;color:var(--mu);font-size:.85rem;line-height:1.5}
+input[type=text],input[type=number],textarea{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:.65rem}
+
+.wrap{max-width:560px;margin:0 auto;height:100%;display:flex;flex-direction:column;gap:.5rem;padding:.5rem .7rem .6rem}
+.bar{display:flex;align-items:center;gap:.5rem;flex:none}
+.bar b{flex:1;min-width:0;text-align:center;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{width:2.6rem;height:2.6rem;padding:0;flex:none}
+.row{display:flex;gap:.5rem}.row>input{flex:1;min-width:0}.row>button{flex:none}
+#src{flex:1;min-height:0;display:flex;flex-direction:column;gap:.5rem}
+body.pm #src,body:not(.pm) #pl{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.two .fb{padding:.85rem .4rem}
+#sr{flex:1;min-height:0;display:flex;flex-direction:column;gap:.4rem}
+#sr>*{flex:none}
+#sr>#rs{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.res{display:block;width:100%;text-align:left;margin-top:.4rem;padding:.65rem .8rem}
+.res b{display:block;font-size:.92rem;line-height:1.3}.res .mini{display:block}
+#durum{flex:none;display:flex;flex-direction:column;gap:.4rem}
+#durum:empty{display:none}
+#durum>button{width:100%}
+.rw2{display:flex;justify-content:space-between;align-items:center}
+.rw2 button{width:2.2rem;height:2.2rem;padding:0;border-radius:50%}
+.prog{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
 
-/* oynatıcı */
-.player{position:sticky;top:0;z-index:30;background:var(--bg);padding:.5rem 0 .4rem;margin-top:.6rem;border-bottom:1px solid var(--bd)}
-.player[hidden]{display:none}
-.sk{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--mu)}
-.sk input{flex:1;accent-color:var(--ac);min-width:0}
-.ctl{display:flex;gap:.4rem;margin-top:.4rem;align-items:center;flex-wrap:wrap}
-.ctl button{padding:.45rem .6rem;font-size:.85rem}
-.ctl .pp{background:var(--ac);color:#14130f;border:0;font-weight:700;width:3rem;font-size:1.05rem}
-.ctl .on{background:var(--ac);color:#14130f;border-color:var(--ac)}
-.ctl .sp{flex:1}
-
-/* transkript */
-.seg{display:flex;gap:.55rem;padding:.45rem .4rem;border-radius:10px;margin-top:.15rem}
-.seg.on{background:var(--card);box-shadow:inset 3px 0 0 var(--ac)}
-.ts{flex:none;font-size:.7rem;color:var(--mu);padding-top:.42rem;width:2.6rem;text-decoration:none;font-variant-numeric:tabular-nums}
-.sl{line-height:1.85;font-size:1.05rem;word-break:break-word;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#pl{flex:1;min-height:0;display:flex;flex-direction:column;gap:.5rem}
+#out{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:.4rem}
+.wrap.pn #out{padding-bottom:50dvh}
+.ln{display:flex;gap:.5rem;padding:.35rem .4rem;border-radius:12px;margin-top:.1rem}
+.ln.on{background:var(--bg);box-shadow:inset 3px 0 0 var(--ac)}
+.ts{flex:none;font-size:.7rem;color:var(--mu);padding-top:.42rem;width:2.6rem;text-decoration:none;font-variant-numeric:tabular-nums;cursor:pointer}
+.sl{line-height:1.8;font-size:1.02rem;word-break:break-word;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .w{border-radius:4px;cursor:pointer;padding:.08em 0}
 .w.cur{background:var(--gr);color:#0e1a13;font-weight:600}
-.w.sel,.w.cur.sel{background:var(--ac);color:#14130f;font-weight:600}
+.w.sel,.w.cur.sel{background:var(--ac);color:var(--bg);font-weight:600}
 .w.anc{outline:2px dashed var(--ac);outline-offset:1px}
 
-/* alt panel */
+#dk{flex:none;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:.5rem .5rem .4rem}
+.sk{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:var(--mu);font-variant-numeric:tabular-nums}
+.sk input{flex:1;min-width:0;accent-color:var(--ac)}
+#sp{padding:.25rem .55rem;border-radius:10px;font-size:.78rem}
+.ctl{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;margin-top:.4rem}
+.ctl button{flex-direction:column;gap:.15rem;padding:.3rem 0;height:3.1rem}
+.ctl span{font-size:.58rem;color:var(--mu);white-space:nowrap}
+.ctl .on{background:var(--ac);color:var(--bg);border-color:var(--ac)}.ctl .on span{color:var(--bg)}
+.ctl .pp{background:var(--ac);color:var(--bg);border:0}.ctl .pp span{color:var(--bg)}.ctl .pp .ic{width:1.5rem;height:1.5rem}
+
 #pn{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;justify-content:center;pointer-events:none}
 #pn.on{display:flex}
-#pi{pointer-events:auto;width:100%;max-width:640px;background:var(--card);border:1px solid var(--bd);border-bottom:0;border-radius:18px 18px 0 0;padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom));max-height:54dvh;overflow-y:auto;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
-.ph{display:flex;flex-direction:column;align-items:stretch;gap:.4rem}
-#ps{width:100%;min-width:0;resize:none;font-family:Georgia,serif;font-size:1.25rem;line-height:1.45;color:var(--ac);font-weight:700;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:.6rem .75rem;min-height:3.4rem;max-height:9rem;overflow-y:auto}
-.ph span{display:flex;flex-direction:row;justify-content:flex-end;gap:.5rem;flex:none}
-.ph button{width:2.4rem;height:2.4rem;padding:0;border-radius:50%;font-size:1rem}
-.acts{display:flex;gap:.5rem;margin-top:.5rem}.acts .go{flex:1;padding:.65rem .4rem;font-size:.9rem}
+#pi{pointer-events:auto;width:100%;max-width:560px;background:var(--card);border:1px solid var(--bd);border-bottom:0;border-radius:24px 24px 0 0;padding:.7rem .8rem calc(.7rem + env(safe-area-inset-bottom));max-height:54dvh;overflow-y:auto;box-shadow:0 -8px 28px rgba(0,0,0,.3);animation:up .25s ease-out}
+.ph{display:flex;flex-direction:column;gap:.4rem}
+.ph span{display:flex;justify-content:flex-end;gap:.4rem}
+.ph button{width:2.2rem;height:2.2rem;padding:0;border-radius:50%}
+#ps{resize:none;font-family:Georgia,serif;font-size:1.15rem;line-height:1.4;color:var(--ac);font-weight:700;background:var(--bg);min-height:3rem;max-height:9rem;overflow-y:auto}
+.acts{display:flex;gap:.5rem;margin-top:.5rem}.acts .go{flex:1}
 .qrow{display:flex;gap:.5rem;margin-top:.5rem}.qrow input{flex:1;min-width:0}.qrow button{flex:none}
-#pb{margin-top:.5rem;line-height:1.65;white-space:pre-wrap;font-size:1.02rem}
+#pb{margin-top:.5rem;line-height:1.65;white-space:pre-wrap;font-size:1rem}
 #pb .am{font-weight:700;font-size:1.25rem;color:var(--gr);margin-bottom:.3rem}
 #pb .wl{line-height:1.7}#pb .wl b{color:var(--gr)}
 #pb .tr{margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--bd);color:var(--ac);font-weight:700}
 #pb button.add{padding:.1rem .45rem;font-size:.8rem;margin-left:.4rem;border-radius:8px;vertical-align:middle;font-weight:400}
 #pb button.addm{width:100%;margin-top:.7rem;padding:.65rem;border:0;background:var(--gr);color:#fff;font-weight:700}
+
+#md{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
+#md.on{display:flex}
+.sheet{background:var(--bg);border:1px solid var(--bd);border-radius:24px 24px 0 0;width:100%;max-width:560px;max-height:85dvh;overflow-y:auto;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom));animation:up .25s ease-out}
+.sheet h3{display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{width:2.4rem;height:2.4rem;padding:0;border-radius:50%}
+.sheet label{display:block;font-size:.8rem;color:var(--mu);margin:.8rem 0 .25rem}
+.of{display:flex;gap:.3rem;align-items:center}
+.of button{padding:.45rem .6rem;font-size:.85rem}
+#ov{width:4.6rem;text-align:center;padding:.5rem}
 .toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--bd);padding:.6rem 1rem;border-radius:10px;font-size:.85rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:99;max-width:90vw}
 .toast.on{opacity:1}
-
-/* sağda dikey tuş sütunu */
-.wrap{padding-right:4rem}
-#fab{position:fixed;right:.45rem;bottom:calc(12dvh + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;gap:.5rem;transition:bottom .2s}
-#fab button{width:3rem;height:3rem;padding:0;border-radius:50%;font-size:.95rem;box-shadow:0 2px 10px rgba(0,0,0,.45)}
-#fab .pp{width:3.6rem;height:3.6rem;margin-left:-.3rem;font-size:1.4rem;background:var(--ac);color:#14130f;border:0;font-weight:700}
-#fab .on{background:var(--ac);color:#14130f;border-color:var(--ac)}
-#fab #tg{font-size:.7rem;font-weight:700}
-body:has(#pn.on) #fab{bottom:calc(54dvh + .6rem)}
-body:has(#pn.on) #fab .x{display:none}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap" id="wrap">
-  <div class="bar"><button onclick="location.href=KOD1_URL">← Kelime Öğren</button><b>Spotify Oku</b><span style="width:6.5rem"></span></div>
+  <div class="bar">
+    <button onclick="location.href=KOD1_URL" aria-label="Geri" data-i="back"></button>
+    <b id="ttl">Spotify Oku</b>
+    <button id="srb" onclick="srcT()" aria-label="Kaynak / oynatıcı" hidden></button>
+    <button onclick="openSet()" aria-label="Ayarlar" data-i="gear"></button>
+  </div>
 
-  <div class="row">
-    <label class="fb go" style="flex:1">🎧 Ses dosyası seç<input type="file" id="af" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" hidden></label>
-    <label class="fb" style="flex:1">📄 Altyazı yükle<input type="file" id="sf" accept=".srt,.vtt,.txt" hidden></label>
+  <div id="src">
+    <div class="two">
+      <label class="fb go"><span data-i="head"></span>Ses dosyası<input type="file" id="af" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" hidden></label>
+      <label class="fb"><span data-i="doc"></span>Altyazı<input type="file" id="sf" accept=".srt,.vtt,.txt" hidden></label>
+    </div>
+    <div class="row">
+      <input type="text" id="lk" placeholder="Spotify bölüm linki ya da mp3" autocomplete="off" onkeydown="if(event.key==='Enter')linkBul()">
+      <button onclick="linkYapistir()" aria-label="Panodan yapıştır" data-i="paste"></button>
+      <button class="go" onclick="linkBul()" aria-label="Bul" data-i="find"></button>
+    </div>
+    <div id="sr"><div class="emp">Spotify bölüm linkini yapıştır<br>ya da ses dosyası seç.</div></div>
   </div>
-  <div class="row" style="margin-top:.5rem">
-    <input type="text" id="lk" placeholder="Spotify bölüm linki ya da mp3 adresi" autocomplete="off" onkeydown="if(event.key==='Enter')linkBul()">
-    <button onclick="linkYapistir()" aria-label="Panodan yapıştır">📋</button>
-    <button class="go" onclick="linkBul()">Bul</button>
-  </div>
-  <div id="sr"></div>
+
   <div id="durum"></div>
 
-  <details class="set" id="setd">
-    <summary>Ayarlar</summary>
-    <label>Gemini API anahtarı <span id="ks"></span></label>
-    <div class="row"><input type="text" id="gk" placeholder="AIza… (kelime öğren sayfasında kayıtlıysa gerek yok)" autocomplete="off"><button onclick="kaydetKey()">💾</button></div>
-    <label>Model</label>
-    <input type="text" id="gm" onchange="st('gmodel',this.value.trim()||'gemini-3.5-flash-lite')">
-    <label>Transkript parça uzunluğu (dakika). Kısa = zaman damgası daha doğru ama daha çok token harcar</label>
-    <input type="text" id="pw" inputmode="numeric" onchange="st('pwin',Math.max(2,Math.min(30,+this.value||10)))">
-  </details>
-
-  <div class="player" id="pl" hidden>
-    <div class="sk"><span id="t1">0:00</span><input type="range" id="sk" min="0" max="1000" value="0" aria-label="Konum"><span id="t2">0:00</span><button id="sp" onclick="hiz()" style="padding:.3rem .6rem">1×</button></div>
-    <div class="ctl" style="margin-top:.3rem">
-      <span class="mini" style="margin:0">Vurgu gecikmesi (sn):</span>
-      <button onclick="ofs(-.5)">−.5</button><button onclick="ofs(-.1)">−.1</button>
-      <input type="number" id="ov" step="0.1" value="0" style="width:4.6rem;padding:.4rem;text-align:center" onchange="ofsSet(this.value)" aria-label="Vurgu gecikmesi saniye">
-      <button onclick="ofs(.1)">+.1</button><button onclick="ofs(.5)">+.5</button>
-      <span class="mini" style="margin:0;flex-basis:100%">+ yapınca vurgu geç gelir (Bluetooth kulaklıkta ses geç duyuluyorsa +), − yapınca erken gelir.</span>
-    </div>
-    <div id="fab">
-      <button class="x" id="sy" onclick="syncGit()" title="Sync">📍</button>
-      <button class="x" id="lp" onclick="dongu()" title="Satırı tekrarla">🔁</button>
-      <button class="x" onclick="atla(-5)">⏪5</button>
-      <button class="x" onclick="atla(5)">5⏩</button>
-      <button id="tg" onclick="toggleMod()">Seç</button>
-      <button class="pp" id="pp" onclick="oyna()">▶</button>
+  <div id="pl">
+    <div id="out"></div>
+    <div id="dk">
+      <div class="sk"><span id="t1">0:00</span><input type="range" id="sk" min="0" max="1000" value="0" aria-label="Konum"><span id="t2">0:00</span><button id="sp" onclick="hiz()">1×</button></div>
+      <div class="ctl">
+        <button id="sy" onclick="syncGit()" data-i="pin"><span>Takip</span></button>
+        <button id="lp" onclick="dongu()" data-i="rep"><span>Tekrar</span></button>
+        <button onclick="atla(-5)" data-i="rw"><span>−5 sn</span></button>
+        <button class="pp" id="pp" onclick="oyna()"></button>
+        <button onclick="atla(5)" data-i="ff"><span>+5 sn</span></button>
+        <button id="tg" onclick="toggleMod()" data-i="sel"><span>Seç</span></button>
+      </div>
     </div>
   </div>
-
-  <div id="out"></div>
 </div>
 
 <audio id="au" preload="auto"></audio>
 
 <div id="pn"><div id="pi">
-  <div class="ph"><span><button onclick="sayS()" aria-label="Dinle">🔊</button><button onclick="geri()" aria-label="Eski haline getir">↩</button><button onclick="kapat()" aria-label="Kapat">✕</button></span>
+  <div class="ph"><span><button onclick="sayS()" aria-label="Dinle" data-i="spk"></button><button onclick="geri()" aria-label="Eski haline getir" data-i="undo"></button><button onclick="kapat()" aria-label="Kapat" data-i="x"></button></span>
     <textarea id="ps" rows="2" oninput="fit(this)" aria-label="Seçilen metin (düzenlenebilir)"></textarea></div>
-  <div class="acts"><button class="go" onclick="sor('m')">🤖 Anlamı</button><button class="go" onclick="sor('w')">📝 Kelime kelime</button></div>
-  <div class="qrow"><input type="text" id="qi" placeholder="Gemini'ye yaz…" autocomplete="off" onkeydown="if(event.key==='Enter')sor('q')"><button class="go" onclick="sor('q')" aria-label="Gönder">➤</button></div>
+  <div class="acts"><button class="go" onclick="sor('m')">Anlamı</button><button class="go" onclick="sor('w')">Kelime kelime</button></div>
+  <div class="qrow"><input type="text" id="qi" placeholder="Gemini’ye yaz…" autocomplete="off" onkeydown="if(event.key==='Enter')sor('q')"><button class="go" onclick="sor('q')" aria-label="Gönder" data-i="send"></button></div>
   <div id="pb"></div>
+</div></div>
+
+<div id="md" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet">
+  <h3>Ayarlar<button onclick="$('#md').classList.remove('on')" aria-label="Kapat" data-i="x"></button></h3>
+  <label>Gemini API anahtarı <span id="ks"></span></label>
+  <div class="row"><input type="text" id="gk" placeholder="AIza… (kelime öğren sayfasında kayıtlıysa gerek yok)" autocomplete="off"><button onclick="kaydetKey()" aria-label="Kaydet" data-i="save"></button></div>
+  <label>Model</label>
+  <input type="text" id="gm" onchange="st('gmodel',this.value.trim()||'gemini-3.5-flash-lite')">
+  <label>Transkript parça uzunluğu (dakika). Kısa = zaman damgası daha doğru ama daha çok token</label>
+  <input type="text" id="pw" inputmode="numeric" onchange="st('pwin',Math.max(2,Math.min(30,+this.value||10)))">
+  <label>Vurgu gecikmesi (sn). Vurgu geç geliyorsa +, erken geliyorsa −. Bluetooth kulaklıkta genelde +.</label>
+  <div class="of"><button onclick="ofs(-.5)">−.5</button><button onclick="ofs(-.1)">−.1</button><input type="number" id="ov" step="0.1" value="0" onchange="ofsSet(this.value)" aria-label="Vurgu gecikmesi saniye"><button onclick="ofs(.1)">+.1</button><button onclick="ofs(.5)">+.5</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 /* kelime öğren sayfasının dosya adı */
 const KOD1_URL='rehber.html';
-/* rehbere eklenen kelimelerin grup adı (Reddit sayfasında 'Reddit' idi) */
+/* rehbere eklenen kelimelerin grup adı */
 const GRUP='Podcast';
 window.GRUP_ADI=GRUP;
 
@@ -161,6 +185,12 @@ const mmss=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padSt
 /* metnin içine girmiş [17:00:33] gibi zaman damgalarını temizler */
 const TSRE=/[\[\(]\s*\d{1,3}:\d{2}(?::\d{2})?(?:[.,]\d+)?\s*[\]\)]\s*[-–:]?\s*/g;
 const temiz=s=>String(s||'').replace(TSRE,'').replace(/\s+/g,' ').trim();
+
+/* ikonlar */
+const P={back:'M15 5l-7 7 7 7',gear:'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6',folder:'M3 6h6l2 2h10v11H3z',head:'M4 15v-3a8 8 0 0116 0v3M4 15h3v5H4zM17 15h3v5h-3z',doc:'M6 3h9l4 4v14H6zM9 12h7M9 16h5',paste:'M9 4h6v3H9zM7 5H5v16h14V5h-2',find:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',play:'M7 4l13 8-13 8z',pause:'M8 5v14M16 5v14',rw:'M11 6l-6 6 6 6M19 6l-6 6 6 6',ff:'M13 6l6 6-6 6M5 6l6 6-6 6',rep:'M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3',pin:'M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11zM12 7a3 3 0 100 6 3 3 0 000-6z',sel:'M9 4h6M9 20h6M12 4v16',spk:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',x:'M6 6l12 12M18 6L6 18',send:'M4 12l16-8-6 16-3-7z',ref:'M20 11a8 8 0 10-2 6M20 4v7h-7',mic:'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3',save:'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6'};
+const I={};for(const k in P)I[k]=`<svg class="ic" viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',I[e.dataset.i]));
+const ppSet=p=>{$('#pp').innerHTML=(p?I.play:I.pause)+`<span>${p?'Oynat':'Dur'}</span>`};ppSet(true);
 
 const set=ls('set',{});
 document.documentElement.dataset.theme=set.theme||'dark';
@@ -183,6 +213,7 @@ async function kaydetKey(){
   $('#gk').value='';keyDurum();toast('Kaydedildi');
 }
 keyDurum();
+function openSet(){keyDurum();$('#md').classList.add('on')}
 const modelAdi=()=>{const m=ls('gmodel','');return(!m||m==='gemini-2.5-flash-lite')?'gemini-3.5-flash-lite':m};
 
 /* ortak Gemini çağrısı (429/503'te bekleyip tekrar dener) */
@@ -203,7 +234,7 @@ async function gemCall(body,key){
 }
 async function gem(prompt,max){
   const key=await getKey();
-  if(!key)throw new Error('Önce Ayarlar bölümüne Gemini anahtarını gir (ya da kelime öğren sayfasında kaydet, aynı adreste çalışır).');
+  if(!key)throw new Error('Önce Ayarlar’a Gemini anahtarını gir (ya da kelime öğren sayfasında kaydet, aynı adreste çalışır).');
   const t=await gemCall({systemInstruction:{parts:[{text:'Sen bir dil öğretmenisin. Cevabın TAMAMI Türkçe olmalı (sadece İngilizce kelime ve örnekler orijinal dilde kalır). Düz metin yaz, markdown kullanma.'}]},
     contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0,maxOutputTokens:max}},key);
   if(!t)throw new Error('Boş cevap');
@@ -215,6 +246,10 @@ function showDurum(h){$('#durum').innerHTML=`<div class="mini">${h}</div>`}
 const A=$('#au');
 let FILE=null,AURL='',DUR=0,CK='',SEGS=[],UPTO=0,OFF=0,W=[],ELS=[],CUR=-1,CURK=-1,FOLLOW=false,LOOP=false,LS0=0,LE0=0,BUSY=false,STOP=false,SRC='',REMOTE='',BLOB=null;
 
+/* iki görünüm: kaynak seçme / oynatıcı */
+function pm(on){document.body.classList.toggle('pm',on);const b=$('#srb');b.hidden=!DUR;b.innerHTML=I[on?'folder':'head']}
+function srcT(){pm(!document.body.classList.contains('pm'))}
+
 /* ═══ dosya seçme ═══ */
 $('#af').onchange=async e=>{
   const f=e.target.files[0]; if(!f)return;
@@ -225,7 +260,8 @@ $('#af').onchange=async e=>{
   DUR=A.duration||0; CK='tr|'+f.name+'|'+f.size;
   let c=null;try{c=await idb.get(CK)}catch{}
   SEGS=c?.segs||[]; UPTO=c?.upto||0; OFF=c?.off||0; SRC=c?.src||'';
-  $('#pl').hidden=false; $('#ov').value=OFF.toFixed(1);
+  $('#ttl').textContent=f.name.replace(/\.[^.]+$/,'');
+  pm(true); $('#ov').value=OFF.toFixed(1);
   kapat(); build(); acts();
   $('#t2').textContent=fm(DUR);
 };
@@ -241,13 +277,11 @@ const save=async()=>{try{await idb.set(CK,{segs:SEGS,upto:UPTO,off:OFF,src:SRC})
 function acts(){
   const full=SEGS.length&&UPTO>=DUR-5;
   let h='';
-  if(BUSY)h=`<div class="prog"><i id="pg" style="width:${Math.min(100,UPTO/DUR*100)}%"></i></div><button style="margin-top:.5rem;width:100%" onclick="STOP=true">⏹ Durdur</button>`;
-  else if(full)h=`<div class="ok">✓ Transkript hazır (${SEGS.length} satır, kayıtlı)</div><button style="margin-top:.5rem" onclick="transcribe(0)">🔄 Yeniden oluştur</button>`;
-  else if(SEGS.length&&UPTO>0)h=`<div class="mini">Yarım kalmış: ${fm(UPTO)} / ${fm(DUR)}</div><div class="row" style="margin-top:.4rem"><button class="go" style="flex:1" onclick="transcribe(${UPTO})">▶ ${fm(UPTO)}'den devam et</button><button onclick="transcribe(0)">Baştan</button></div>`;
-  else h=`<button class="go" style="width:100%;margin-top:.6rem" onclick="transcribe(0)">🎙️ Transkript oluştur (Gemini)</button><div class="mini">Ses dosyası Gemini'ye yüklenir, konuşma yazıya çevrilir. Bir kez yapılır, sonra kayıtlı kalır. Altyazın varsa "Altyazı yükle" ile de verebilirsin.</div>`;
-  const keep=$('#durum').querySelector('.mini.live');
-  const wb='';
-  $('#durum').innerHTML=(BUSY?'<div class="mini live" id="lv"></div>':'')+h+wb;
+  if(BUSY)h=`<div class="prog"><i id="pg" style="width:${Math.min(100,UPTO/DUR*100)}%"></i></div><button onclick="STOP=true">Durdur</button>`;
+  else if(full)h=`<div class="rw2"><span class="ok">✓ Transkript hazır · ${SEGS.length} satır</span><button onclick="transcribe(0)" aria-label="Yeniden oluştur">${I.ref}</button></div>`;
+  else if(SEGS.length&&UPTO>0)h=`<div class="mini">Yarım kalmış: ${fm(UPTO)} / ${fm(DUR)}</div><div class="row"><button class="go" style="flex:1" onclick="transcribe(${UPTO})">${fm(UPTO)}’den devam et</button><button onclick="transcribe(0)">Baştan</button></div>`;
+  else h=`<button class="go" onclick="transcribe(0)">${I.mic}Transkript oluştur</button><div class="mini">Bir kez yapılır, sonra kayıtlı kalır. Altyazın varsa “Altyazı” ile de yükleyebilirsin.</div>`;
+  $('#durum').innerHTML=(BUSY?'<div class="mini" id="lv"></div>':'')+h;
 }
 
 /* ═══ transkript üretme ═══ */
@@ -261,7 +295,7 @@ function upload(f,key,mime){return new Promise((res,rej)=>{
   const body=new Blob([`--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({file:{display_name:f.name.slice(0,60)}})}\r\n--${B}\r\nContent-Type: ${mime}\r\n\r\n`,f,`\r\n--${B}--`]);
   const x=new XMLHttpRequest(); x.open('POST','https://generativelanguage.googleapis.com/upload/v1beta/files');
   x.setRequestHeader('x-goog-api-key',key);x.setRequestHeader('X-Goog-Upload-Protocol','multipart');x.setRequestHeader('Content-Type','multipart/related; boundary='+B);
-  x.upload.onprogress=e=>{if(e.lengthComputable)lv(`⬆️ Ses Gemini'ye yükleniyor… %${Math.round(e.loaded/e.total*100)}`)};
+  x.upload.onprogress=e=>{if(e.lengthComputable)lv(`⬆️ Ses Gemini’ye yükleniyor… %${Math.round(e.loaded/e.total*100)}`)};
   x.onload=()=>{let j;try{j=JSON.parse(x.responseText)}catch{return rej(new Error('Yükleme cevabı okunamadı'))}
     if(x.status>=300)rej(new Error(j.error?.message||('HTTP '+x.status)));else res(j.file)};
   x.onerror=()=>rej(new Error('Yükleme başarısız (internet ya da dosya çok büyük)'));
@@ -296,7 +330,7 @@ function parseLines(txt,a){
 async function transcribe(from){
   if(BUSY)return;
   if(!FILE&&!REMOTE)return toast('Önce ses dosyasını seç ya da link yapıştır');
-  const key=await getKey(); if(!key)return toast('Önce Ayarlar\'a Gemini anahtarını gir');
+  const key=await getKey(); if(!key)return toast('Önce Ayarlar’a Gemini anahtarını gir');
   BUSY=true;STOP=false;SRC='g';
   if(from===0){SEGS=[];UPTO=0;build()}
   acts(); lv('Başlıyor…');
@@ -304,7 +338,7 @@ async function transcribe(from){
     let blob=null,file,mime;
     try{blob=await getBlob()}catch(e){blob=null}
     if(blob){mime=mimeOf(blob);file=await upload(blob,key,mime);file=await hazirBekle(file,key)}
-    else{mime='audio/mp3';file={uri:REMOTE,mimeType:mime};lv('Ses indirilemedi, adres Gemini\'ye doğrudan veriliyor (deneysel)…')}
+    else{mime='audio/mp3';file={uri:REMOTE,mimeType:mime};lv('Ses indirilemedi, adres Gemini’ye doğrudan veriliyor (deneysel)…')}
     const WIN=Math.max(2,Math.min(30,+ls('pwin',10)||10))*60;
     for(let a=from;a<DUR-1&&!STOP;a+=WIN){
       const b=Math.min(a+WIN,DUR);
@@ -336,7 +370,7 @@ where MM:SS is the time in the WHOLE file at which that line starts (minutes may
 }
 
 /* ═══ link ile açma ═══
-   Spotify sesi şifreli olduğu için linkten ses alınamaz. Bunun yerine bölümün adı Spotify'dan okunur,
+   Spotify sesi şifreli olduğu için linkten ses alınamaz. Bölümün adı Spotify’dan okunur,
    aynı bölüm Apple Podcasts dizininde aranır ve podcastin kendi (herkese açık) mp3 adresi çalınır. */
 function jsonp(url){return new Promise((res,rej)=>{
   const cb='jp'+Date.now(),sc=document.createElement('script');
@@ -359,8 +393,8 @@ async function linkBul(){
   sr.innerHTML='<div class="mini">⏳ Bölüm adı okunuyor…</div>';
   let title='';
   try{const r=await fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(u));title=(await r.json()).title||''}catch{}
-  sr.innerHTML=`<div class="mini">Bölüm adı ${title?'bulundu':'okunamadı, elle yaz'}. Gerekirse düzeltip Ara'ya bas:</div>
-    <div class="row" style="margin-top:.4rem"><input type="text" id="qt" value="${esc(title)}" onkeydown="if(event.key==='Enter')ara()"><button class="go" onclick="ara()">Ara</button></div><div id="rs"></div>`;
+  sr.innerHTML=`<div class="mini">Bölüm adı ${title?'bulundu':'okunamadı, elle yaz'}. Gerekirse düzeltip ara:</div>
+    <div class="row"><input type="text" id="qt" value="${esc(title)}" onkeydown="if(event.key==='Enter')ara()"><button class="go" onclick="ara()" aria-label="Ara">${I.find}</button></div><div id="rs"></div>`;
   if(title)ara();
 }
 let RES=[];
@@ -370,8 +404,8 @@ async function ara(){
   try{
     const d=await jsonp('https://itunes.apple.com/search?media=podcast&entity=podcastEpisode&limit=12&term='+encodeURIComponent(q));
     RES=(d.results||[]).filter(x=>x.episodeUrl);
-    if(!RES.length){$('#rs').innerHTML='<div class="err">Bulunamadı. Bu bölüm sadece Spotify\'da olabilir ya da adı farklı yazılmıştır. Adı değiştirip tekrar dene, ya da mp3 adresini / ses dosyasını elle ver.</div>';return}
-    $('#rs').innerHTML='<div class="mini">Doğru bölümü seç:</div>'+RES.map((x,i)=>`<button style="display:block;width:100%;text-align:left;margin-top:.4rem" onclick="sec(${i})"><b>${esc(x.trackName)}</b><br><span class="mini">${esc(x.collectionName)} · ${x.trackTimeMillis?fm(x.trackTimeMillis/1000):''} · ${esc((x.releaseDate||'').slice(0,10))}</span></button>`).join('');
+    if(!RES.length){$('#rs').innerHTML='<div class="err">Bulunamadı. Bu bölüm sadece Spotify’da olabilir ya da adı farklı yazılmıştır. Adı değiştirip tekrar dene, ya da mp3 adresini / ses dosyasını elle ver.</div>';return}
+    $('#rs').innerHTML='<div class="mini">Doğru bölümü seç:</div>'+RES.map((x,i)=>`<button class="res" onclick="sec(${i})"><b>${esc(x.trackName)}</b><span class="mini">${esc(x.collectionName)} · ${x.trackTimeMillis?fm(x.trackTimeMillis/1000):''} · ${esc((x.releaseDate||'').slice(0,10))}</span></button>`).join('');
   }catch(e){$('#rs').innerHTML=`<div class="err">Arama başarısız: ${esc(e.message)}</div>`}
 }
 function sec(i){const x=RES[i];if(x)remoteYukle(x.episodeUrl.replace(/^http:/,'https:'),x.trackName)}
@@ -382,12 +416,13 @@ async function remoteYukle(url,ad){
   showDurum('⏳ Ses açılıyor…');
   A.src=url;
   const ok=await new Promise(r=>{const t=setTimeout(()=>r(false),20000);A.onloadedmetadata=()=>{clearTimeout(t);r(true)};A.onerror=()=>{clearTimeout(t);r(false)}});
-  if(!ok){REMOTE='';$('#durum').innerHTML='<div class="err">Ses açılamadı (adres engelli ya da bozuk olabilir). Dosyayı indirip "Ses dosyası seç" ile ver.</div>';return}
+  if(!ok){REMOTE='';$('#durum').innerHTML='<div class="err">Ses açılamadı (adres engelli ya da bozuk olabilir). Dosyayı indirip “Ses dosyası” ile ver.</div>';return}
   DUR=A.duration||0;CK='tr|url|'+url;
   let c=null;try{c=await idb.get(CK)}catch{}
   SEGS=c?.segs||[];UPTO=c?.upto||0;OFF=c?.off||0;SRC=c?.src||'';
-  $('#pl').hidden=false;$('#ov').value=OFF.toFixed(1);$('#t2').textContent=fm(DUR);
-  $('#sr').innerHTML=ad?`<div class="ok">🎧 ${esc(ad)}</div>`:'';
+  $('#ttl').textContent=ad||'Podcast';
+  pm(true);$('#ov').value=OFF.toFixed(1);$('#t2').textContent=fm(DUR);
+  $('#sr').innerHTML='';
   kapat();build();acts();
 }
 async function getBlob(){
@@ -430,7 +465,7 @@ function build(){
     let end=s.e??Math.min(nxt,s.t+Math.max(1.2,chars/10+.4));
     if(end<=s.t+.3)end=s.t+Math.max(1,chars/12);
     let acc=0;
-    h+=`<div class="seg" data-k="${k}"><a class="ts" data-t="${s.t}">${fm(s.t)}</a><div class="sl">`;
+    h+=`<div class="ln" data-k="${k}"><a class="ts" data-t="${s.t}">${fm(s.t)}</a><div class="sl">`;
     toks.forEach((x,j)=>{
       let t0,t1;
       if(s.wd){t0=s.wd[j].t0;t1=s.wd[j].t1}
@@ -440,10 +475,10 @@ function build(){
     });
     h+='</div></div>';
   });
-  $('#out').innerHTML=h||'<div class="mini" style="margin-top:1rem">Henüz transkript yok.</div>';
+  $('#out').innerHTML=h||'<div class="emp">Henüz transkript yok.</div>';
   ELS=[...document.querySelectorAll('#out .w')]; CUR=-1; CURK=-1; upd();
 }
-const segEl=k=>document.querySelector(`.seg[data-k="${k}"]`);
+const segEl=k=>document.querySelector(`.ln[data-k="${k}"]`);
 
 /* ═══ oynatıcı ═══ */
 function find(ct){let lo=0,hi=W.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(W[m].t0<=ct){r=m;lo=m+1}else hi=m-1}return r}
@@ -462,8 +497,8 @@ function upd(){
   CUR=i;
 }
 function tick(){upd();if(LOOP&&A.currentTime>=LE0)A.currentTime=LS0;if(!A.paused)requestAnimationFrame(tick)}
-A.onplay=()=>{$('#pp').textContent='⏸';requestAnimationFrame(tick)};
-A.onpause=()=>{$('#pp').textContent='▶'};
+A.onplay=()=>{ppSet(false);requestAnimationFrame(tick)};
+A.onpause=()=>ppSet(true);
 A.onseeked=upd;
 A.ontimeupdate=()=>{if(!sk.dragging)$('#sk').value=DUR?A.currentTime/DUR*1000:0;$('#t1').textContent=fm(A.currentTime)};
 const sk={dragging:false};
@@ -475,15 +510,15 @@ const HZ=[.75,.9,1,1.15,1.3,1.5];
 function hiz(){let i=HZ.indexOf(A.playbackRate);i=(i+1)%HZ.length;A.playbackRate=HZ[i];$('#sp').textContent=HZ[i]+'×'}
 function syncGit(auto){
   if(!auto){FOLLOW=true;$('#sy').classList.add('on')}
-  const el=segEl(CURK);
+  const el=segEl(CURK),c=$('#out');
   if(!el){if(!auto)toast('Ses başlayınca satırı takip edecek');return}
-  const pb=$('#pl').getBoundingClientRect().bottom,r=el.getBoundingClientRect();
-  window.scrollBy({top:r.top-pb-innerHeight*.25,behavior:'smooth'});
+  const cr=c.getBoundingClientRect(),r=el.getBoundingClientRect();
+  c.scrollBy({top:r.top-cr.top-c.clientHeight*.3,behavior:'smooth'});
 }
-/* ekrana dokunulunca (oynatıcı düğmeleri hariç) takip durur; tekrar 📍 Sync'e basınca başlar */
+/* transkrite dokunulunca takip durur; tekrar “Takip”e basınca başlar */
 ['touchstart','mousedown','wheel'].forEach(ev=>addEventListener(ev,e=>{
   if(!FOLLOW)return;
-  if(e.target.closest&&e.target.closest('#pl'))return;
+  if(e.target.closest&&e.target.closest('#dk'))return;
   FOLLOW=false;$('#sy').classList.remove('on');
 },{passive:true}));
 function dongu(){
@@ -500,7 +535,7 @@ function ofsSet(v){OFF=Math.max(-30,Math.min(30,Math.round((+v||0)*100)/100));$(
 /* ═══ seçim ═══
    Seçim KAPALI: kelimeye / saate dokun → oradan çalmaya başlar.
    Seçim AÇIK: 1 dokunuş = kelime · aynı kelimeye 2 dokunuş = cümle başlangıcı, sonra bitiş kelimesine dokun.
-   Seçim yapınca ses durur. Dokunmak Gemini'ye istek göndermez. */
+   Seçim yapınca ses durur. Dokunmak Gemini’ye istek göndermez. */
 const SEL={s:-1,e:-1}; let MOD=false,RM=false,ANC=-1,LAST={i:-1,t:0},ORIG='',rq=0;
 const secili=()=>(($('#ps').value)||'').trim()||ORIG;
 const rangeText=(a,z)=>W.slice(a,z+1).map(x=>x.w).join(' ');
@@ -535,14 +570,14 @@ function panel(){
   $('#pn').classList.add('on');$('#wrap').classList.add('pn');
   gorunur();
 }
-/* seçilen kelime panelin arkasında kalmasın: panelin üstündeki boş alana kaydır */
+/* seçilen kelime panelin arkasında kalmasın: transkritin üst kısmına kaydır */
 function gorunur(){
   const el=ELS[SEL.s]; if(!el)return;
   requestAnimationFrame(()=>{
-    const top=$('#pl').getBoundingClientRect().bottom, bot=innerHeight*.44;
-    const r=el.getBoundingClientRect();
-    const hedef=top+Math.max(10,(bot-top-r.height)/2);
-    if(Math.abs(r.top-hedef)>8)window.scrollBy({top:r.top-hedef,behavior:'smooth'});
+    const c=$('#out'),cr=c.getBoundingClientRect(),r=el.getBoundingClientRect();
+    const vis=Math.min(cr.bottom,innerHeight*.44)-cr.top;
+    const hedef=Math.max(10,(vis-r.height)/2);
+    if(Math.abs(r.top-cr.top-hedef)>8)c.scrollBy({top:r.top-cr.top-hedef,behavior:'smooth'});
   });
 }
 function kapat(){
@@ -561,7 +596,7 @@ function plan(){
   rq++;
   if(RM){$('#pb').innerHTML='<div class="mini">📍 Başlangıç seçildi. Şimdi cümlenin bitiş kelimesine dokun.</div>';return}
   const c=ls('pai1',{})['m|'+baglam()+'|'+secili()];
-  if(c)yaz('m',c); else $('#pb').innerHTML='<div class="mini">Dokunmak istek göndermez. İstersen yukarıdaki butonlara bas ya da Gemini\'ye yaz.</div>';
+  if(c)yaz('m',c); else $('#pb').innerHTML='<div class="mini">Dokunmak istek göndermez. Yukarıdaki butonlara bas ya da Gemini’ye yaz.</div>';
 }
 
 /* ── ➕ Rehbere ekle ── */
@@ -573,7 +608,7 @@ async function ekle(k,m,e){
   if(!window.fbAdd)return toast('Firebase henüz yüklenmedi, internet?');
   try{
     const r=await window.fbAdd(k,m,e||'');
-    toast(r==='var'?`'${k}' zaten kayıtlı`:`✓ '${k}' → ${GRUP} grubuna eklendi`);
+    toast(r==='var'?`‘${k}’ zaten kayıtlı`:`✓ ‘${k}’ → ${GRUP} grubuna eklendi`);
   }catch(x){toast('Hata: '+x.message)}
 }
 function ctxSent(){try{return SEL.s>=0?baglam():''}catch{return ''}}
