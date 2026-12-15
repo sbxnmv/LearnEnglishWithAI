@@ -104,6 +104,37 @@ button:hover{border-color:var(--ac);filter:brightness(1.08)}
 .tools3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem}
 .tools3 button{padding:.9rem .3rem;font-size:.85rem;font-weight:600}
 .kalan{font-size:1rem;margin-top:.4rem}.kalan b{font-size:1.3rem;color:var(--ac)}
+
+/* lüğət nümunə cümləsi düzəlişi (mavi fon səhvi) */
+.dict .e{background:none;color:var(--mu)}
+
+/* tək ekran düzən */
+body{height:100dvh;overflow:hidden;min-height:0}
+.wrap{height:100%;display:flex;flex-direction:column;padding:.5rem .7rem .6rem}
+#main{flex:1;min-height:0;display:flex;flex-direction:column}
+#main>.card{flex:1;min-height:0;overflow-y:auto;padding:.8rem;border-radius:20px;box-shadow:none}
+#main>.card.empty{padding:2rem 1rem}
+.word{font-size:2.1rem;margin:.5rem 0 .4rem}
+.mean{font-size:1.1rem;margin:.6rem 0 .4rem}
+.ex{font-size:.92rem;line-height:1.5}
+.hl{margin:.4rem 0 0}
+.stats{margin:.4rem 0}
+.soru{margin-top:.4rem;font-size:.75rem}
+.ans{margin-top:.4rem}
+.ans.a4{position:static;padding:0}
+.ans.a4 button{padding:.55rem .1rem}
+.skip{margin:.3rem auto 0;padding:.2rem}
+.hint{display:none}
+
+/* 5 düymə həmişə bir sətirdə */
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem}
+.tools button{width:100%;height:3.1rem;border-radius:12px}
+.tools span{font-size:.58rem;white-space:nowrap}
+
+/* kompakt statistika */
+.kutular{grid-template-columns:repeat(4,1fr);gap:.3rem;margin-top:.3rem}
+.kutular div{padding:.25rem;font-size:.65rem}
+.kutular b{font-size:1rem}
 </style>
 </head>
 <body>
@@ -114,7 +145,7 @@ button:hover{border-color:var(--ac);filter:brightness(1.08)}
     <button onclick="openAdd()" aria-label="Add word"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     <button onclick="openSettings()" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg></button>
   </div>
-  <label class="hl">Explanation language<select id="hl" onchange="setHl(this.value)"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="ru">Русский</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="az">Azərbaycanca</option></select></label>
+  <div class="hl"><select id="hl" onchange="setHl(this.value)"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="ru">Русский</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="az">Azərbaycanca</option></select></div>
   <div class="stats" id="stats">Connecting…</div>
   <div id="main"><div class="card empty">Loading…</div></div>
 </div>
@@ -270,9 +301,14 @@ function buildFilter(){
 }
 function stats(){
   const c=A(),n=Date.now()/1000,gl=gunluk()[S.lang];
-  const ny=c.filter(w=>dur(w)==='new').length, ld=c.filter(w=>dur(w).endsWith('learn')).length, rv=c.filter(w=>dur(w)==='review'&&(w.sonraki_tekrar||0)<=n).length;
-  const kutu=(x,t)=>`<div><b>${x}</b>${t}</div>`;
-  $('#stats').innerHTML=`${LANGS[S.lang].ad}: ${c.length} words`+(S.set.srs?`<div class="kalan">Left today: <b>${Math.min(ny,Math.max(0,ANKI.NEW_LIM-gl.y))+ld+Math.min(rv,Math.max(0,ANKI.REV_LIM-gl.t))}</b></div><div class="kutular">${kutu(Math.min(ny,Math.max(0,ANKI.NEW_LIM-gl.y)),'New today')}${kutu(ld,'Learning')}${kutu(Math.min(rv,Math.max(0,ANKI.REV_LIM-gl.t)),'To review')}</div>`:'');
+  const ny=c.filter(w=>dur(w)==='new').length,
+        ld=c.filter(w=>dur(w).endsWith('learn')).length,
+        rv=c.filter(w=>dur(w)==='review'&&(w.sonraki_tekrar||0)<=n).length;
+  const nn=Math.min(ny,Math.max(0,ANKI.NEW_LIM-gl.y)),
+        rr=Math.min(rv,Math.max(0,ANKI.REV_LIM-gl.t));
+  const kutu=(x,t,col)=>`<div><b style="color:${col}">${x}</b>${t}</div>`;
+  $('#stats').innerHTML=`<div class="mini">${LANGS[S.lang].ad}: ${c.length} words</div>`+
+    (S.set.srs?`<div class="kutular">${kutu(nn+ld+rr,'Left today','var(--ac)')}${kutu(nn,'New','var(--rd)')}${kutu(ld,'Learning','var(--or)')}${kutu(rr,'Repeat','var(--gr)')}</div>`:'');
 }
 function applySet(){
   document.documentElement.dataset.theme=S.set.theme;
@@ -312,7 +348,7 @@ function showNormal(w){
       <button onclick="openDict()" aria-label="Dictionary"><svg class="ic" viewBox="0 0 24 24"><path d="M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1v14"/></svg><span>Dictionary</span></button>
       <button onclick="aiExplain()" aria-label="AI"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg><span>AI explain</span></button>
       <button onclick="mic()" aria-label="Speak"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3"/></svg><span>Speak</span></button>
-      <button onclick="openGroup()" aria-label="Group"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg><span>Add to group</span></button>
+      <button onclick="openGroup()" aria-label="Group"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg><span>Group</span></button>
     </div>
     <div class="art ${test?'on':''}" id="art">${ART.map(a=>`<button style="background:var(--${a})" onclick="pickArt('${a}')">${a}</button>`).join('')}</div>
     <div class="verdict" id="verdict"></div>
