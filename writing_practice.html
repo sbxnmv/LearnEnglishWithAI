@@ -1,92 +1,176 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131a">
 <title>English Group Chat Simulator</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f1419;color:#e7e9ea;height:100vh;display:flex;flex-direction:column}
-header{padding:10px 14px;background:#161d26;border-bottom:1px solid #26313d;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input,select,textarea{background:#0f1419;color:#e7e9ea;border:1px solid #2f3b49;border-radius:8px;padding:8px;font-size:14px;font-family:inherit}
-button{background:#2a6df4;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
-button.g{background:#2a3644}button.r{background:#d9433f}button.y{background:#e0b44c;color:#14130f;font-weight:700}button:disabled{opacity:.5}
-#key{width:170px}#model{width:220px}#topic{flex:1;min-width:200px}
-#members{padding:6px 14px;font-size:12px;color:#8b98a5;background:#121820;display:flex;gap:12px;flex-wrap:wrap}
-#members span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:4px}
-#tabs{display:flex;gap:6px;padding:6px 14px;background:#121820;overflow-x:auto;border-bottom:1px solid #26313d}
-#tabs button{background:#1d2733;color:#c3ccd5;padding:6px 12px;border-radius:999px;font-size:13px;white-space:nowrap}
-#tabs button.on{background:#2a6df4;color:#fff}
-#tabs .bd{background:#d9433f;color:#fff;border-radius:999px;padding:0 6px;margin-left:4px;font-size:11px}
-.view{display:none;flex-direction:column;gap:8px}.view.on{display:flex}
-.sys.lk{cursor:pointer;background:#2a3a1f;color:#cfe8b0}
-#chat{flex:1;overflow-y:auto;padding:14px}
+:root{--bg:#10131a;--card:#191e29;--bd:#2b3242;--tx:#edf0f7;--mu:#99a2b6;--ac:#8b9cff;--gr:#4cc38a;--rd:#ee6055;--or:#f0a23b;--der:#6cb2ff;--fs:16px}
+[data-theme=light]{--bg:#f4f6fb;--card:#fff;--bd:#dde2ee;--tx:#1b2030;--mu:#5f687d;--ac:#4357d6;--gr:#23915f;--rd:#c8372d;--or:#c97a00;--der:#1565c0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);height:100dvh;display:flex;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,select,input,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:.5rem .6rem;font-size:.9rem;min-width:0}
+input::placeholder,textarea::placeholder{color:var(--mu)}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:.5rem .8rem;font-size:.88rem;transition:transform .12s,border-color .2s,filter .2s;display:inline-flex;align-items:center;justify-content:center;gap:.35rem}
+button:hover{border-color:var(--ac);filter:brightness(1.08)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.g{background:var(--card);color:var(--tx)}
+button.r{background:var(--rd);color:#fff;border-color:transparent}
+button.y{background:var(--ac);color:var(--bg);border-color:transparent;font-weight:700}
+.ic{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.mini{font-size:.75rem;color:var(--mu)}
+.bd{background:var(--rd);color:#fff;border-radius:999px;padding:0 6px;min-width:1.2rem;text-align:center;font-size:.68rem;line-height:1.2rem;font-weight:700}
+
+/* layout */
+#app{flex:1;min-width:0;height:100%;display:flex;flex-direction:column}
+#dr{position:fixed;top:0;bottom:0;left:0;width:min(84vw,320px);background:var(--card);border-right:1px solid var(--bd);transform:translateX(-100%);transition:transform .25s ease;z-index:60;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#dr.on{transform:none}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
+#ov.on{opacity:1;pointer-events:auto}
+.dh{padding:1rem 1rem .6rem;display:flex;flex-direction:column;gap:.15rem}
+.dh b{font-size:1.15rem}
+#chats{flex:1;overflow-y:auto;padding:.3rem .5rem}
+.ci{display:flex;align-items:center;gap:.7rem;padding:.6rem .6rem;border-radius:14px;cursor:pointer}
+.ci:hover{background:var(--bg)}.ci.on{background:var(--bg);box-shadow:inset 3px 0 0 var(--ac)}
+.cm{flex:1;min-width:0}
+.cn{font-weight:700;font-size:.95rem}
+.cp{font-size:.78rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.df{padding:.6rem .8rem;border-top:1px solid var(--bd)}
+.df button{width:100%;justify-content:flex-start;background:none;border:0;padding:.7rem .6rem}
+@media(min-width:900px){
+  #dr{position:static;transform:none;width:320px;flex:none;height:100%;transition:none;padding:0}
+  #ov{display:none}#mbtn{display:none}
+}
+#top{display:flex;align-items:center;gap:.4rem;padding:.45rem .6rem;background:var(--card);border-bottom:1px solid var(--bd)}
+.ib{width:2.4rem;height:2.4rem;padding:0;border-radius:50%;background:none;border:0;position:relative;flex:none}
+#mb{position:absolute;top:0;right:-2px;display:none}
+.tt{flex:1;min-width:0}
+#tn{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#typing{font-size:.72rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:auto;padding:0;font-style:normal}
+#typing:empty::before{content:attr(data-d)}
+#typing:not(:empty){color:var(--gr);font-style:italic}
+#start,#stop{width:2.4rem;height:2.4rem;padding:0;border-radius:50%;flex:none}
+#start{background:var(--ac);color:var(--bg);border-color:transparent}
+#start:disabled,#stop:disabled{display:none}
+#tg{padding:.3rem .6rem;font-size:.72rem;border-radius:999px;white-space:nowrap;flex:none}
+#members{display:none}
+#chat{flex:1;overflow-y:auto;padding:.8rem}
 #chat.pad{padding-bottom:48vh}
-.m{display:flex;gap:8px;max-width:84%;align-items:flex-end;border-radius:12px}
+.view{display:none;flex-direction:column;gap:.5rem}.view.on{display:flex}
+.sys.lk{cursor:pointer;background:var(--card);color:var(--gr);border:1px solid var(--gr)}
+.m{display:flex;gap:.5rem;max-width:86%;align-items:flex-end;border-radius:12px;animation:in .25s ease-out}
 .m.me{align-self:flex-end;flex-direction:row-reverse}
-.m.flash{animation:fl 1.2s}@keyframes fl{0%,60%{background:#2a3644}100%{background:none}}
-.av{width:30px;height:30px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex:none}
-.b{background:#1d2733;padding:7px 11px;border-radius:14px;line-height:1.4;font-size:15px;white-space:pre-wrap;word-break:break-word}
-.b.nb{background:none;padding:0}
-.me .b{background:#2a6df4}
-.n{font-size:11px;font-weight:700;color:var(--c);margin-bottom:2px}
-.q{border-left:3px solid var(--c);background:rgba(255,255,255,.07);padding:3px 8px;border-radius:6px;margin-bottom:5px;font-size:12px;cursor:pointer;color:#c3ccd5;white-space:normal}
+.m.flash{animation:fl 1.2s}@keyframes fl{0%,60%{background:var(--bd)}100%{background:none}}
+@keyframes in{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.av{width:42px;height:42px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#fff;flex:none}
+.m .av{width:30px;height:30px;font-size:.8rem}
+#top .av{width:38px;height:38px}
+.b{background:var(--card);border:1px solid var(--bd);padding:.45rem .7rem;border-radius:16px;line-height:1.4;font-size:.95rem;white-space:pre-wrap;word-break:break-word}
+.b.nb{background:none;border:0;padding:0}
+.me .b{background:var(--ac);color:var(--bg);border-color:transparent}
+.n{font-size:.7rem;font-weight:700;color:var(--c);margin-bottom:2px}
+.q{border-left:3px solid var(--c);background:rgba(127,127,127,.12);padding:3px 8px;border-radius:6px;margin-bottom:5px;font-size:.75rem;cursor:pointer;color:var(--mu);white-space:normal}
 .q b{display:block;color:var(--c)}
-.me .q{border-color:#fff}
-img.pic{max-width:240px;max-height:240px;border-radius:10px;display:block;margin-bottom:4px}
+.me .q{border-color:var(--bg);color:var(--bg);background:rgba(0,0,0,.14)}
+.me .q b{color:var(--bg)}
+img.pic{max-width:240px;max-height:240px;border-radius:12px;display:block;margin-bottom:4px}
 .st{font-size:64px;line-height:1.1}
-.act{display:flex;gap:2px;opacity:.5;margin-top:2px}.me .act{justify-content:flex-end}
-.act button{background:none;padding:0 5px;font-size:13px}
-.sys{align-self:center;font-size:12px;color:#8b98a5;background:#161d26;padding:4px 10px;border-radius:10px}
-#typing{height:20px;padding:0 16px;font-size:12px;color:#8b98a5;font-style:italic}
-#rb{display:none;padding:6px 14px;background:#1d2733;font-size:12px;color:#c3ccd5;justify-content:space-between;align-items:center;border-top:1px solid #26313d}
-#rb button{background:none;padding:0 6px}
-.bar{padding:10px 14px;background:#161d26;border-top:1px solid #26313d;display:flex;gap:8px;flex-wrap:wrap}
-#msg{flex:1;min-width:180px}
-label{font-size:13px;color:#8b98a5;display:flex;align-items:center;gap:4px}
-.vw{background:rgba(255,214,10,.28);box-shadow:inset 0 -2px 0 #ffd60a;border-radius:3px}
-.vwn{font-size:11px;color:#ffd60a;margin-right:6px;opacity:.9}
-#wg{max-width:210px}
-.w{border-radius:3px}.w.sel,.g.sel{background:#e0b44c;color:#14130f}.w.anc{outline:2px dashed #e0b44c}
+.act{display:flex;gap:2px;opacity:.6;margin-top:2px;align-items:center;flex-wrap:wrap}.me .act{justify-content:flex-end}
+.act button{background:none;border:0;padding:0 5px;font-size:.8rem;color:var(--mu)}
+.sys{align-self:center;font-size:.75rem;color:var(--mu);background:var(--card);border:1px solid var(--bd);padding:.25rem .7rem;border-radius:10px;text-align:center}
+#rb{display:none;padding:.4rem .9rem;background:var(--card);font-size:.75rem;color:var(--mu);justify-content:space-between;align-items:center;border-top:1px solid var(--bd)}
+#rb button{background:none;border:0;padding:0 6px}
+#tray{display:none;gap:.4rem;flex-wrap:wrap;padding:.5rem .6rem;background:var(--card);border-top:1px solid var(--bd)}
+#tray.on{display:flex}
+.bar{padding:.5rem .6rem;background:var(--card);border-top:1px solid var(--bd);display:flex;gap:.4rem;align-items:center}
+#msg{flex:1;min-width:0;border-radius:999px;padding:.65rem 1rem}
+#send{width:2.6rem;height:2.6rem;padding:0;border-radius:50%;background:var(--ac);color:var(--bg);border-color:transparent;flex:none}
+.vw{background:color-mix(in srgb,var(--or) 30%,transparent);box-shadow:inset 0 -2px 0 var(--or);border-radius:3px}
+.vwn{font-size:.7rem;color:var(--or);margin-right:6px;opacity:.95}
+.w{border-radius:3px}.w.sel,.g.sel{background:var(--ac);color:var(--bg)}.w.anc{outline:2px dashed var(--ac)}
 body.sm .w{cursor:pointer}
+
+/* settings sheet */
+#sm{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:70}
+#sm.on{display:flex}
+.sheet{background:var(--bg);border:1px solid var(--bd);border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:85dvh;overflow-y:auto;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom));animation:up .25s ease-out}
+.sheet h3{margin:0 0 .6rem;display:flex;justify-content:space-between;align-items:center}
+.fl{display:block;font-size:.8rem;color:var(--mu);margin:.7rem 0 .25rem}
+.sheet input:not([type=checkbox]),.sheet select{width:100%}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--bd);font-size:.9rem;color:var(--tx)}
+.srow{display:flex;gap:.5rem;margin-top:.9rem}.srow button{flex:1}
+
+/* explain panel */
 #pn{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;justify-content:center}
 #pn.on{display:flex}
-#pi{width:100%;max-width:700px;background:#161d26;border:1px solid #2f3b49;border-bottom:0;border-radius:16px 16px 0 0;padding:12px;max-height:46vh;overflow-y:auto;box-shadow:0 -6px 24px rgba(0,0,0,.5)}
-.ph{display:flex;gap:8px;align-items:flex-start}
-#ps{flex:1;resize:none;font-size:17px;font-weight:700;color:#e0b44c;font-family:Georgia,serif}
+#pi{width:100%;max-width:700px;background:var(--bg);border:1px solid var(--bd);border-bottom:0;border-radius:18px 18px 0 0;padding:.8rem .8rem calc(.8rem + env(safe-area-inset-bottom));max-height:46vh;overflow-y:auto;box-shadow:0 -6px 24px rgba(0,0,0,.35);animation:up .25s ease-out}
+.ph{display:flex;gap:.5rem;align-items:flex-start}
+#ps{flex:1;resize:none;font-size:1.05rem;font-weight:700;color:var(--ac);font-family:Georgia,serif}
 .ph button{width:36px;height:36px;padding:0;border-radius:50%}
-.acts{display:flex;gap:8px;margin-top:8px}.acts button{flex:1}
-.qrow{display:flex;gap:8px;margin-top:8px}.qrow input{flex:1}
-#pb{margin-top:10px;line-height:1.6;white-space:pre-wrap}
-#pb .am{font-weight:700;font-size:20px;color:#4cc38a;margin-bottom:4px}
-#pb .wl b{color:#4cc38a}#pb .tr{margin-top:8px;padding-top:8px;border-top:1px solid #2f3b49;color:#e0b44c;font-weight:700}
-.mini{font-size:12px;color:#8b98a5}
+.acts{display:flex;gap:.5rem;margin-top:.5rem}.acts button{flex:1}
+.qrow{display:flex;gap:.5rem;margin-top:.5rem}.qrow input{flex:1}
+.qrow button{background:var(--ac);color:var(--bg);border-color:transparent;font-weight:700}
+#pb{margin-top:.6rem;line-height:1.6;white-space:pre-wrap}
+#pb .am{font-weight:700;font-size:1.25rem;color:var(--gr);margin-bottom:4px}
+#pb .wl b{color:var(--gr)}#pb .tr{margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);color:var(--ac);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <input id="key" type="password" placeholder="Gemini API key">
-  <input id="model" value="gemini-3.5-flash-lite, gemini-3.8-flash" title="Models, comma separated. Next one is tried if one fails.">
-  <input id="topic" placeholder="Today's topic (e.g. planning a weekend trip)">
-  <select id="wg" title="Vocabulary group from your database"><option value="">📚 No vocabulary</option><option value="__load">📚 Load my words…</option></select>
-  <button id="start">▶ Start</button>
-  <button id="stop" class="r" disabled>■ Stop</button>
-  <button id="dl" class="g">⬇ TXT</button>
-  <button id="tg" class="g" title="When ON, tap words in the chat to select them. Double tap a word = sentence start, then tap the end word.">Select: Off</button>
-</header>
-<div id="members"></div>
-<div id="tabs"></div>
-<div id="chat"></div>
-<div id="typing"></div>
-<div id="rb"><span id="rbt"></span><button onclick="setReply(null)">✕</button></div>
-<div class="bar">
-  <select id="to"></select>
-  <input id="msg" placeholder="Write something in English…" disabled>
-  <button id="send" disabled>Send</button>
-  <label><input type="checkbox" id="long"> Long answers</label>
-  <button id="askall" class="g" disabled title="Ask everyone the question in the box">Ask all</button>
-  <button id="spark" class="g" disabled title="Make them start a new sub-conversation">Spark chat</button>
+<aside id="dr">
+  <div class="dh"><b>English Chat</b><span class="mini">Tap a friend to chat privately</span></div>
+  <div id="chats"></div>
+  <div class="df"><button onclick="closeDr();openSet()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg>Settings</button></div>
+</aside>
+<div id="ov" onclick="closeDr()"></div>
+
+<div id="app">
+  <div id="top">
+    <button class="ib" id="mbtn" onclick="openDr()" aria-label="Chats"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="bd" id="mb"></span></button>
+    <div class="av" id="ta"></div>
+    <div class="tt"><div id="tn"></div><div id="typing" data-d=""></div></div>
+    <button id="tg" class="g" title="When ON, tap words in the chat to select them. Double tap a word = sentence start, then tap the end word.">Select: Off</button>
+    <button id="start" title="Start chat" aria-label="Start"><svg class="ic" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+    <button id="stop" class="r" disabled title="Stop chat" aria-label="Stop"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+    <button class="ib" onclick="openSet()" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg></button>
+  </div>
+  <div id="members"></div>
+  <div id="chat"></div>
+  <div id="rb"><span id="rbt"></span><button onclick="setReply(null)">✕</button></div>
+  <div id="tray">
+    <select id="to"></select>
+    <button id="askall" class="g" disabled title="Ask everyone the question in the box">Ask all</button>
+    <button id="spark" class="g" disabled title="Make them start a new sub-conversation">Spark chat</button>
+  </div>
+  <div class="bar">
+    <button class="ib" id="plus" onclick="$('tray').classList.toggle('on')" aria-label="More"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <input id="msg" placeholder="Write something in English…" disabled>
+    <button id="send" disabled aria-label="Send"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+  </div>
 </div>
+
+<div id="sm" onclick="if(event.target===this)closeSet()"><div class="sheet">
+  <h3>Settings<button onclick="closeSet()">✕</button></h3>
+  <label class="fl" for="key">Gemini API key</label>
+  <input id="key" type="password" placeholder="AIza…" autocomplete="off">
+  <label class="fl" for="model">Models (comma separated, next one is tried if one fails)</label>
+  <input id="model" value="gemini-3.5-flash-lite, gemini-3.8-flash">
+  <label class="fl" for="topic">Today's topic</label>
+  <input id="topic" placeholder="e.g. planning a weekend trip">
+  <label class="fl" for="wg">Vocabulary group</label>
+  <select id="wg" title="Vocabulary group from your database"><option value="">📚 No vocabulary</option><option value="__load">📚 Load my words…</option></select>
+  <div class="opt"><span>Long answers</span><input type="checkbox" id="long"></div>
+  <div class="srow">
+    <button id="dl" class="g"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download TXT</button>
+    <button id="th" class="g" title="Theme"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>Theme</button>
+  </div>
+</div></div>
 
 <div id="pn"><div id="pi">
   <div class="ph"><textarea id="ps" rows="2" oninput="fit(this)"></textarea>
@@ -110,7 +194,14 @@ const chat=$("chat"),typing=$("typing");
 let view="group";const typ={},unread={},dmEp={},VIEWS=["group",...["Jason","Micheal","Eddie","Rossie","Ashlie"]];let lastDM=0;
 VIEWS.forEach(v=>{const d=document.createElement("div");d.className="view"+(v==="group"?" on":"");d.id="v-"+v;chat.appendChild(d);unread[v]=0;dmEp[v]=0});
 function T(v,t){typ[v]=t||"";if(v===view)typing.textContent=typ[v]}
-function tabs(){$("tabs").innerHTML=VIEWS.map(v=>`<button class="${v===view?"on":""}" onclick="openView('${v}')">${v==="group"?"👥 Group":"💬 "+v}${unread[v]?`<span class="bd">${unread[v]}</span>`:""}</button>`).join("")}
+function tabs(){
+  const last=v=>{const l=log.filter(m=>m.chat===v);return l[l.length-1]};
+  $("chats").innerHTML=VIEWS.map(v=>{const l=last(v),g=v==="group",c=g?"var(--ac)":col(v);
+    const pv=l?esc((l.who==="You"?"You: ":(g?l.who+": ":""))+snip(l.text||(l.st?"sticker":"photo"),38)):"No messages yet";
+    return `<div class="ci${v===view?" on":""}" onclick="openView('${v}');closeDr()"><div class="av" style="--c:${c}">${g?"👥":v[0]}</div><div class="cm"><div class="cn">${g?"Group chat":v}</div><div class="cp">${pv}</div></div>${unread[v]?`<span class="bd">${unread[v]}</span>`:""}</div>`}).join("");
+  const tot=VIEWS.reduce((a,v)=>a+(v===view?0:unread[v]),0);
+  $("mb").textContent=tot||"";$("mb").style.display=tot?"":"none";
+}
 function openView(v){view=v;unread[v]=0;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
   tabs();typing.textContent=typ[v]||"";$("to").style.display=v==="group"?"":"none";$("askall").style.display=$("spark").style.display=v==="group"?"":"none";
   $("msg").placeholder=v==="group"?"Write something in English…":"Private message to "+v+"…";setReply(null);chat.scrollTop=chat.scrollHeight}
@@ -347,7 +438,7 @@ $("wg").onchange=async()=>{
 };
 {const sv=localStorage.getItem("wgv");if(sv)loadWords().then(ok=>{if(ok){$("wg").value=sv;if($("wg").value!==sv)$("wg").value=""}})}
 $("start").onclick=async()=>{
-  if(!$("key").value.trim())return alert("Enter your Gemini API key.");
+  if(!$("key").value.trim()){openSet();setTimeout(()=>$("key").focus(),80);return}
   if($("wg").value&&$("wg").value!=="__load"&&!WORDS&&!await loadWords())return;
   localStorage.setItem("gk",$("key").value.trim());localStorage.setItem("gm5",$("model").value.trim());
   sys("Topic: "+($("topic").value||"anything"));fast=3;startUI();
@@ -484,6 +575,34 @@ Answer in Turkish, plain text, no markdown, max 90 words, using the message as c
   try{const r=await gem(prompt,max);if(kind!=="q")CACHE[ck]=r;if(my===rq)yaz(kind,r,q)}
   catch(e){if(my===rq)$("pb").innerHTML=`<span style="color:#ee6055">Error: ${esc(e.message)}</span> <button onclick="sor('${kind}')">Retry</button>`}
 }
+
+
+/* ═══ UI layer: drawer, settings sheet, header ═══ */
+function openDr(){tabs();$("dr").classList.add("on");$("ov").classList.add("on")}
+function closeDr(){$("dr").classList.remove("on");$("ov").classList.remove("on")}
+function openSet(){$("sm").classList.add("on")}
+function closeSet(){$("sm").classList.remove("on")}
+function ui(v){
+  const g=v==="group";
+  $("tn").textContent=g?"Group chat":v;
+  $("ta").textContent=g?"👥":v[0];$("ta").style.setProperty("--c",g?"var(--ac)":col(v));
+  typing.dataset.d=g?"Jason, Micheal, Eddie, Rossie, Ashlie":"private chat";
+  $("plus").style.display=g?"":"none";$("tray").classList.remove("on");
+}
+const _ov=openView;openView=function(v){_ov(v);ui(v)};
+ui("group");
+if(!$("key").value.trim())sys("Open ⚙ Settings: add your Gemini key and a topic, then press ▶ to start.");
+{let s=null;
+  document.addEventListener("touchstart",e=>{const t=e.touches[0];s=[t.clientX,t.clientY,t.clientX<24?"o":($("dr").classList.contains("on")?"c":"")]},{passive:true});
+  document.addEventListener("touchmove",e=>{if(!s||!s[2])return;const t=e.touches[0],dx=t.clientX-s[0],dy=Math.abs(t.clientY-s[1]);
+    if(s[2]==="o"&&dx>60&&dy<40){openDr();s=null}else if(s[2]==="c"&&dx<-60&&dy<40){closeDr();s=null}},{passive:true});
+}
+(function(){
+  const rd=()=>{try{return JSON.parse(localStorage.getItem("set"))||{}}catch{return{}}};
+  const ap=t=>{document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==="light"?"#f4f6fb":"#10131a"};
+  ap(rd().theme||"dark");
+  $("th").onclick=()=>{const s=rd(),t=(s.theme||"dark")==="dark"?"light":"dark";s.theme=t;try{localStorage.setItem("set",JSON.stringify(s))}catch{}ap(t)};
+})();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
