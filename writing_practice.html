@@ -1,614 +1,68 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10131a">
-<title>English Group Chat Simulator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat Simulator güncelleyici</title>
 <style>
-:root{--bg:#10131a;--card:#191e29;--bd:#2b3242;--tx:#edf0f7;--mu:#99a2b6;--ac:#8b9cff;--gr:#4cc38a;--rd:#ee6055;--or:#f0a23b;--der:#6cb2ff;--fs:16px}
-[data-theme=light]{--bg:#f4f6fb;--card:#fff;--bd:#dde2ee;--tx:#1b2030;--mu:#5f687d;--ac:#4357d6;--gr:#23915f;--rd:#c8372d;--or:#c97a00;--der:#1565c0}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{font-size:var(--fs)}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);height:100dvh;display:flex;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-button,select,input,textarea{font:inherit;color:inherit}
-input,select,textarea{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:.5rem .6rem;font-size:.9rem;min-width:0}
-input::placeholder,textarea::placeholder{color:var(--mu)}
-button{cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:.5rem .8rem;font-size:.88rem;transition:transform .12s,border-color .2s,filter .2s;display:inline-flex;align-items:center;justify-content:center;gap:.35rem}
-button:hover{border-color:var(--ac);filter:brightness(1.08)}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.45}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-button.g{background:var(--card);color:var(--tx)}
-button.r{background:var(--rd);color:#fff;border-color:transparent}
-button.y{background:var(--ac);color:var(--bg);border-color:transparent;font-weight:700}
-.ic{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
-.mini{font-size:.75rem;color:var(--mu)}
-.bd{background:var(--rd);color:#fff;border-radius:999px;padding:0 6px;min-width:1.2rem;text-align:center;font-size:.68rem;line-height:1.2rem;font-weight:700}
-
-/* layout */
-#app{flex:1;min-width:0;height:100%;display:flex;flex-direction:column}
-#dr{position:fixed;top:0;bottom:0;left:0;width:min(84vw,320px);background:var(--card);border-right:1px solid var(--bd);transform:translateX(-100%);transition:transform .25s ease;z-index:60;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#dr.on{transform:none}
-#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
-#ov.on{opacity:1;pointer-events:auto}
-.dh{padding:1rem 1rem .6rem;display:flex;flex-direction:column;gap:.15rem}
-.dh b{font-size:1.15rem}
-#chats{flex:1;overflow-y:auto;padding:.3rem .5rem}
-.ci{display:flex;align-items:center;gap:.7rem;padding:.6rem .6rem;border-radius:14px;cursor:pointer}
-.ci:hover{background:var(--bg)}.ci.on{background:var(--bg);box-shadow:inset 3px 0 0 var(--ac)}
-.cm{flex:1;min-width:0}
-.cn{font-weight:700;font-size:.95rem}
-.cp{font-size:.78rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.df{padding:.6rem .8rem;border-top:1px solid var(--bd)}
-.df button{width:100%;justify-content:flex-start;background:none;border:0;padding:.7rem .6rem}
-@media(min-width:900px){
-  #dr{position:static;transform:none;width:320px;flex:none;height:100%;transition:none;padding:0}
-  #ov{display:none}#mbtn{display:none}
-}
-#top{display:flex;align-items:center;gap:.4rem;padding:.45rem .6rem;background:var(--card);border-bottom:1px solid var(--bd)}
-.ib{width:2.4rem;height:2.4rem;padding:0;border-radius:50%;background:none;border:0;position:relative;flex:none}
-#mb{position:absolute;top:0;right:-2px;display:none}
-.tt{flex:1;min-width:0}
-#tn{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#typing{font-size:.72rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:auto;padding:0;font-style:normal}
-#typing:empty::before{content:attr(data-d)}
-#typing:not(:empty){color:var(--gr);font-style:italic}
-#start,#stop{width:2.4rem;height:2.4rem;padding:0;border-radius:50%;flex:none}
-#start{background:var(--ac);color:var(--bg);border-color:transparent}
-#start:disabled,#stop:disabled{display:none}
-#tg{padding:.3rem .6rem;font-size:.72rem;border-radius:999px;white-space:nowrap;flex:none}
-#members{display:none}
-#chat{flex:1;overflow-y:auto;padding:.8rem}
-#chat.pad{padding-bottom:48vh}
-.view{display:none;flex-direction:column;gap:.5rem}.view.on{display:flex}
-.sys.lk{cursor:pointer;background:var(--card);color:var(--gr);border:1px solid var(--gr)}
-.m{display:flex;gap:.5rem;max-width:86%;align-items:flex-end;border-radius:12px;animation:in .25s ease-out}
-.m.me{align-self:flex-end;flex-direction:row-reverse}
-.m.flash{animation:fl 1.2s}@keyframes fl{0%,60%{background:var(--bd)}100%{background:none}}
-@keyframes in{from{opacity:0;transform:translateY(8px) scale(.98)}}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.av{width:42px;height:42px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#fff;flex:none}
-.m .av{width:30px;height:30px;font-size:.8rem}
-#top .av{width:38px;height:38px}
-.b{background:var(--card);border:1px solid var(--bd);padding:.45rem .7rem;border-radius:16px;line-height:1.4;font-size:.95rem;white-space:pre-wrap;word-break:break-word}
-.b.nb{background:none;border:0;padding:0}
-.me .b{background:var(--ac);color:var(--bg);border-color:transparent}
-.n{font-size:.7rem;font-weight:700;color:var(--c);margin-bottom:2px}
-.q{border-left:3px solid var(--c);background:rgba(127,127,127,.12);padding:3px 8px;border-radius:6px;margin-bottom:5px;font-size:.75rem;cursor:pointer;color:var(--mu);white-space:normal}
-.q b{display:block;color:var(--c)}
-.me .q{border-color:var(--bg);color:var(--bg);background:rgba(0,0,0,.14)}
-.me .q b{color:var(--bg)}
-img.pic{max-width:240px;max-height:240px;border-radius:12px;display:block;margin-bottom:4px}
-.st{font-size:64px;line-height:1.1}
-.act{display:flex;gap:2px;opacity:.6;margin-top:2px;align-items:center;flex-wrap:wrap}.me .act{justify-content:flex-end}
-.act button{background:none;border:0;padding:0 5px;font-size:.8rem;color:var(--mu)}
-.sys{align-self:center;font-size:.75rem;color:var(--mu);background:var(--card);border:1px solid var(--bd);padding:.25rem .7rem;border-radius:10px;text-align:center}
-#rb{display:none;padding:.4rem .9rem;background:var(--card);font-size:.75rem;color:var(--mu);justify-content:space-between;align-items:center;border-top:1px solid var(--bd)}
-#rb button{background:none;border:0;padding:0 6px}
-#tray{display:none;gap:.4rem;flex-wrap:wrap;padding:.5rem .6rem;background:var(--card);border-top:1px solid var(--bd)}
-#tray.on{display:flex}
-.bar{padding:.5rem .6rem;background:var(--card);border-top:1px solid var(--bd);display:flex;gap:.4rem;align-items:center}
-#msg{flex:1;min-width:0;border-radius:999px;padding:.65rem 1rem}
-#send{width:2.6rem;height:2.6rem;padding:0;border-radius:50%;background:var(--ac);color:var(--bg);border-color:transparent;flex:none}
-.vw{background:color-mix(in srgb,var(--or) 30%,transparent);box-shadow:inset 0 -2px 0 var(--or);border-radius:3px}
-.vwn{font-size:.7rem;color:var(--or);margin-right:6px;opacity:.95}
-.w{border-radius:3px}.w.sel,.g.sel{background:var(--ac);color:var(--bg)}.w.anc{outline:2px dashed var(--ac)}
-body.sm .w{cursor:pointer}
-
-/* settings sheet */
-#sm{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:70}
-#sm.on{display:flex}
-.sheet{background:var(--bg);border:1px solid var(--bd);border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:85dvh;overflow-y:auto;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom));animation:up .25s ease-out}
-.sheet h3{margin:0 0 .6rem;display:flex;justify-content:space-between;align-items:center}
-.fl{display:block;font-size:.8rem;color:var(--mu);margin:.7rem 0 .25rem}
-.sheet input:not([type=checkbox]),.sheet select{width:100%}
-.opt{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--bd);font-size:.9rem;color:var(--tx)}
-.srow{display:flex;gap:.5rem;margin-top:.9rem}.srow button{flex:1}
-
-/* explain panel */
-#pn{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;justify-content:center}
-#pn.on{display:flex}
-#pi{width:100%;max-width:700px;background:var(--bg);border:1px solid var(--bd);border-bottom:0;border-radius:18px 18px 0 0;padding:.8rem .8rem calc(.8rem + env(safe-area-inset-bottom));max-height:46vh;overflow-y:auto;box-shadow:0 -6px 24px rgba(0,0,0,.35);animation:up .25s ease-out}
-.ph{display:flex;gap:.5rem;align-items:flex-start}
-#ps{flex:1;resize:none;font-size:1.05rem;font-weight:700;color:var(--ac);font-family:Georgia,serif}
-.ph button{width:36px;height:36px;padding:0;border-radius:50%}
-.acts{display:flex;gap:.5rem;margin-top:.5rem}.acts button{flex:1}
-.qrow{display:flex;gap:.5rem;margin-top:.5rem}.qrow input{flex:1}
-.qrow button{background:var(--ac);color:var(--bg);border-color:transparent;font-weight:700}
-#pb{margin-top:.6rem;line-height:1.6;white-space:pre-wrap}
-#pb .am{font-weight:700;font-size:1.25rem;color:var(--gr);margin-bottom:4px}
-#pb .wl b{color:var(--gr)}#pb .tr{margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);color:var(--ac);font-weight:700}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{color-scheme:light dark}
+body{font-family:system-ui,sans-serif;max-width:460px;margin:auto;padding:2rem 1rem;line-height:1.5}
+input{font:inherit;width:100%}
 </style>
 </head>
 <body>
-<aside id="dr">
-  <div class="dh"><b>English Chat</b><span class="mini">Tap a friend to chat privately</span></div>
-  <div id="chats"></div>
-  <div class="df"><button onclick="closeDr();openSet()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg>Settings</button></div>
-</aside>
-<div id="ov" onclick="closeDr()"></div>
-
-<div id="app">
-  <div id="top">
-    <button class="ib" id="mbtn" onclick="openDr()" aria-label="Chats"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="bd" id="mb"></span></button>
-    <div class="av" id="ta"></div>
-    <div class="tt"><div id="tn"></div><div id="typing" data-d=""></div></div>
-    <button id="tg" class="g" title="When ON, tap words in the chat to select them. Double tap a word = sentence start, then tap the end word.">Select: Off</button>
-    <button id="start" title="Start chat" aria-label="Start"><svg class="ic" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
-    <button id="stop" class="r" disabled title="Stop chat" aria-label="Stop"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
-    <button class="ib" onclick="openSet()" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg></button>
-  </div>
-  <div id="members"></div>
-  <div id="chat"></div>
-  <div id="rb"><span id="rbt"></span><button onclick="setReply(null)">✕</button></div>
-  <div id="tray">
-    <select id="to"></select>
-    <button id="askall" class="g" disabled title="Ask everyone the question in the box">Ask all</button>
-    <button id="spark" class="g" disabled title="Make them start a new sub-conversation">Spark chat</button>
-  </div>
-  <div class="bar">
-    <button class="ib" id="plus" onclick="$('tray').classList.toggle('on')" aria-label="More"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-    <input id="msg" placeholder="Write something in English…" disabled>
-    <button id="send" disabled aria-label="Send"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
-  </div>
-</div>
-
-<div id="sm" onclick="if(event.target===this)closeSet()"><div class="sheet">
-  <h3>Settings<button onclick="closeSet()">✕</button></h3>
-  <label class="fl" for="key">Gemini API key</label>
-  <input id="key" type="password" placeholder="AIza…" autocomplete="off">
-  <label class="fl" for="model">Models (comma separated, next one is tried if one fails)</label>
-  <input id="model" value="gemini-3.5-flash-lite, gemini-3.8-flash">
-  <label class="fl" for="topic">Today's topic</label>
-  <input id="topic" placeholder="e.g. planning a weekend trip">
-  <label class="fl" for="wg">Vocabulary group</label>
-  <select id="wg" title="Vocabulary group from your database"><option value="">📚 No vocabulary</option><option value="__load">📚 Load my words…</option></select>
-  <div class="opt"><span>Long answers</span><input type="checkbox" id="long"></div>
-  <div class="srow">
-    <button id="dl" class="g"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download TXT</button>
-    <button id="th" class="g" title="Theme"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>Theme</button>
-  </div>
-</div></div>
-
-<div id="pn"><div id="pi">
-  <div class="ph"><textarea id="ps" rows="2" oninput="fit(this)"></textarea>
-    <button class="g" onclick="sayS()" title="Listen">🔊</button><button class="g" onclick="undo()" title="Restore">↩</button><button class="g" onclick="closeP()">✕</button></div>
-  <div class="acts"><button class="y" onclick="sor('m')">🤖 Meaning</button><button class="y" onclick="sor('w')">📝 Word by word</button></div>
-  <div class="qrow"><input id="qi" placeholder="Ask Gemini (Turkish ok)…" onkeydown="if(event.key==='Enter')sor('q')"><button onclick="sor('q')">➤</button></div>
-  <div id="pb"></div>
-</div></div>
-
+<h2>Programını güncelle</h2>
+<p>Eski HTML dosyanı seç. Güncellenmiş tam dosya indirilecek.</p>
+<input type="file" id="f" accept=".html,.htm">
+<p id="s" role="status"></p>
 <script>
-const P=[
- {n:"Jason",c:"#e5733a",d:"sarcastic joker, loves memes and teasing"},
- {n:"Micheal",c:"#3aa6e5",d:"calm, smart, friendly; likes explaining English phrases and idioms"},
- {n:"Eddie",c:"#c9423f",d:"hot-headed, opinionated, argues easily but warm underneath"},
- {n:"Rossie",c:"#d94fa0",d:"flirty, playful, sweet, uses emojis"},
- {n:"Ashlie",c:"#4fb36b",d:"peacemaker, caring, notices feelings, mediates fights"}
-];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const chat=$("chat"),typing=$("typing");
-let view="group";const typ={},unread={},dmEp={},VIEWS=["group",...["Jason","Micheal","Eddie","Rossie","Ashlie"]];let lastDM=0;
-VIEWS.forEach(v=>{const d=document.createElement("div");d.className="view"+(v==="group"?" on":"");d.id="v-"+v;chat.appendChild(d);unread[v]=0;dmEp[v]=0});
-function T(v,t){typ[v]=t||"";if(v===view)typing.textContent=typ[v]}
-function tabs(){
-  const last=v=>{const l=log.filter(m=>m.chat===v);return l[l.length-1]};
-  $("chats").innerHTML=VIEWS.map(v=>{const l=last(v),g=v==="group",c=g?"var(--ac)":col(v);
-    const pv=l?esc((l.who==="You"?"You: ":(g?l.who+": ":""))+snip(l.text||(l.st?"sticker":"photo"),38)):"No messages yet";
-    return `<div class="ci${v===view?" on":""}" onclick="openView('${v}');closeDr()"><div class="av" style="--c:${c}">${g?"👥":v[0]}</div><div class="cm"><div class="cn">${g?"Group chat":v}</div><div class="cp">${pv}</div></div>${unread[v]?`<span class="bd">${unread[v]}</span>`:""}</div>`}).join("");
-  const tot=VIEWS.reduce((a,v)=>a+(v===view?0:unread[v]),0);
-  $("mb").textContent=tot||"";$("mb").style.display=tot?"":"none";
-}
-function openView(v){view=v;unread[v]=0;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
-  tabs();typing.textContent=typ[v]||"";$("to").style.display=v==="group"?"":"none";$("askall").style.display=$("spark").style.display=v==="group"?"":"none";
-  $("msg").placeholder=v==="group"?"Write something in English…":"Private message to "+v+"…";setReply(null);chat.scrollTop=chat.scrollHeight}
-function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.05;o.start();o.stop(a.currentTime+.12)}catch{}}
-function parseArr(txt){let arr=[];try{const m=txt.match(/\[[\s\S]*\]/)||txt.match(/\{[\s\S]*\}/);let v=JSON.parse(m?m[0]:txt);if(!Array.isArray(v))v=v.messages||Object.values(v).find(Array.isArray)||[v];arr=v}catch(e){}return arr}
-/* generic Gemini call with model fallback + retries. stale() -> true when the request is obsolete */
-async function api(prompt,maxTok,stale,vw){
-  const models=$("model").value.split(",").map(x=>x.trim()).filter(Boolean);
-  let j,r,lastErr="",dead=new Set();
-  for(let a=0;a<12;a++){
-    const live=models.filter(m=>!dead.has(m));
-    if(!live.length)throw new Error(lastErr||"No working model");
-    const mod=live[a%live.length];
-    const c=new AbortController();if(vw==="group")ctrl=c;const to=setTimeout(()=>c.abort(),15000);
-    T(vw,"Waiting for "+mod+"…");
-    try{
-      r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mod)}:generateContent`,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json","x-goog-api-key":$("key").value.trim()},
-        body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:1.05,maxOutputTokens:maxTok,...(/2\.5/.test(mod)?{thinkingConfig:{thinkingBudget:0}}:{})}})});
-      j=await r.json().catch(()=>({}));
-    }catch(e){if(stale())throw new DOMException("x","AbortError");r={ok:false,status:0};j={error:{message:e.name==="AbortError"?"timeout":e.message}};}
-    clearTimeout(to);
-    if(stale())throw new DOMException("x","AbortError");
-    if(!r.ok)sys("["+mod+"] FAIL "+r.status+" "+(j.error?.message||"").slice(0,200),vw);
-    if(r.ok)break;
-    lastErr=mod+": "+(j.error?.message||r.status);
-    if([400,401,403].includes(r.status)&&!/no longer|not found/i.test(lastErr))throw new Error(lastErr);
-    if(r.status===404||/no longer available|not found/i.test(lastErr)){dead.add(mod);continue;}
-    const wait=Math.min(2000*(a+1),15000);
-    T(vw,"Busy ("+mod+") — retry in "+Math.round(wait/1000)+"s");
-    await sleep(wait);
-    if(stale())throw new DOMException("x","AbortError");
-  }
-  if(!r||!r.ok)throw new Error(lastErr);
-  T(vw,"");
-  const cand=j.candidates?.[0];
-  return{txt:cand?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join("")||"",cand};
-}
-const col=n=>(P.find(p=>p.n===n)||{c:"#2a6df4"}).c;
-let fast=3,log=[],epoch=0,running=false,ctrl=null,RT=null;
-$("key").value=localStorage.getItem("gk")||"";
-$("model").value=localStorage.getItem("gm5")||"gemini-3.5-flash-lite, gemini-3.8-flash";
-$("members").innerHTML=P.map(p=>`<span style="--c:${p.c}">${p.n}</span>`).join("");
-$("to").innerHTML='<option value="">To: everyone</option>'+P.map(p=>`<option>${p.n}</option>`).join("");
-
-/* ═══ vocabulary from Firebase (collection "sozler") ═══ */
-let WORDS=null,WLOOK=new Map(),SAMPLE=[];const used={};
-const cl=k=>(k||"").replace(/\(.*?\)/g," ").replace(/\s+/g," ").trim();
-const grupOf=p=>p<2?"Bilmirem":p<5?"Orta":"Yaxsi";
-const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-function wordRe(a){
-  a=a.toLowerCase().trim();const t=a.split(/\s+/).map(reEsc);let body;
-  if(t.length>1)body=t.join("\\s+");
-  else body=a.length>=5?reEsc(a.slice(0,-1))+"\\p{L}{0,3}":reEsc(a)+"(?:s|es|ed|ing|d)?";
-  return new RegExp("(?<!\\p{L})"+body+"(?!\\p{L})","giu");
-}
-function poolFor(v){return WORDS.filter(w=>!w.sehv&&(v==="all"||(v==="yaz"?w.yazilmali:v==="ozel"?w.ozel:v.startsWith("g:")?w.qrup===v.slice(2):grupOf(w.puan||0)===v)))}
-function buildOptions(){
-  const c=v=>poolFor(v).length,sel=$("wg");
-  const gs=[...new Set(WORDS.map(w=>w.qrup).filter(q=>q&&!["Bilmirem","Orta","Yaxsi","Default"].includes(q)))].sort();
-  sel.innerHTML=`<option value="">📚 No vocabulary</option><option value="Bilmirem">📚 Bilmirem – low score (${c("Bilmirem")})</option><option value="Orta">📚 Orta (${c("Orta")})</option><option value="Yaxsi">📚 Well known (${c("Yaxsi")})</option><option value="all">📚 All words (${c("all")})</option><option value="yaz">✍️ To write (${c("yaz")})</option><option value="ozel">⭐ Special (${c("ozel")})</option>`+gs.map(g=>`<option value="g:${esc(g)}">🗂️ ${esc(g)} (${c("g:"+g)})</option>`).join("");
-}
-async function loadWords(){
-  if(WORDS)return true;const sel=$("wg");sel.disabled=true;
-  try{
-    for(let i=0;i<20&&!window.fbWords;i++)await sleep(300);
-    if(!window.fbWords)throw new Error("Firebase did not load (internet?)");
-    WORDS=(await window.fbWords()).map(w=>({...w,alts:cl(w.kelime).split(/[,;\/]/).map(x=>x.trim()).filter(Boolean)})).filter(w=>w.alts.length&&w.karsiligi);
-    WLOOK=new Map();WORDS.forEach(w=>w.alts.forEach(a=>WLOOK.set(a.toLowerCase(),w)));buildOptions();sel.disabled=false;return true;
-  }catch(e){alert("Could not load words: "+e.message);WORDS=null;sel.innerHTML='<option value="">📚 No vocabulary</option><option value="__load">📚 Load my words…</option>';sel.disabled=false;return false}
-}
-function sample(n=8){
-  const v=$("wg").value;if(!WORDS||!v||v==="__load")return[];
-  let pool=poolFor(v).map(w=>({w,k:Math.max(1,10-(w.puan||0))/(1+2*(used[w.id]||0))}));const out=[];
-  while(out.length<n&&pool.length){const t=pool.reduce((a,b)=>a+b.k,0);let r=Math.random()*t,i=0;for(;i<pool.length-1;i++){r-=pool[i].k;if(r<=0)break}out.push(pool[i].w);pool.splice(i,1)}
-  return out;
-}
-function vocabBlock(){
-  const s=sample(8);if(!s.length)return"";SAMPLE=[...s,...SAMPLE].slice(0,24);
-  return `Vocabulary practice: Subhan is currently learning these English words/phrases (Turkish meaning in brackets, only so you understand them):
-${s.map(w=>`- ${w.alts[0]} (${w.karsiligi})`).join("\n")}
-Work them in NATURALLY while chatting: roughly every third message from the friends should use one of these words (any grammatical form), only where it genuinely fits what is being said. Don't force the conversation around them, never list or define them, never mention they are practice words. Add "vw":["word exactly as listed"] to every message that uses one.
-`;
-}
-function findMarks(text,vw){
-  const cand=new Map();SAMPLE.forEach(w=>cand.set(w.id,w));
-  (vw||[]).forEach(v=>{const w=WLOOK.get(String(v).toLowerCase().trim());if(w)cand.set(w.id,w)});
-  const marks=[],hit=[];
-  for(const w of cand.values())for(const a of w.alts){const re=wordRe(a),m=re.exec(text);if(m){marks.push([m.index,m.index+m[0].length,w]);hit.push(w);break}}
-  hit.forEach(w=>used[w.id]=(used[w.id]||0)+1);
-  return{marks,hit};
-}
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const nm=w=>w==="You"?"Subhan":w;
-const snip=(t,n=60)=>{t=(t||"").replace(/\s+/g," ");return t.length>n?t.slice(0,n)+"…":t};
-
-/* ── words as tappable spans ── */
-const WRE=/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;
-function wordsHtml(text,m,marks){
-  let out="",last=0,i=0,mt;WRE.lastIndex=0;
-  while((mt=WRE.exec(text))){
-    const g=text.slice(last,mt.index);
-    if(g)out+=i?`<span class="g" data-m="${m}" data-g="${i-1}">${esc(g)}</span>`:esc(g);
-    const mk=marks&&marks.find(k=>mt.index<k[1]&&mt.index+mt[0].length>k[0]);
-    out+=`<span class="w${mk?" vw":""}" data-m="${m}" data-i="${i}"${mk?` title="${esc(mk[2].alts[0]+" = "+(mk[2].karsiligi||""))}"`:""}>${esc(mt[0])}</span>`;i++;last=mt.index+mt[0].length;
-  }
-  return{html:out+esc(text.slice(last)),n:i};
+function yama(){
+  const box=document.createElement("div");
+  box.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:1rem;z-index:80";
+  box.innerHTML=`<div class="sheet" style="border-radius:18px">
+    <h3>Başlamadan önce</h3>
+    <div id="nk"><label class="fl" for="ak">Gemini API key</label><input id="ak" type="password" placeholder="AIza…" autocomplete="off"></div>
+    <div id="nt"><label class="fl" for="at">Today's topic (konu)</label><input id="at" placeholder="e.g. planning a weekend trip"></div>
+    <div class="mini" id="ae" style="color:var(--rd);margin-top:.5rem"></div>
+    <div class="srow"><button id="ac">Vazgeç</button><button id="ao" class="y">Başlat</button></div>
+  </div>`;
+  document.body.appendChild(box);
+  const start=$("start"),eski=start.onclick,bos=id=>!$(id).value.trim();
+  start.onclick=()=>{
+    if(!bos("key")&&!bos("topic"))return eski();
+    $("nk").style.display=bos("key")?"":"none";
+    $("nt").style.display=bos("topic")?"":"none";
+    $("ak").value=$("at").value=$("ae").textContent="";
+    box.style.display="flex";
+    $(bos("key")?"ak":"at").focus();
+  };
+  const tamam=()=>{
+    const k=$("ak").value.trim(),t=$("at").value.trim();
+    if(bos("key")&&!k){$("ae").textContent="API key yaz.";$("ak").focus();return}
+    if(bos("topic")&&!t){$("ae").textContent="Konu yaz.";$("at").focus();return}
+    if(k){$("key").value=k;localStorage.setItem("gk",k)}
+    if(t)$("topic").value=t;
+    box.style.display="none";
+    eski();
+  };
+  $("ao").onclick=tamam;
+  $("ac").onclick=()=>box.style.display="none";
+  box.onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")tamam()};
 }
 
-/* ── messages ── */
-function add(who,text,x={}){
-  const id=log.length,me=who==="You",rep=(x.reply!=null&&log[x.reply])?x.reply:null;
-  const fm=(who!=="You"&&text&&WORDS)?findMarks(text,x.vw):{marks:[],hit:[]};
-  const wd=text?wordsHtml(text,id,fm.marks):{html:"",n:0};
-  log.push({id,chat:x.chat||"group",who,text,n:wd.n,vw:fm.hit.map(w=>w.alts[0]),reply:rep,imgq:x.img?x.imgq:null,st:x.sticker||null,t:new Date().toLocaleTimeString()});
-  const d=document.createElement("div");d.className="m"+(me?" me":"");d.id="m"+id;d.style.setProperty("--c",col(who));
-  let h="";
-  if(rep!=null){const r=log[rep];h+=`<div class="q" onclick="jump(${rep})"><b>${esc(nm(r.who))}</b>${esc(snip(r.text||(r.st?"sticker":"photo")))}</div>`}
-  if(x.img)h+=`<img class="pic" src="${esc(x.img)}" alt="">`;
-  if(x.sticker)h+=`<div class="st">${esc(x.sticker)}</div>`;
-  h+=wd.html;
-  const av=document.createElement("div");av.className="av";av.textContent=who[0];
-  const w=document.createElement("div");
-  if(!me)w.innerHTML=`<div class="n">${esc(who)}</div>`;
-  const b=document.createElement("div");b.className="b"+(!text&&!rep?" nb":"");b.innerHTML=h;w.appendChild(b);
-  const a=document.createElement("div");a.className="act";
-  a.innerHTML=fm.hit.map(w=>`<span class="vwn">📘 ${esc(w.alts[0])} = ${esc(w.karsiligi)}</span>`).join("")+`<button title="Reply" onclick="setReply(${id})">↩</button>`+(text?`<button title="Explain" onclick="explain(${id})">🔍</button>`:"");
-  w.appendChild(a);
-  if(!me)d.appendChild(av);d.appendChild(w);const cv=x.chat||"group";$("v-"+cv).appendChild(d);
-  if(cv===view)chat.scrollTop=chat.scrollHeight;else if(!me){unread[cv]++;tabs()}
-  return id;
-}
-function sys(t,v="group",open){const d=document.createElement("div");d.className="sys"+(open?" lk":"");d.textContent=t;if(open)d.onclick=()=>openView(open);$("v-"+v).appendChild(d);chat.scrollTop=chat.scrollHeight;}
-function jump(id){const e=$("m"+id);if(!e)return;e.scrollIntoView({block:"center",behavior:"smooth"});e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")}
-function setReply(id){RT=id;const r=$("rb");if(id==null){r.style.display="none";return}
-  const m=log[id];$("rbt").textContent="↩ Replying to "+nm(m.who)+": "+snip(m.text||"sticker",70);r.style.display="flex";$("msg").focus()}
-
-/* ── images from the internet by name (Wikipedia, then Wikimedia Commons) ── */
-async function jget(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);try{return await(await fetch(u,{signal:c.signal})).json()}finally{clearTimeout(t)}}
-const loads=u=>new Promise(r=>{const i=new Image();const t=setTimeout(()=>r(false),7000);i.onload=()=>{clearTimeout(t);r(true)};i.onerror=()=>{clearTimeout(t);r(false)};i.src=u});
-async function findImg(q){
-  q=encodeURIComponent(q);
-  const tries=[
-    async()=>{const j=await jget(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrlimit=4&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json&origin=*`);
-      return Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index).map(p=>p.thumbnail?.source).find(Boolean)},
-    async()=>{const j=await jget(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${q}&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*`);
-      return Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index).map(p=>p.imageinfo?.[0]?.thumburl).find(u=>u&&/\.(jpe?g|png|webp)/i.test(u))}
-  ];
-  for(const f of tries){try{const u=await f();if(u&&await loads(u))return u}catch{}}
-  return null;
-}
-
-const VIBES=["light banter and a joke","someone teases someone (friendly)","a small disagreement that heats up a bit","someone changes the subject slightly to something funny","a bit of playful flirting between two people","someone tries to calm things down","someone shares a short personal story","someone asks the others a question","everyone laughs / reacts to the last message","someone derails the chat and another pulls it back"];
-
-async function turn(my,opts={}){
-  const topic=$("topic").value.trim()||"anything casual";
-  const long=$("long").checked||opts.long;
-  const recent=log.filter(m=>m.chat==="group").slice(-30).map(m=>`#${m.id} ${nm(m.who)}${m.reply!=null?` (replying to #${m.reply})`:""}: ${m.text}${m.imgq?` [shared a photo of: ${m.imgq}]`:""}${m.st?` [sticker ${m.st}]`:""}`).join("\n");
-  const u=opts.userMsg;let dir="";
-  if(u){
-    const rm=u.reply!=null?log[u.reply]:null;
-    dir=`Subhan (the human) just wrote: "${u.text}"${u.to?` addressed to ${u.to}. ${u.to} MUST answer first.`:". Someone should answer naturally first, then others may react."}${rm?` It is a reply to #${rm.id} by ${nm(rm.who)}: "${snip(rm.text,100)}"${rm.who!=="You"?`, so ${rm.who} should answer first.`:"."}`:""} If Subhan's English has a mistake, one friend gently and jokingly corrects it, explaining the right usage with a short example.`;
-  }else if(opts.spark)dir="Start a fresh, fun sub-conversation among yourselves (not about the main topic necessarily).";
-  else dir="Continue chatting among yourselves. Current vibe: "+pick(VIBES)+". About 1 in 4 turns, one person directly asks Subhan a question or passes the ball to him by name (set \"to\":\"Subhan\").";
-  if(opts.askall)dir=`Subhan asked everyone: "${opts.askall}". Each of the 5 answers briefly in their own personality.`;
-  const prompt=`You simulate a lively WhatsApp-style group chat of 5 friends: ${P.map(p=>`${p.n} (${p.d})`).join("; ")}. The human is Subhan, an English learner practicing. Everyone in the group knows his name is Subhan and uses it naturally (often when talking to him or about him, not in every message; a nickname like "Sub" is ok). Topic: ${topic}.
-Rules: realistic casual texting, short messages (usually 3-14 words), lowercase ok, slang, occasional emojis/"lol"/"haha", natural reactions, banter, flirting, jokes, mild fights and make-ups. Use natural everyday English. Don't repeat yourselves. Don't act like assistants. Never write for Subhan.
-${long?"The human wants a longer, detailed explanation: the relevant person may write a longer message (up to ~120 words) but still in chat style.":"Keep every message short."}
-Optional fields per message: "reply_to": the #id of an older message it answers (only occasionally, about 1 in 4 messages, when someone is answering a specific earlier message or the chat is moving fast; most messages must have NO reply_to, never use it on two messages in a row); "img": a short search term for a real, well-known thing/place/animal/food/famous person to show a photo of (rare, about 1 in 8 messages, only when it fits naturally; just post it with a short reaction, don't describe it); "sticker": one emoji sent as a big sticker (sometimes, for reactions; text may be empty then).
-${vocabBlock()}
-Private DMs: occasionally (about 1 in 8 turns, never two turns in a row) a genuinely private matter comes up (a secret, gossip about another friend, a crush or flirting, an apology after a fight, asking Subhan for advice, a warning, jealousy, a personal problem). Then ONE friend sends Subhan a private DM INSTEAD of posting in the group: output that message with "dm":true. The DM text must naturally explain why they write privately (e.g. "didn't want to say this in the group, but..."). Don't mention the private matter in the group itself. Never use dm for ordinary banter.
-${dir}
-Output ONLY a JSON array of ${opts.askall?5:(fast>0?"2-3":"1-2")} objects: [{"speaker":"Name","text":"...","reply_to":12,"to":"optional name","img":"optional","sticker":"optional","dm":true,"vw":["optional"]}]. Speakers must be from: ${P.map(p=>p.n).join(", ")}.
-Conversation so far:
-${recent||"(empty — start the chat naturally about the topic)"}`;
-  const {txt,cand}=await api(prompt,long?6000:3000,()=>my!==epoch,"group");
-  let arr=parseArr(txt);
-  const norm=n=>P.find(p=>p.n.toLowerCase()===String(n||"").trim().toLowerCase());
-  arr=arr.map(x=>({...x,speaker:norm(x&&(x.speaker||x.name))?.n,text:x&&(x.text||x.message||""),sticker:x&&x.sticker?Array.from(String(x.sticker)).slice(0,2).join(""):"",dm:!!(x&&x.dm)}))
-    .filter(x=>x.speaker&&(x.text||x.sticker||x.img));
-  if(!arr.length)throw new Error("EMPTY finish="+(cand?.finishReason||"none")+" raw="+txt.slice(0,120));
-  return arr;
-}
-
-async function loop(my,opts){
-  running=true;
-  try{
-    while(my===epoch){
-      let arr;
-      for(let k=0;;k++){
-        try{arr=await turn(my,opts);break;}
-        catch(e){if(!/^EMPTY/.test(e.message)||k>=2)throw e;await sleep(1500);}
-      }
-      opts={};
-      for(const m of arr){
-        if(my!==epoch)return;
-        let isDM=!!m.dm;
-        if(isDM){const dl=log.filter(x=>x.chat===m.speaker);const last=dl[dl.length-1];
-          if(Date.now()-lastDM<120000||(last&&last.who!=="You")||!m.text)continue;}
-        const quick=fast>0&&!isDM;
-        await sleep(quick?1200+Math.random()*1800:10000+Math.random()*10000);
-        if(my!==epoch)return;
-        T("group",isDM?"":m.speaker+" is typing…");T(m.speaker,isDM?m.speaker+" is typing…":"");
-        const ip=!isDM&&m.img?findImg(String(m.img).slice(0,60)):Promise.resolve(null);
-        await sleep(1800+Math.min((m.text||"").length||12,160)*85+Math.random()*1800);
-        const url=await ip;
-        if(my!==epoch)return;
-        T("group","");T(m.speaker,"");
-        if(isDM){
-          add(m.speaker,m.text,{chat:m.speaker,vw:m.vw});lastDM=Date.now();beep();
-          sys("💬 "+m.speaker+" sent you a private message — tap to open","group",m.speaker);
-          continue;}
-        let rt=Number.isInteger(+m.reply_to)&&log[+m.reply_to]&&log[+m.reply_to].chat==="group"?+m.reply_to:null;
-        if(rt!=null){const gl=log.filter(x=>x.chat==="group"),last=gl[gl.length-1],toYou=log[rt].who==="You";
-          if((last&&last.reply!=null)||(rt===last.id&&!toYou&&Math.random()<.7)||(toYou&&Math.random()<.4))rt=null;}
-        if(!m.text&&!m.sticker&&!url)continue;
-        add(m.speaker,m.text||"",{reply:rt,img:url,imgq:m.img,sticker:m.sticker,vw:m.vw});
-        if(fast>0)fast--;
-      }
-    }
-  }catch(e){
-    if(e.name==="AbortError"||my!==epoch)return;
-    T("group","");sys("Error: "+e.message+" — chat paused. Press Start to resume.");stopUI();
-  }
-}
-
-function startUI(){$("start").disabled=true;$("stop").disabled=false;["msg","send","askall","spark"].forEach(i=>$(i).disabled=false);}
-function stopUI(){epoch++;ctrl&&ctrl.abort();running=false;VIEWS.forEach(v=>{dmEp[v]++;T(v,"")});$("start").disabled=false;$("stop").disabled=true;["msg","send","askall","spark"].forEach(i=>$(i).disabled=true);}
-tabs();
-$("wg").onchange=async()=>{
-  let v=$("wg").value;
-  if(v==="__load"){const ok=await loadWords();v=ok?(localStorage.getItem("wgv")||"Bilmirem"):"";$("wg").value=v;if($("wg").value!==v)$("wg").value="Bilmirem"}
-  localStorage.setItem("wgv",$("wg").value);SAMPLE=[];
+document.getElementById("f").onchange=async e=>{
+  const file=e.target.files[0],s=document.getElementById("s");
+  if(!file)return;
+  const html=await file.text(),i=html.lastIndexOf("</body>");
+  if(i<0||!html.includes('id="start"')){s.textContent="Bu, chat programının dosyası değil. Doğru dosyayı seç.";return}
+  if(html.includes("function yama()")){s.textContent="Bu dosya zaten güncellenmiş.";return}
+  const yeni=html.slice(0,i)+"<scr"+"ipt>\n("+yama+")();\n</scr"+"ipt>\n"+html.slice(i);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([yeni],{type:"text/html"}));
+  a.download="english-chat-yeni.html";
+  a.click();
+  s.textContent="Hazır: english-chat-yeni.html indirildi.";
 };
-{const sv=localStorage.getItem("wgv");if(sv)loadWords().then(ok=>{if(ok){$("wg").value=sv;if($("wg").value!==sv)$("wg").value=""}})}
-$("start").onclick=async()=>{
-  if(!$("key").value.trim()){openSet();setTimeout(()=>$("key").focus(),80);return}
-  if($("wg").value&&$("wg").value!=="__load"&&!WORDS&&!await loadWords())return;
-  localStorage.setItem("gk",$("key").value.trim());localStorage.setItem("gm5",$("model").value.trim());
-  sys("Topic: "+($("topic").value||"anything"));fast=3;startUI();
-  ctrl&&ctrl.abort();loop(++epoch,{});
-};
-$("stop").onclick=()=>{stopUI();sys("Chat stopped. You can download the TXT.");};
-function interrupt(opts){ctrl&&ctrl.abort();T("group","");loop(++epoch,opts);}
-async function dmReply(name){
-  const my=++dmEp[name],stale=()=>dmEp[name]!==my,p=P.find(x=>x.n===name);
-  const hist=log.filter(m=>m.chat===name).slice(-20).map(m=>`${nm(m.who)}: ${m.text}`).join("\n");
-  const grp=log.filter(m=>m.chat==="group").slice(-12).map(m=>`${nm(m.who)}: ${m.text}`).join("\n");
-  const long=$("long").checked||/detail|long|explain|elaborate/i.test((log.filter(m=>m.chat===name).pop()||{}).text||"");
-  const prompt=`You are ${name} (${p.d}) in a PRIVATE one-to-one chat with Subhan, an English learner who practices English by texting with friends. The others in the group (${P.filter(x=>x.n!==name).map(x=>x.n).join(", ")}) cannot see this private chat. Group topic: ${$("topic").value||"anything"}.
-Recent group chat (for context):
-${grp||"(nothing yet)"}
-Private chat so far:
-${hist}
-${vocabBlock()}Write ${name}'s next 1-3 text messages to Subhan: realistic casual texting, in character, continue the private matter naturally (secret, advice, flirting, gossip, apology...), react to what Subhan just said. Short messages${long?" (but Subhan wants a longer explanation, so up to ~120 words is fine)":""}. If Subhan made an English mistake, sometimes correct it kindly and playfully with a short example.
-Output ONLY a JSON array: [{"text":"...","vw":["optional word from the vocabulary list"]}]`;
-  try{
-    const {txt}=await api(prompt,long?4000:2500,stale,name);
-    const arr=parseArr(txt).map(x=>x&&{text:x.text||x.message,vw:x.vw}).filter(x=>x&&x.text);
-    if(!arr.length)throw new Error("Empty answer");
-    for(const t of arr){
-      if(stale())return;
-      T(name,name+" is typing…");
-      await sleep(1500+Math.min(t.text.length,160)*70+Math.random()*1200);
-      if(stale())return;
-      T(name,"");add(name,t.text,{chat:name,vw:t.vw});
-      await sleep(500+Math.random()*700);
-    }
-  }catch(e){if(e.name==="AbortError"||stale())return;T(name,"");sys("Error: "+e.message,name)}
-}
-function sendUser(){
-  const t=$("msg").value.trim();if(!t)return;
-  if(view!=="group"){const rp=RT;$("msg").value="";setReply(null);add("You",t,{chat:view,reply:rp});dmReply(view);return}
-  const to=$("to").value,rp=RT;$("msg").value="";setReply(null);
-  add("You",(to?"@"+to+" ":"")+t,{reply:rp});
-  fast=2+Math.floor(Math.random()*2);
-  interrupt({userMsg:{text:t,to,reply:rp},long:/detail|long|explain|elaborate/i.test(t)});
-}
-$("send").onclick=sendUser;
-$("msg").onkeydown=e=>{if(e.key==="Enter")sendUser();};
-$("askall").onclick=()=>{
-  if(view!=="group")return;const t=$("msg").value.trim();if(!t)return alert("Type your question in the box first.");
-  $("msg").value="";add("You","(to everyone) "+t);fast=5;interrupt({askall:t,long:$("long").checked});
-};
-$("spark").onclick=()=>{if(view!=="group")return;fast=3;interrupt({spark:true});};
-$("dl").onclick=()=>{
-  const body=`Topic: ${$("topic").value}\n\n`+log.map(m=>`[${m.t}] ${m.chat!=="group"?"[DM "+m.chat+"] ":""}${nm(m.who)}${m.reply!=null?` (↩ ${nm(log[m.reply].who)}: "${snip(log[m.reply].text,40)}")`:""}: ${m.text}${m.imgq?` [photo: ${m.imgq}]`:""}${m.st?` ${m.st}`:""}${m.vw&&m.vw.length?` [📘 ${m.vw.join(", ")}]`:""}`).join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"text/plain"}));
-  a.download="chat-"+Date.now()+".txt";a.click();
-};
-
-/* ═══ Explain panel (meaning / word by word / ask) ═══ */
-let MOD=false,SEL={m:-1,s:0,e:0},RM=false,ANC=null,LAST={m:-1,i:-1,t:0},ORIG="",rq=0;const CACHE={};
-const secili=()=>($("ps").value||"").trim()||ORIG;
-function rangeText(m,a,z){let t="";document.querySelectorAll(`#m${m} .w,#m${m} .g`).forEach(x=>{
-  if(x.classList.contains("w")){const i=+x.dataset.i;if(i>=a&&i<=z)t+=x.textContent}
-  else{const i=+x.dataset.g;if(i>=a&&i<z)t+=x.textContent}});return t.replace(/\s+/g," ").trim()}
-$("tg").onclick=()=>{MOD=!MOD;$("tg").className=MOD?"y":"g";$("tg").textContent="Select: "+(MOD?"On":"Off");document.body.classList.toggle("sm",MOD);if(!MOD)closeP();
-  else sys("Select is ON: tap a word. Double tap a word = sentence start, then tap the end word.")};
-chat.addEventListener("click",e=>{
-  if(!MOD)return;const w=e.target.closest(".w");if(!w)return;
-  const m=+w.dataset.m,i=+w.dataset.i,now=Date.now();
-  const dbl=LAST.m===m&&LAST.i===i&&now-LAST.t<450;LAST={m,i,t:now};
-  if(dbl){ANC={m,i};RM=true;SEL={m,s:i,e:i}}
-  else if(RM&&ANC&&ANC.m===m){SEL={m,s:Math.min(ANC.i,i),e:Math.max(ANC.i,i)};RM=false;ANC=null}
-  else{RM=false;ANC=null;SEL={m,s:i,e:i}}
-  paint();panel();
-  $("pb").innerHTML=RM?'<div class="mini">📍 Start selected. Now tap the end word.</div>':'<div class="mini">Pick a button below, or ask Gemini.</div>';
-});
-function paint(){
-  document.querySelectorAll(".sel,.anc").forEach(x=>x.classList.remove("sel","anc"));
-  if(SEL.m<0)return;
-  document.querySelectorAll(`#m${SEL.m} .w`).forEach(x=>{const i=+x.dataset.i;if(i>=SEL.s&&i<=SEL.e)x.classList.add("sel")});
-  document.querySelectorAll(`#m${SEL.m} .g`).forEach(x=>{const i=+x.dataset.g;if(i>=SEL.s&&i<SEL.e)x.classList.add("sel")});
-  if(RM&&ANC)document.querySelector(`#m${ANC.m} .w[data-i="${ANC.i}"]`)?.classList.add("anc");
-}
-function fit(t){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,110)+"px"}
-function undo(){$("ps").value=ORIG;fit($("ps"))}
-function panel(){ORIG=rangeText(SEL.m,SEL.s,SEL.e);$("ps").value=ORIG;fit($("ps"));$("pn").classList.add("on");chat.classList.add("pad")}
-function closeP(){rq++;SEL={m:-1,s:0,e:0};RM=false;ANC=null;LAST={m:-1,i:-1,t:0};ORIG="";paint();$("pn").classList.remove("on");chat.classList.remove("pad")}
-function explain(id){const m=log[id];if(!m||!m.n)return;SEL={m:id,s:0,e:m.n-1};RM=false;paint();panel();$("pb").textContent="";sor("m")}
-function sayS(){const t=secili();if(!t||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}
-
-async function gem(prompt,max){
-  const key=$("key").value.trim();if(!key)throw new Error("Enter your API key at the top.");
-  const models=$("model").value.split(",").map(x=>x.trim()).filter(Boolean);let err;
-  for(const mod of models){
-    const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
-    try{
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mod)}:generateContent`,{method:"POST",signal:c.signal,
-        headers:{"Content-Type":"application/json","x-goog-api-key":key},
-        body:JSON.stringify({systemInstruction:{parts:[{text:"Sen bir dil öğretmenisin. Cevabın TAMAMI Türkçe olmalı (sadece İngilizce kelime ve örnekler orijinal dilde kalır). Düz metin yaz, markdown kullanma."}]},
-          contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0,maxOutputTokens:max}})});
-      const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
-      const tx=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("").trim();
-      if(!tx)throw new Error("Empty answer");return tx;
-    }catch(e){err=e}finally{clearTimeout(t)}
-  }
-  throw err;
-}
-function yaz(kind,t,q){
-  const el=$("pb");
-  if(kind==="m"){const m=t.match(/^Anlam:\s*(.+)$/m),n=t.match(/^Not:\s*([\s\S]+)$/m);
-    el.innerHTML=m?`<div class="am">${esc(m[1])}</div>${n?`<div>${esc(n[1].trim())}</div>`:""}`:esc(t)}
-  else if(kind==="w"){el.innerHTML=t.split("\n").map(l=>{l=l.trim();if(!l)return"";
-    const c=l.match(/^Çeviri:\s*(.+)$/i);if(c)return`<div class="tr">${esc(c[1])}</div>`;
-    const k=l.indexOf("=");if(k>0)return`<div class="wl"><b>${esc(l.slice(0,k).trim())}</b> = ${esc(l.slice(k+1).trim())}</div>`;
-    return`<div class="wl">${esc(l)}</div>`}).join("")}
-  else el.innerHTML=`<div class="mini">❓ ${esc(q)}</div><div>${esc(t)}</div>`;
-}
-async function sor(kind){
-  if(SEL.m<0)return;const sel=secili();if(!sel)return;
-  const q=kind==="q"?($("qi").value||"").trim():"";if(kind==="q"&&!q)return;
-  const my=++rq,sent=log[SEL.m].text,ck=kind+"|"+sent+"|"+sel;
-  if(kind!=="q"&&CACHE[ck]){yaz(kind,CACHE[ck]);return}
-  $("pb").textContent="⏳";const n=sel.split(/\s+/).length;let prompt,max;
-  if(kind==="m"){max=1200;prompt=`Group chat message (casual texting): "${sent}"
-Selected part: "${sel}"
-What does the selected part mean IN THIS MESSAGE? Answer in Turkish, plain text, exactly this format:
-Anlam: the Turkish meaning it has here (short part: 1-5 words; whole sentence or longer: a natural Turkish translation)
-Not: max 25 words in Turkish: if it is slang, an idiom, a phrasal verb, an abbreviation or an informal texting form, say so and give the standard form; if inflected, give the base form; mention briefly another common meaning that does NOT apply here. If the sentence has an English mistake, say the correct version.
-Write in TURKISH.`}
-  else if(kind==="w"){max=Math.min(3000,900+45*n);prompt=`Group chat message: "${sent}"
-Selected part: "${sel}"
-Go through the selected part from start to end and give the Turkish meaning of EACH word as used here. One line per word, exactly "word = Turkish meaning". Do not skip any word. If several words form a phrasal verb, idiom or fixed expression, put them on ONE line (e.g. "give up = vazgeçmek"). Last line, exactly: "Çeviri: natural Turkish translation of the whole selected part".
-Plain text, no markdown. Write in TURKISH.`}
-  else{max=1500;prompt=`Group chat message: "${sent}"
-Selected part: "${sel}"
-The learner asks (possibly in Turkish): "${q}"
-Answer in Turkish, plain text, no markdown, max 90 words, using the message as context.`}
-  try{const r=await gem(prompt,max);if(kind!=="q")CACHE[ck]=r;if(my===rq)yaz(kind,r,q)}
-  catch(e){if(my===rq)$("pb").innerHTML=`<span style="color:#ee6055">Error: ${esc(e.message)}</span> <button onclick="sor('${kind}')">Retry</button>`}
-}
-
-
-/* ═══ UI layer: drawer, settings sheet, header ═══ */
-function openDr(){tabs();$("dr").classList.add("on");$("ov").classList.add("on")}
-function closeDr(){$("dr").classList.remove("on");$("ov").classList.remove("on")}
-function openSet(){$("sm").classList.add("on")}
-function closeSet(){$("sm").classList.remove("on")}
-function ui(v){
-  const g=v==="group";
-  $("tn").textContent=g?"Group chat":v;
-  $("ta").textContent=g?"👥":v[0];$("ta").style.setProperty("--c",g?"var(--ac)":col(v));
-  typing.dataset.d=g?"Jason, Micheal, Eddie, Rossie, Ashlie":"private chat";
-  $("plus").style.display=g?"":"none";$("tray").classList.remove("on");
-}
-const _ov=openView;openView=function(v){_ov(v);ui(v)};
-ui("group");
-if(!$("key").value.trim())sys("Open ⚙ Settings: add your Gemini key and a topic, then press ▶ to start.");
-{let s=null;
-  document.addEventListener("touchstart",e=>{const t=e.touches[0];s=[t.clientX,t.clientY,t.clientX<24?"o":($("dr").classList.contains("on")?"c":"")]},{passive:true});
-  document.addEventListener("touchmove",e=>{if(!s||!s[2])return;const t=e.touches[0],dx=t.clientX-s[0],dy=Math.abs(t.clientY-s[1]);
-    if(s[2]==="o"&&dx>60&&dy<40){openDr();s=null}else if(s[2]==="c"&&dx<-60&&dy<40){closeDr();s=null}},{passive:true});
-}
-(function(){
-  const rd=()=>{try{return JSON.parse(localStorage.getItem("set"))||{}}catch{return{}}};
-  const ap=t=>{document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==="light"?"#f4f6fb":"#10131a"};
-  ap(rd().theme||"dark");
-  $("th").onclick=()=>{const s=rd(),t=(s.theme||"dark")==="dark"?"light":"dark";s.theme=t;try{localStorage.setItem("set",JSON.stringify(s))}catch{}ap(t)};
-})();
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-const db=getFirestore(initializeApp({apiKey:"AIzaSyCo8L-ziEftkkDz8tDm0X0nKdUME4bKQNM",authDomain:"sozler-fc7c0.firebaseapp.com",projectId:"sozler-fc7c0",storageBucket:"sozler-fc7c0.firebasestorage.app",messagingSenderId:"234991221431",appId:"1:234991221431:web:da04cfca423a00704cab32"}));
-window.fbWords=async()=>(await getDocs(collection(db,"sozler"))).docs.map(d=>({id:d.id,...d.data()}));
 </script>
 </body>
 </html>
