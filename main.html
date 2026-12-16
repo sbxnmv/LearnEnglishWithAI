@@ -101,7 +101,7 @@ button:hover{border-color:var(--ac);filter:brightness(1.08)}
 .soru{text-align:center;font-size:.85rem;color:var(--mu);margin-top:1rem}
 .ans button small{margin:.2rem 0 0}
 .menu{display:flex;justify-content:space-between;width:100%;margin-bottom:.5rem;padding:1rem}
-.tools3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem}
+.tools3{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-bottom:1rem}
 .tools3 button{padding:.9rem .3rem;font-size:.85rem;font-weight:600}
 .kalan{font-size:1rem;margin-top:.4rem}.kalan b{font-size:1.3rem;color:var(--ac)}
 
@@ -541,7 +541,7 @@ function openSettings(b){
     kelime:['My words',()=>row('New word','Add','openAdd()')+row('Import from Excel','Import','openXls()')+row('Writing list','Open','openYaz()')+row('Translate clipboard','Translate','clipTr()')],
     ai:['AI',()=>row('Gemini key','Set up','openKey()')],
   };
-  const tools=`<div class="tools3">${[['Reddit Reader','reddit'],['Spotify Reader','spotify'],['Writing Practice','writing_practice']].map(([t,p])=>`<button onclick="location.href='${p}.html'">${t}</button>`).join('')}</div>`;
+  const tools=`<div class="tools3">${[['Spotify Reader','spotify'],['Writing Practice','writing_practice']].map(([t,p])=>`<button onclick="location.href='${p}.html'">${t}</button>`).join('')}</div>`;
   modal(b?`<h3><button onclick="openSettings()">‹ Back</button>${B[b][0]}<button onclick="closeModal()">✕</button></h3>${B[b][1]()}`
     :`<h3>Settings<button onclick="closeModal()">✕</button></h3>${tools}${Object.entries(B).map(([k,v])=>`<button class="menu" onclick="openSettings('${k}')">${v[0]}<span>›</span></button>`).join('')}`);
 }
