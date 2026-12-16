@@ -4,7 +4,7 @@
 
 Learn vocabulary, listen to podcasts and practice writing, all in the browser. No installation and no build step.
 
-**[▶ Open the live app](https://USERNAME.github.io/REPO/)**
+**[▶ Open the live app](https://sbxnmv.github.io/REPO/)**
 
 ## What is inside
 
@@ -37,7 +37,7 @@ Learn vocabulary, listen to podcasts and practice writing, all in the browser. N
 
 ## Getting started
 
-1. Open the [live app](https://USERNAME.github.io/REPO/).
+1. Open the [live app](https://sbxnmv.github.io/REPO/).
 2. For AI features, create a key in [Google AI Studio](https://aistudio.google.com/apikey).
 3. Enter the key in the app's settings.
 
@@ -46,7 +46,7 @@ Your Gemini key is stored only in your own browser. Never commit it to the repos
 ## Run locally
 
 ```bash
-git clone https://github.com/USERNAME/REPO.git
+git clone https://github.com/sbxnmv/REPO.git
 cd REPO
 python -m http.server 8000
 ```
