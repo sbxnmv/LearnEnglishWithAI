@@ -489,5 +489,74 @@ window.fbAdd=async(kelime,karsiligi,ornek)=>{
   return 'ok';
 };
 </script>
+<script>
+(function home(){
+const css=document.createElement('style');
+css.textContent=`
+:root{--bg:#10131a;--card:#191e29;--bd:#2b3242;--tx:#edf0f7;--mu:#99a2b6;--ac:#8b9cff}
+[data-theme=light]{--bg:#f4f6fb;--card:#fff;--bd:#dde2ee;--tx:#1b2030;--mu:#5f687d;--ac:#4357d6}
+#tg{display:none}.w.sel,.g.sel,.op{color:var(--bg)}
+#home{text-align:center;padding-top:14dvh}
+#home h1{font-size:1.9rem;line-height:1.2}
+#home p{color:var(--mu);margin:.6rem 0 1.4rem}
+#home input{border-radius:999px;padding:1rem 1.2rem;text-align:center}
+.big{display:block;width:100%;margin-top:.7rem;padding:.95rem;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);text-decoration:none;font-weight:700}
+.big.main{background:var(--ac);color:var(--bg);border-color:transparent}
+#home.done{padding-top:0;text-align:left}
+#home.done>:not(#yeni){display:none}
+#home:not(.done)>#yeni{display:none}`;
+document.body.appendChild(css);
+
+const wrap=$('#wrap'),durum=$('#durum'),out=$('#out');
+const h=document.createElement('div');h.id='home';
+h.innerHTML=`<h1>📖 Read Reddit,<br>learn English</h1>
+<p>Paste a post link to begin.</p>
+<input type="url" id="u" placeholder="Reddit link" autocomplete="off">
+<div id="adim" hidden>
+  <a class="big main" id="ac" target="_blank" rel="noopener">1. Open the post data</a>
+  <p>Select all, copy, then come back here.</p>
+  <button class="big" id="yp">2. Paste copied text</button>
+</div>
+<button class="big" id="yeni">← New link</button>`;
+wrap.replaceChildren(h,durum,out);
+durum.innerHTML='';
+MOD=true;document.body.classList.add('sm');
+
+const u=$('#u'),adim=$('#adim');
+let bekle=false;
+const hata=t=>durum.innerHTML=t?`<div class="err" style="text-align:center">${t}</div>`:'';
+u.oninput=()=>{
+  const id=parseLink(u.value);
+  adim.hidden=!id;bekle=!!id;
+  if(id)$('#ac').href=jsonUrl(id);
+  hata(id||!u.value?'':'This is not a Reddit post link.');
+};
+async function al(elle){
+  if(!bekle)return;
+  try{
+    const j=JSON.parse((await navigator.clipboard.readText()).trim());
+    const id=parseLink(u.value);
+    if(j[0].data.children[0].data.id!==id){if(elle)hata('The copied text belongs to another post.');return}
+    goster(ayristir(j));
+    bekle=false;h.classList.add('done');hata('');scrollTo(0,0);
+  }catch{if(elle)hata('Could not read it. Copy the whole page and allow clipboard access.')}
+}
+$('#yp').onclick=()=>al(true);
+addEventListener('focus',()=>al());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)al()});
+$('#yeni').onclick=()=>{
+  kapat();out.innerHTML='';u.value='';adim.hidden=true;h.classList.remove('done');
+};
+
+const eskiGem=gem;
+gem=async(p,m)=>{
+  if(!await getKey()){
+    const k=(prompt('Gemini API key:')||'').trim();
+    if(k){st('gkey',k);try{await idb.set('gkey',k)}catch{}}
+  }
+  return eskiGem(p,m);
+};
+})();
+</script>
 </body>
 </html>
