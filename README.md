@@ -4,7 +4,7 @@
 
 Learn vocabulary, listen to podcasts and practice writing, all in the browser. No installation and no build step.
 
-**[▶ Open the live app](https://sbxnmv.github.io/LearnEnglishWithAI/main.html/)**
+**[▶ Open the live app](https://sbxnmv.github.io/LearnEnglishWithAI/main.html)**
 
 ## What is inside
 
@@ -37,7 +37,7 @@ Learn vocabulary, listen to podcasts and practice writing, all in the browser. N
 
 ## Getting started
 
-1. Open the [live app](https://sbxnmv.github.io/LearnEnglishWithAI/main.html/).
+1. Open the [live app](https://sbxnmv.github.io/LearnEnglishWithAI/main.html).
 2. For AI features, create a key in [Google AI Studio](https://aistudio.google.com/apikey).
 3. Enter the key in the app's settings.
 
