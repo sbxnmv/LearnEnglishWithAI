@@ -610,5 +610,40 @@ import { getFirestore, collection, getDocs } from "https://www.gstatic.com/fireb
 const db=getFirestore(initializeApp({apiKey:"AIzaSyCo8L-ziEftkkDz8tDm0X0nKdUME4bKQNM",authDomain:"sozler-fc7c0.firebaseapp.com",projectId:"sozler-fc7c0",storageBucket:"sozler-fc7c0.firebasestorage.app",messagingSenderId:"234991221431",appId:"1:234991221431:web:da04cfca423a00704cab32"}));
 window.fbWords=async()=>(await getDocs(collection(db,"sozler"))).docs.map(d=>({id:d.id,...d.data()}));
 </script>
+<script>
+(function yama(){
+  const box=document.createElement("div");
+  box.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:1rem;z-index:80";
+  box.innerHTML=`<div class="sheet" style="border-radius:18px">
+    <h3>Başlamadan önce</h3>
+    <div id="nk"><label class="fl" for="ak">Gemini API key</label><input id="ak" type="password" placeholder="AIza…" autocomplete="off"></div>
+    <div id="nt"><label class="fl" for="at">Today's topic (konu)</label><input id="at" placeholder="e.g. planning a weekend trip"></div>
+    <div class="mini" id="ae" style="color:var(--rd);margin-top:.5rem"></div>
+    <div class="srow"><button id="ac">Vazgeç</button><button id="ao" class="y">Başlat</button></div>
+  </div>`;
+  document.body.appendChild(box);
+  const start=$("start"),eski=start.onclick,bos=id=>!$(id).value.trim();
+  start.onclick=()=>{
+    if(!bos("key")&&!bos("topic"))return eski();
+    $("nk").style.display=bos("key")?"":"none";
+    $("nt").style.display=bos("topic")?"":"none";
+    $("ak").value=$("at").value=$("ae").textContent="";
+    box.style.display="flex";
+    $(bos("key")?"ak":"at").focus();
+  };
+  const tamam=()=>{
+    const k=$("ak").value.trim(),t=$("at").value.trim();
+    if(bos("key")&&!k){$("ae").textContent="API key yaz.";$("ak").focus();return}
+    if(bos("topic")&&!t){$("ae").textContent="Konu yaz.";$("at").focus();return}
+    if(k){$("key").value=k;localStorage.setItem("gk",k)}
+    if(t)$("topic").value=t;
+    box.style.display="none";
+    eski();
+  };
+  $("ao").onclick=tamam;
+  $("ac").onclick=()=>box.style.display="none";
+  box.onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")tamam()};
+})();
+</script>
 </body>
 </html>
