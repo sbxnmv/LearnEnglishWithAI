@@ -274,19 +274,23 @@ function havuz(){
   });
 }
 
+/* Anki sırası: zamanı gelen öğrenme kartları → tekrarlar → yeni kartlar (günlük limitle) → 20 dk içindeki öğrenme kartları
+   "Continue" (S.extra) = Anki'deki Özel Çalışma: o gün için limitler kalkar, sıra AYNI kalır.
+   Böylece yanlış bilinen kart sadece zamanı gelince (1dk/10dk) geri döner, arada diğer yeni/tekrar kartları çıkar. */
 function sec(){
   const p=havuz(); if(!p.length)return null;
   const cur=S.cur?.id, rnd=a=>{const b=a.filter(w=>w.id!==cur),c=b.length?b:a;return c[Math.floor(Math.random()*c.length)]};
   if(!S.set.srs||S.filter==='sehv')return rnd(p);
-  const n=Date.now()/1000, g=gunluk()[S.lang];
+  const n=Date.now()/1000, g=gunluk()[S.lang], X=S.extra;
   const ogr=p.filter(w=>{const d=dur(w);return d==='learn'||d==='relearn'}).sort((a,b)=>a.sonraki_tekrar-b.sonraki_tekrar);
   const l1=ogr.filter(w=>w.sonraki_tekrar<=n); if(l1.length)return l1[0];
   const rv=p.filter(w=>dur(w)==='review'&&(w.sonraki_tekrar||0)<=n);
-  if(rv.length&&g.t<ANKI.REV_LIM)return rnd(rv);
+  if(rv.length&&(X||g.t<ANKI.REV_LIM))return rnd(rv);
   const nw=p.filter(w=>dur(w)==='new');
-  if(nw.length&&g.y<ANKI.NEW_LIM)return rnd(nw);
+  if(nw.length&&(X||g.y<ANKI.NEW_LIM))return rnd(nw);
+  if(X){const cr=p.filter(w=>dur(w)==='review'); if(cr.length)return rnd(cr)} /* yeni kalmadıysa zamanı gelmemiş tekrarları çalıştır (Anki'deki "önceden tekrar") */
   const l2=ogr.filter(w=>w.sonraki_tekrar<=n+ANKI.AHEAD); if(l2.length)return l2[0];
-  if(S.extra)return rnd(nw.length?nw:p);
+  if(X)return rnd(p);
   return null;
 }
 
