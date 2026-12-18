@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10131a">
-<title>Spotify Oku</title>
-<meta name="claude:search" content="Podcast bölümünü açıp İngilizce konuşmayı yazıya çeviren, çalarken kelimeleri vurgulayan ve seçilen kelime veya cümlenin Türkçe anlamını gösteren dil öğrenme sayfası. Koyu, yumuşak ve sade görünür; telefonda tek ekrana sığar.">
+<title>Spotify Reader</title>
+<meta name="claude:search" content="Language-learning page that opens a podcast episode, turns the English speech into a transcript, highlights words as they play, and shows the meaning of a selected word or sentence. Dark, soft and simple look; fits on one phone screen.">
 <style>
 :root{--bg:#10131a;--card:#191e29;--bd:#2b3242;--tx:#edf0f7;--mu:#99a2b6;--ac:#8b9cff;--gr:#4cc38a;--rd:#ee6055;--or:#f0a23b;--der:#6cb2ff;--fs:16px}
 [data-theme=light]{--bg:#f4f6fb;--card:#fff;--bd:#dde2ee;--tx:#1b2030;--mu:#5f687d;--ac:#4357d6;--gr:#23915f;--rd:#c8372d;--or:#c97a00;--der:#1565c0}
@@ -106,23 +106,23 @@ body.pm #src,body:not(.pm) #pl{display:none}
 <body>
 <div class="wrap" id="wrap">
   <div class="bar">
-    <button onclick="location.href=KOD1_URL" aria-label="Geri" data-i="back"></button>
-    <b id="ttl">Spotify Oku</b>
-    <button id="srb" onclick="srcT()" aria-label="Kaynak / oynatıcı" hidden></button>
-    <button onclick="openSet()" aria-label="Ayarlar" data-i="gear"></button>
+    <button onclick="location.href=KOD1_URL" aria-label="Back" data-i="back"></button>
+    <b id="ttl">Spotify Reader</b>
+    <button id="srb" onclick="srcT()" aria-label="Source / player" hidden></button>
+    <button onclick="openSet()" aria-label="Settings" data-i="gear"></button>
   </div>
 
   <div id="src">
     <div class="two">
-      <label class="fb go"><span data-i="head"></span>Ses dosyası<input type="file" id="af" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" hidden></label>
-      <label class="fb"><span data-i="doc"></span>Altyazı<input type="file" id="sf" accept=".srt,.vtt,.txt" hidden></label>
+      <label class="fb go"><span data-i="head"></span>Audio file<input type="file" id="af" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" hidden></label>
+      <label class="fb"><span data-i="doc"></span>Subtitles<input type="file" id="sf" accept=".srt,.vtt,.txt" hidden></label>
     </div>
     <div class="row">
-      <input type="text" id="lk" placeholder="Spotify bölüm linki ya da mp3" autocomplete="off" onkeydown="if(event.key==='Enter')linkBul()">
-      <button onclick="linkYapistir()" aria-label="Panodan yapıştır" data-i="paste"></button>
-      <button class="go" onclick="linkBul()" aria-label="Bul" data-i="find"></button>
+      <input type="text" id="lk" placeholder="Spotify episode link or mp3" autocomplete="off" onkeydown="if(event.key==='Enter')linkBul()">
+      <button onclick="linkYapistir()" aria-label="Paste from clipboard" data-i="paste"></button>
+      <button class="go" onclick="linkBul()" aria-label="Find" data-i="find"></button>
     </div>
-    <div id="sr"><div class="emp">Spotify bölüm linkini yapıştır<br>ya da ses dosyası seç.</div></div>
+    <div id="sr"><div class="emp">Paste a Spotify episode link<br>or choose an audio file.</div></div>
   </div>
 
   <div id="durum"></div>
@@ -130,14 +130,14 @@ body.pm #src,body:not(.pm) #pl{display:none}
   <div id="pl">
     <div id="out"></div>
     <div id="dk">
-      <div class="sk"><span id="t1">0:00</span><input type="range" id="sk" min="0" max="1000" value="0" aria-label="Konum"><span id="t2">0:00</span><button id="sp" onclick="hiz()">1×</button></div>
+      <div class="sk"><span id="t1">0:00</span><input type="range" id="sk" min="0" max="1000" value="0" aria-label="Position"><span id="t2">0:00</span><button id="sp" onclick="hiz()">1×</button></div>
       <div class="ctl">
-        <button id="sy" onclick="syncGit()" data-i="pin"><span>Takip</span></button>
-        <button id="lp" onclick="dongu()" data-i="rep"><span>Tekrar</span></button>
-        <button onclick="atla(-5)" data-i="rw"><span>−5 sn</span></button>
+        <button id="sy" onclick="syncGit()" data-i="pin"><span>Follow</span></button>
+        <button id="lp" onclick="dongu()" data-i="rep"><span>Repeat</span></button>
+        <button onclick="atla(-5)" data-i="rw"><span>−5 s</span></button>
         <button class="pp" id="pp" onclick="oyna()"></button>
-        <button onclick="atla(5)" data-i="ff"><span>+5 sn</span></button>
-        <button id="tg" onclick="toggleMod()" data-i="sel"><span>Seç</span></button>
+        <button onclick="atla(5)" data-i="ff"><span>+5 s</span></button>
+        <button id="tg" onclick="toggleMod()" data-i="sel"><span>Select</span></button>
       </div>
     </div>
   </div>
@@ -146,30 +146,30 @@ body.pm #src,body:not(.pm) #pl{display:none}
 <audio id="au" preload="auto"></audio>
 
 <div id="pn"><div id="pi">
-  <div class="ph"><span><button onclick="sayS()" aria-label="Dinle" data-i="spk"></button><button onclick="geri()" aria-label="Eski haline getir" data-i="undo"></button><button onclick="kapat()" aria-label="Kapat" data-i="x"></button></span>
-    <textarea id="ps" rows="2" oninput="fit(this)" aria-label="Seçilen metin (düzenlenebilir)"></textarea></div>
-  <div class="acts"><button class="go" onclick="sor('m')">Anlamı</button><button class="go" onclick="sor('w')">Kelime kelime</button></div>
-  <div class="qrow"><input type="text" id="qi" placeholder="Gemini’ye yaz…" autocomplete="off" onkeydown="if(event.key==='Enter')sor('q')"><button class="go" onclick="sor('q')" aria-label="Gönder" data-i="send"></button></div>
+  <div class="ph"><span><button onclick="sayS()" aria-label="Listen" data-i="spk"></button><button onclick="geri()" aria-label="Restore original" data-i="undo"></button><button onclick="kapat()" aria-label="Close" data-i="x"></button></span>
+    <textarea id="ps" rows="2" oninput="fit(this)" aria-label="Selected text (editable)"></textarea></div>
+  <div class="acts"><button class="go" onclick="sor('m')">Meaning</button><button class="go" onclick="sor('w')">Word by word</button></div>
+  <div class="qrow"><input type="text" id="qi" placeholder="Ask Gemini…" autocomplete="off" onkeydown="if(event.key==='Enter')sor('q')"><button class="go" onclick="sor('q')" aria-label="Send" data-i="send"></button></div>
   <div id="pb"></div>
 </div></div>
 
 <div id="md" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet">
-  <h3>Ayarlar<button onclick="$('#md').classList.remove('on')" aria-label="Kapat" data-i="x"></button></h3>
-  <label>Gemini API anahtarı <span id="ks"></span></label>
-  <div class="row"><input type="text" id="gk" placeholder="AIza… (kelime öğren sayfasında kayıtlıysa gerek yok)" autocomplete="off"><button onclick="kaydetKey()" aria-label="Kaydet" data-i="save"></button></div>
+  <h3>Settings<button onclick="$('#md').classList.remove('on')" aria-label="Close" data-i="x"></button></h3>
+  <label>Gemini API key <span id="ks"></span></label>
+  <div class="row"><input type="text" id="gk" placeholder="AIza… (not needed if saved on the word-learning page)" autocomplete="off"><button onclick="kaydetKey()" aria-label="Save" data-i="save"></button></div>
   <label>Model</label>
   <input type="text" id="gm" onchange="st('gmodel',this.value.trim()||'gemini-3.5-flash-lite')">
-  <label>Transkript parça uzunluğu (dakika). Kısa = zaman damgası daha doğru ama daha çok token</label>
+  <label>Transcript chunk length (minutes). Short = more accurate timestamps but more tokens</label>
   <input type="text" id="pw" inputmode="numeric" onchange="st('pwin',Math.max(2,Math.min(30,+this.value||10)))">
-  <label>Vurgu gecikmesi (sn). Vurgu geç geliyorsa +, erken geliyorsa −. Bluetooth kulaklıkta genelde +.</label>
-  <div class="of"><button onclick="ofs(-.5)">−.5</button><button onclick="ofs(-.1)">−.1</button><input type="number" id="ov" step="0.1" value="0" onchange="ofsSet(this.value)" aria-label="Vurgu gecikmesi saniye"><button onclick="ofs(.1)">+.1</button><button onclick="ofs(.5)">+.5</button></div>
+  <label>Highlight delay (s). If the highlight comes late use +, if early use −. With Bluetooth headphones it is usually +.</label>
+  <div class="of"><button onclick="ofs(-.5)">−.5</button><button onclick="ofs(-.1)">−.1</button><input type="number" id="ov" step="0.1" value="0" onchange="ofsSet(this.value)" aria-label="Highlight delay in seconds"><button onclick="ofs(.1)">+.1</button><button onclick="ofs(.5)">+.5</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* kelime öğren sayfasının dosya adı */
+/* file name of the word-learning page */
 const KOD1_URL='main.html';
-/* rehbere eklenen kelimelerin grup adı */
+/* group name for words added to my words */
 const GRUP='Podcast';
 window.GRUP_ADI=GRUP;
 
@@ -182,15 +182,15 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
 const fm=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(c).padStart(2,'0')}`:`${m}:${String(c).padStart(2,'0')}`};
 const mmss=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-/* metnin içine girmiş [17:00:33] gibi zaman damgalarını temizler */
+/* removes timestamps like [17:00:33] that slipped into the text */
 const TSRE=/[\[\(]\s*\d{1,3}:\d{2}(?::\d{2})?(?:[.,]\d+)?\s*[\]\)]\s*[-–:]?\s*/g;
 const temiz=s=>String(s||'').replace(TSRE,'').replace(/\s+/g,' ').trim();
 
-/* ikonlar */
+/* icons */
 const P={back:'M15 5l-7 7 7 7',gear:'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6',folder:'M3 6h6l2 2h10v11H3z',head:'M4 15v-3a8 8 0 0116 0v3M4 15h3v5H4zM17 15h3v5h-3z',doc:'M6 3h9l4 4v14H6zM9 12h7M9 16h5',paste:'M9 4h6v3H9zM7 5H5v16h14V5h-2',find:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',play:'M7 4l13 8-13 8z',pause:'M8 5v14M16 5v14',rw:'M11 6l-6 6 6 6M19 6l-6 6 6 6',ff:'M13 6l6 6-6 6M5 6l6 6-6 6',rep:'M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3',pin:'M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11zM12 7a3 3 0 100 6 3 3 0 000-6z',sel:'M9 4h6M9 20h6M12 4v16',spk:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',x:'M6 6l12 12M18 6L6 18',send:'M4 12l16-8-6 16-3-7z',ref:'M20 11a8 8 0 10-2 6M20 4v7h-7',mic:'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3',save:'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6'};
 const I={};for(const k in P)I[k]=`<svg class="ic" viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
 document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',I[e.dataset.i]));
-const ppSet=p=>{$('#pp').innerHTML=(p?I.play:I.pause)+`<span>${p?'Oynat':'Dur'}</span>`};ppSet(true);
+const ppSet=p=>{$('#pp').innerHTML=(p?I.play:I.pause)+`<span>${p?'Play':'Pause'}</span>`};ppSet(true);
 
 const set=ls('set',{});
 document.documentElement.dataset.theme=set.theme||'dark';
@@ -198,7 +198,11 @@ document.documentElement.style.setProperty('--fs',[16,18,20][(set.font||1)-1]+'p
 $('#gm').value=(!ls('gmodel','')||ls('gmodel','')==='gemini-2.5-flash-lite')?'gemini-3.5-flash-lite':ls('gmodel','');
 $('#pw').value=ls('pwin',10);
 
-/* ── Gemini anahtarı: kelime öğren ile aynı depo ── */
+/* language of the AI answers: same setting as the word-learning page (shared storage) */
+const HL=()=>ls('set',{}).hl||'tr';
+const HN=()=>({'en':'English','zh-CN':'Simplified Chinese','ru':'Russian','es':'Spanish','pt-BR':'Brazilian Portuguese','de':'German','fr':'French','ja':'Japanese','ko':'Korean','tr':'Turkish','az':'Azerbaijani'})[HL()]||'Turkish';
+
+/* ── Gemini key: same storage as the word-learning page ── */
 const idb=(()=>{try{
   const o=indexedDB.open('kv',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');
   const p=new Promise(r=>{o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)});
@@ -206,51 +210,51 @@ const idb=(()=>{try{
          set:(k,v)=>p.then(d=>d&&d.transaction('s','readwrite').objectStore('s').put(v,k))};
 }catch{return{get:async()=>null,set:async()=>0}}})();
 async function getKey(){let k=ls('gkey','');if(!k){try{k=(await idb.get('gkey'))||''}catch{}if(k)st('gkey',k)}return k}
-async function keyDurum(){const k=await getKey();$('#ks').textContent=k?'· kayıtlı: '+k.slice(0,4)+'…'+k.slice(-4):'· yok'}
+async function keyDurum(){const k=await getKey();$('#ks').textContent=k?'· saved: '+k.slice(0,4)+'…'+k.slice(-4):'· none'}
 async function kaydetKey(){
-  const v=$('#gk').value.trim(); if(!v)return toast('Anahtar boş');
+  const v=$('#gk').value.trim(); if(!v)return toast('Key is empty');
   st('gkey',v);try{await idb.set('gkey',v)}catch{}
-  $('#gk').value='';keyDurum();toast('Kaydedildi');
+  $('#gk').value='';keyDurum();toast('Saved');
 }
 keyDurum();
 function openSet(){keyDurum();$('#md').classList.add('on')}
 const modelAdi=()=>{const m=ls('gmodel','');return(!m||m==='gemini-2.5-flash-lite')?'gemini-3.5-flash-lite':m};
 
-/* ortak Gemini çağrısı (429/503'te bekleyip tekrar dener) */
+/* shared Gemini call (waits and retries on 429/503) */
 async function gemCall(body,key){
   const url=`https://generativelanguage.googleapis.com/v1beta/models/${modelAdi()}:generateContent`;
   for(let n=0;;n++){
     let r,j;
     try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});j=await r.json().catch(()=>({}))}
-    catch(e){if(n<3){await sleep(4000);continue}throw new Error('Ağ hatası')}
+    catch(e){if(n<3){await sleep(4000);continue}throw new Error('Network error')}
     if(r.ok){
       const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
       try{const u=ls('gusage',{}),x=u.d===today()?u:{d:today(),req:0,tok:0};x.req++;x.tok+=j.usageMetadata?.totalTokenCount||0;st('gusage',x)}catch{}
       return t;
     }
-    if([429,500,503].includes(r.status)&&n<4&&!STOP){showDurum(`⏳ Gemini yoğun/limit (${r.status}), ${15*(n+1)} sn bekleniyor…`);await sleep(15000*(n+1));continue}
+    if([429,500,503].includes(r.status)&&n<4&&!STOP){showDurum(`⏳ Gemini is busy / rate-limited (${r.status}), waiting ${15*(n+1)} s…`);await sleep(15000*(n+1));continue}
     throw new Error(j.error?.message||('HTTP '+r.status));
   }
 }
 async function gem(prompt,max){
   const key=await getKey();
-  if(!key)throw new Error('Önce Ayarlar’a Gemini anahtarını gir (ya da kelime öğren sayfasında kaydet, aynı adreste çalışır).');
-  const t=await gemCall({systemInstruction:{parts:[{text:'Sen bir dil öğretmenisin. Cevabın TAMAMI Türkçe olmalı (sadece İngilizce kelime ve örnekler orijinal dilde kalır). Düz metin yaz, markdown kullanma.'}]},
+  if(!key)throw new Error('Enter your Gemini key in Settings first (or save it on the word-learning page; it works on the same address).');
+  const t=await gemCall({systemInstruction:{parts:[{text:`You are a language teacher. Answer entirely in ${HN()} (English words and examples stay in the original). Plain text, no markdown.`}]},
     contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0,maxOutputTokens:max}},key);
-  if(!t)throw new Error('Boş cevap');
+  if(!t)throw new Error('Empty response');
   return t;
 }
 function showDurum(h){$('#durum').innerHTML=`<div class="mini">${h}</div>`}
 
-/* ═══ durum ═══ */
+/* ═══ state ═══ */
 const A=$('#au');
 let FILE=null,AURL='',DUR=0,CK='',SEGS=[],UPTO=0,OFF=0,W=[],ELS=[],CUR=-1,CURK=-1,FOLLOW=false,LOOP=false,LS0=0,LE0=0,BUSY=false,STOP=false,SRC='',REMOTE='',BLOB=null;
 
-/* iki görünüm: kaynak seçme / oynatıcı */
+/* two views: source picker / player */
 function pm(on){document.body.classList.toggle('pm',on);const b=$('#srb');b.hidden=!DUR;b.innerHTML=I[on?'folder':'head']}
 function srcT(){pm(!document.body.classList.contains('pm'))}
 
-/* ═══ dosya seçme ═══ */
+/* ═══ choosing a file ═══ */
 $('#af').onchange=async e=>{
   const f=e.target.files[0]; if(!f)return;
   A.pause(); FILE=f; REMOTE=''; BLOB=null; $('#sr').innerHTML='';
@@ -267,24 +271,24 @@ $('#af').onchange=async e=>{
 };
 $('#sf').onchange=async e=>{
   const f=e.target.files[0]; if(!f)return;
-  if(!FILE&&!REMOTE)return toast('Önce sesi seç');
+  if(!FILE&&!REMOTE)return toast('Choose the audio first');
   const segs=parseSub(await f.text());
-  if(!segs.length)return toast('Altyazı okunamadı (.srt / .vtt olmalı)');
-  SEGS=segs; UPTO=DUR; await save(); build(); acts(); toast('Altyazı yüklendi');
+  if(!segs.length)return toast('Could not read the subtitles (must be .srt / .vtt)');
+  SEGS=segs; UPTO=DUR; await save(); build(); acts(); toast('Subtitles loaded');
 };
 const save=async()=>{try{await idb.set(CK,{segs:SEGS,upto:UPTO,off:OFF,src:SRC})}catch{}};
 
 function acts(){
   const full=SEGS.length&&UPTO>=DUR-5;
   let h='';
-  if(BUSY)h=`<div class="prog"><i id="pg" style="width:${Math.min(100,UPTO/DUR*100)}%"></i></div><button onclick="STOP=true">Durdur</button>`;
-  else if(full)h=`<div class="rw2"><span class="ok">✓ Transkript hazır · ${SEGS.length} satır</span><button onclick="transcribe(0)" aria-label="Yeniden oluştur">${I.ref}</button></div>`;
-  else if(SEGS.length&&UPTO>0)h=`<div class="mini">Yarım kalmış: ${fm(UPTO)} / ${fm(DUR)}</div><div class="row"><button class="go" style="flex:1" onclick="transcribe(${UPTO})">${fm(UPTO)}’den devam et</button><button onclick="transcribe(0)">Baştan</button></div>`;
-  else h=`<button class="go" onclick="transcribe(0)">${I.mic}Transkript oluştur</button><div class="mini">Bir kez yapılır, sonra kayıtlı kalır. Altyazın varsa “Altyazı” ile de yükleyebilirsin.</div>`;
+  if(BUSY)h=`<div class="prog"><i id="pg" style="width:${Math.min(100,UPTO/DUR*100)}%"></i></div><button onclick="STOP=true">Stop</button>`;
+  else if(full)h=`<div class="rw2"><span class="ok">✓ Transcript ready · ${SEGS.length} lines</span><button onclick="transcribe(0)" aria-label="Regenerate">${I.ref}</button></div>`;
+  else if(SEGS.length&&UPTO>0)h=`<div class="mini">Incomplete: ${fm(UPTO)} / ${fm(DUR)}</div><div class="row"><button class="go" style="flex:1" onclick="transcribe(${UPTO})">Continue from ${fm(UPTO)}</button><button onclick="transcribe(0)">Start over</button></div>`;
+  else h=`<button class="go" onclick="transcribe(0)">${I.mic}Create transcript</button><div class="mini">Done once, then saved. If you have subtitles you can also load them with “Subtitles”.</div>`;
   $('#durum').innerHTML=(BUSY?'<div class="mini" id="lv"></div>':'')+h;
 }
 
-/* ═══ transkript üretme ═══ */
+/* ═══ creating the transcript ═══ */
 function mimeOf(f){
   if(f.type&&f.type.startsWith('audio/'))return f.type==='audio/mpeg'?'audio/mp3':f.type;
   const x=f.name.split('.').pop().toLowerCase();
@@ -295,19 +299,19 @@ function upload(f,key,mime){return new Promise((res,rej)=>{
   const body=new Blob([`--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({file:{display_name:f.name.slice(0,60)}})}\r\n--${B}\r\nContent-Type: ${mime}\r\n\r\n`,f,`\r\n--${B}--`]);
   const x=new XMLHttpRequest(); x.open('POST','https://generativelanguage.googleapis.com/upload/v1beta/files');
   x.setRequestHeader('x-goog-api-key',key);x.setRequestHeader('X-Goog-Upload-Protocol','multipart');x.setRequestHeader('Content-Type','multipart/related; boundary='+B);
-  x.upload.onprogress=e=>{if(e.lengthComputable)lv(`⬆️ Ses Gemini’ye yükleniyor… %${Math.round(e.loaded/e.total*100)}`)};
-  x.onload=()=>{let j;try{j=JSON.parse(x.responseText)}catch{return rej(new Error('Yükleme cevabı okunamadı'))}
+  x.upload.onprogress=e=>{if(e.lengthComputable)lv(`⬆️ Uploading audio to Gemini… ${Math.round(e.loaded/e.total*100)}%`)};
+  x.onload=()=>{let j;try{j=JSON.parse(x.responseText)}catch{return rej(new Error('Could not read the upload response'))}
     if(x.status>=300)rej(new Error(j.error?.message||('HTTP '+x.status)));else res(j.file)};
-  x.onerror=()=>rej(new Error('Yükleme başarısız (internet ya da dosya çok büyük)'));
+  x.onerror=()=>rej(new Error('Upload failed (internet or file too large)'));
   x.send(body);
 })}
 async function hazirBekle(file,key){
   while(file.state==='PROCESSING'){
-    lv('⚙️ Gemini sesi işliyor…'); await sleep(3000);
+    lv('⚙️ Gemini is processing the audio…'); await sleep(3000);
     const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${file.name}`,{headers:{'x-goog-api-key':key}});
     file=(await r.json())||file;
   }
-  if(file.state&&file.state!=='ACTIVE')throw new Error('Gemini bu ses dosyasını işleyemedi ('+file.state+'). mp3 olarak dene.');
+  if(file.state&&file.state!=='ACTIVE')throw new Error('Gemini could not process this audio file ('+file.state+'). Try mp3.');
   return file;
 }
 const lv=t=>{const e=$('#lv');if(e)e.textContent=t};
@@ -323,29 +327,29 @@ function parseLines(txt,a){
     const text=temiz(m[4]).replace(/^\[?[A-Za-z ]{1,20}\]?:\s+(?=[A-Z])/,'').trim();
     if(text)out.push({t,text});
   });
-  /* Gemini bazen pencereye göre göreli süre verir: algıla ve düzelt */
+  /* Gemini sometimes gives times relative to the window: detect and fix */
   if(a>60&&out.length&&Math.max(...out.map(x=>x.t))<a-5)out.forEach(x=>x.t+=a);
   return out;
 }
 async function transcribe(from){
   if(BUSY)return;
-  if(!FILE&&!REMOTE)return toast('Önce ses dosyasını seç ya da link yapıştır');
-  const key=await getKey(); if(!key)return toast('Önce Ayarlar’a Gemini anahtarını gir');
+  if(!FILE&&!REMOTE)return toast('Choose an audio file or paste a link first');
+  const key=await getKey(); if(!key)return toast('Enter your Gemini key in Settings first');
   BUSY=true;STOP=false;SRC='g';
   if(from===0){SEGS=[];UPTO=0;build()}
-  acts(); lv('Başlıyor…');
+  acts(); lv('Starting…');
   try{
     let blob=null,file,mime;
     try{blob=await getBlob()}catch(e){blob=null}
     if(blob){mime=mimeOf(blob);file=await upload(blob,key,mime);file=await hazirBekle(file,key)}
-    else{mime='audio/mp3';file={uri:REMOTE,mimeType:mime};lv('Ses indirilemedi, adres Gemini’ye doğrudan veriliyor (deneysel)…')}
+    else{mime='audio/mp3';file={uri:REMOTE,mimeType:mime};lv('Could not download the audio, passing the address to Gemini directly (experimental)…')}
     const WIN=Math.max(2,Math.min(30,+ls('pwin',10)||10))*60;
     for(let a=from;a<DUR-1&&!STOP;a+=WIN){
       const b=Math.min(a+WIN,DUR);
       let cur=a,covered=false;
-      /* Gemini yarıda kesebilir: pencere dolana kadar kaldığı yerden devam ettir */
+      /* Gemini may cut off midway: keep continuing from where it stopped until the window is full */
       for(let tur=0;tur<8&&!STOP;tur++){
-        lv(`🎙️ Yazıya çevriliyor: ${fm(cur)} – ${fm(b)} / ${fm(DUR)}`);
+        lv(`🎙️ Transcribing: ${fm(cur)} – ${fm(b)} / ${fm(DUR)}`);
         const prompt=`Transcribe the English speech in this audio file from ${mmss(cur)} to ${mmss(b)} (MM:SS, measured from the very beginning of the whole file). Transcribe EVERYTHING that is said in this range until the end of the range; do not stop early and do not summarize.
 Output one line per sentence or short phrase (each line at most about 12 seconds of speech). Format of every line, exactly:
 MM:SS text
@@ -356,67 +360,67 @@ where MM:SS is the time in the WHOLE file at which that line starts (minutes may
         for(const l of L){if(l.t>last+.01){SEGS.push(l);last=l.t;add++}}
         UPTO=Math.max(UPTO,Math.min(b,last)); await save(); build();
         const p=$('#pg');if(p)p.style.width=Math.min(100,UPTO/DUR*100)+'%';
-        if(!add){covered=true;break}          /* yeni satır yok: bu aralıkta konuşma bitmiş */
-        if(last>=b-12){covered=true;break}    /* pencerenin sonuna ulaştı */
-        cur=last;                              /* yarıda kalmış: buradan devam */
+        if(!add){covered=true;break}          /* no new lines: speech in this range has ended */
+        if(last>=b-12){covered=true;break}    /* reached the end of the window */
+        cur=last;                              /* cut off midway: continue from here */
       }
       if(covered)UPTO=b;
       await save();
     }
-  }catch(e){$('#durum').insertAdjacentHTML('beforeend',`<div class="err">Hata: ${esc(e.message)}</div>`)}
+  }catch(e){$('#durum').insertAdjacentHTML('beforeend',`<div class="err">Error: ${esc(e.message)}</div>`)}
   BUSY=false;
   const err=$('#durum .err');
   acts(); if(err)$('#durum').insertAdjacentHTML('beforeend',err.outerHTML);
 }
 
-/* ═══ link ile açma ═══
-   Spotify sesi şifreli olduğu için linkten ses alınamaz. Bölümün adı Spotify’dan okunur,
-   aynı bölüm Apple Podcasts dizininde aranır ve podcastin kendi (herkese açık) mp3 adresi çalınır. */
+/* ═══ opening with a link ═══
+   Spotify audio is encrypted, so audio cannot be taken from the link. The episode title is read from Spotify,
+   the same episode is searched in the Apple Podcasts directory, and the podcast's own (public) mp3 address is played. */
 function jsonp(url){return new Promise((res,rej)=>{
   const cb='jp'+Date.now(),sc=document.createElement('script');
   const done=()=>{clearTimeout(t);delete window[cb];sc.remove()};
-  const t=setTimeout(()=>{done();rej(new Error('zaman aşımı'))},12000);
+  const t=setTimeout(()=>{done();rej(new Error('timeout'))},12000);
   window[cb]=d=>{done();res(d)};
-  sc.onerror=()=>{done();rej(new Error('ağ hatası'))};
+  sc.onerror=()=>{done();rej(new Error('network error'))};
   sc.src=url+'&callback='+cb;document.head.appendChild(sc);
 })}
 async function linkYapistir(){
-  try{$('#lk').value=(await navigator.clipboard.readText()).trim();linkBul()}catch{toast('Pano okunamadı, elle yapıştır')}
+  try{$('#lk').value=(await navigator.clipboard.readText()).trim();linkBul()}catch{toast('Could not read the clipboard, paste manually')}
 }
 async function linkBul(){
-  const u=$('#lk').value.trim(); if(!u)return toast('Link yapıştır');
+  const u=$('#lk').value.trim(); if(!u)return toast('Paste a link');
   const sr=$('#sr');
   if(/^https?:\/\/\S+\.(mp3|m4a|aac|ogg|wav|flac)(\?\S*)?$/i.test(u))return remoteYukle(u);
   if(/^https?:\/\/\S+$/.test(u)&&!/spotify\.com/i.test(u))return remoteYukle(u);
   if(!/open\.spotify\.com\/(intl-[a-z]+\/)?episode\//i.test(u)){
-    sr.innerHTML='<div class="err">Spotify bölüm linki (open.spotify.com/episode/…) ya da doğrudan mp3 adresi yapıştır.</div>';return}
-  sr.innerHTML='<div class="mini">⏳ Bölüm adı okunuyor…</div>';
+    sr.innerHTML='<div class="err">Paste a Spotify episode link (open.spotify.com/episode/…) or a direct mp3 address.</div>';return}
+  sr.innerHTML='<div class="mini">⏳ Reading episode title…</div>';
   let title='';
   try{const r=await fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(u));title=(await r.json()).title||''}catch{}
-  sr.innerHTML=`<div class="mini">Bölüm adı ${title?'bulundu':'okunamadı, elle yaz'}. Gerekirse düzeltip ara:</div>
-    <div class="row"><input type="text" id="qt" value="${esc(title)}" onkeydown="if(event.key==='Enter')ara()"><button class="go" onclick="ara()" aria-label="Ara">${I.find}</button></div><div id="rs"></div>`;
+  sr.innerHTML=`<div class="mini">Episode title ${title?'found':'could not be read, type it'}. Edit if needed and search:</div>
+    <div class="row"><input type="text" id="qt" value="${esc(title)}" onkeydown="if(event.key==='Enter')ara()"><button class="go" onclick="ara()" aria-label="Search">${I.find}</button></div><div id="rs"></div>`;
   if(title)ara();
 }
 let RES=[];
 async function ara(){
-  const q=($('#qt').value||'').trim(); if(!q)return toast('Bölüm adı yaz');
-  $('#rs').innerHTML='<div class="mini">⏳ Aranıyor…</div>';
+  const q=($('#qt').value||'').trim(); if(!q)return toast('Type the episode title');
+  $('#rs').innerHTML='<div class="mini">⏳ Searching…</div>';
   try{
     const d=await jsonp('https://itunes.apple.com/search?media=podcast&entity=podcastEpisode&limit=12&term='+encodeURIComponent(q));
     RES=(d.results||[]).filter(x=>x.episodeUrl);
-    if(!RES.length){$('#rs').innerHTML='<div class="err">Bulunamadı. Bu bölüm sadece Spotify’da olabilir ya da adı farklı yazılmıştır. Adı değiştirip tekrar dene, ya da mp3 adresini / ses dosyasını elle ver.</div>';return}
-    $('#rs').innerHTML='<div class="mini">Doğru bölümü seç:</div>'+RES.map((x,i)=>`<button class="res" onclick="sec(${i})"><b>${esc(x.trackName)}</b><span class="mini">${esc(x.collectionName)} · ${x.trackTimeMillis?fm(x.trackTimeMillis/1000):''} · ${esc((x.releaseDate||'').slice(0,10))}</span></button>`).join('');
-  }catch(e){$('#rs').innerHTML=`<div class="err">Arama başarısız: ${esc(e.message)}</div>`}
+    if(!RES.length){$('#rs').innerHTML='<div class="err">Not found. This episode may be Spotify-only or the title may be spelled differently. Change the title and try again, or provide the mp3 address / audio file manually.</div>';return}
+    $('#rs').innerHTML='<div class="mini">Choose the right episode:</div>'+RES.map((x,i)=>`<button class="res" onclick="sec(${i})"><b>${esc(x.trackName)}</b><span class="mini">${esc(x.collectionName)} · ${x.trackTimeMillis?fm(x.trackTimeMillis/1000):''} · ${esc((x.releaseDate||'').slice(0,10))}</span></button>`).join('');
+  }catch(e){$('#rs').innerHTML=`<div class="err">Search failed: ${esc(e.message)}</div>`}
 }
 function sec(i){const x=RES[i];if(x)remoteYukle(x.episodeUrl.replace(/^http:/,'https:'),x.trackName)}
 async function remoteYukle(url,ad){
   A.pause();
   if(AURL){URL.revokeObjectURL(AURL);AURL=''}
   FILE=null;BLOB=null;REMOTE=url;
-  showDurum('⏳ Ses açılıyor…');
+  showDurum('⏳ Opening audio…');
   A.src=url;
   const ok=await new Promise(r=>{const t=setTimeout(()=>r(false),20000);A.onloadedmetadata=()=>{clearTimeout(t);r(true)};A.onerror=()=>{clearTimeout(t);r(false)}});
-  if(!ok){REMOTE='';$('#durum').innerHTML='<div class="err">Ses açılamadı (adres engelli ya da bozuk olabilir). Dosyayı indirip “Ses dosyası” ile ver.</div>';return}
+  if(!ok){REMOTE='';$('#durum').innerHTML='<div class="err">Could not open the audio (the address may be blocked or broken). Download the file and give it with “Audio file”.</div>';return}
   DUR=A.duration||0;CK='tr|url|'+url;
   let c=null;try{c=await idb.get(CK)}catch{}
   SEGS=c?.segs||[];UPTO=c?.upto||0;OFF=c?.off||0;SRC=c?.src||'';
@@ -431,14 +435,14 @@ async function getBlob(){
   const ways=[REMOTE,'https://corsproxy.io/?url='+encodeURIComponent(REMOTE),'https://api.allorigins.win/raw?url='+encodeURIComponent(REMOTE)];
   for(const u of ways){
     try{
-      lv('⬇️ Ses indiriliyor…');
+      lv('⬇️ Downloading audio…');
       const r=await fetch(u); if(!r.ok)throw new Error('HTTP '+r.status);
-      const b=await r.blob(); if(b.size<10000)throw new Error('küçük cevap');
+      const b=await r.blob(); if(b.size<10000)throw new Error('response too small');
       b.name=decodeURIComponent((REMOTE.split('?')[0].split('/').pop()||'podcast.mp3'));
       BLOB=b;return b;
     }catch(e){}
   }
-  throw new Error('indirilemedi');
+  throw new Error('download failed');
 }
 
 /* ── .srt / .vtt ── */
@@ -456,7 +460,7 @@ function parseSub(txt){
   return out;
 }
 
-/* ═══ görüntü: satırlar → kelimeler (kelime zamanı = satır içinde harf sayısına göre tahmin) ═══ */
+/* ═══ display: lines → words (word time = estimated from letter count inside the line) ═══ */
 function build(){
   W=[]; let h='';
   SEGS.forEach((s,k)=>{
@@ -475,12 +479,12 @@ function build(){
     });
     h+='</div></div>';
   });
-  $('#out').innerHTML=h||'<div class="emp">Henüz transkript yok.</div>';
+  $('#out').innerHTML=h||'<div class="emp">No transcript yet.</div>';
   ELS=[...document.querySelectorAll('#out .w')]; CUR=-1; CURK=-1; upd();
 }
 const segEl=k=>document.querySelector(`.ln[data-k="${k}"]`);
 
-/* ═══ oynatıcı ═══ */
+/* ═══ player ═══ */
 function find(ct){let lo=0,hi=W.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(W[m].t0<=ct){r=m;lo=m+1}else hi=m-1}return r}
 function upd(){
   if(!W.length)return;
@@ -511,11 +515,11 @@ function hiz(){let i=HZ.indexOf(A.playbackRate);i=(i+1)%HZ.length;A.playbackRate
 function syncGit(auto){
   if(!auto){FOLLOW=true;$('#sy').classList.add('on')}
   const el=segEl(CURK),c=$('#out');
-  if(!el){if(!auto)toast('Ses başlayınca satırı takip edecek');return}
+  if(!el){if(!auto)toast('It will follow the line once the audio starts');return}
   const cr=c.getBoundingClientRect(),r=el.getBoundingClientRect();
   c.scrollBy({top:r.top-cr.top-c.clientHeight*.3,behavior:'smooth'});
 }
-/* transkrite dokunulunca takip durur; tekrar “Takip”e basınca başlar */
+/* touching the transcript stops following; pressing “Follow” again starts it */
 ['touchstart','mousedown','wheel'].forEach(ev=>addEventListener(ev,e=>{
   if(!FOLLOW)return;
   if(e.target.closest&&e.target.closest('#dk'))return;
@@ -526,22 +530,22 @@ function dongu(){
   if(LOOP){
     const i=Math.max(0,find(A.currentTime-OFF)); if(!W[i]){LOOP=false;$('#lp').classList.remove('on');return}
     const k=W[i].k, ws=W.filter(x=>x.k===k);
-    LS0=ws[0].t0+OFF-.15; LE0=ws[ws.length-1].t1+OFF+.25; toast('Bu satır tekrarlanıyor');
+    LS0=ws[0].t0+OFF-.15; LE0=ws[ws.length-1].t1+OFF+.25; toast('This line is repeating');
   }
 }
 function ofs(d){OFF=Math.round((OFF+d)*10)/10;$('#ov').value=OFF.toFixed(1);CUR=-1;upd();save()}
 function ofsSet(v){OFF=Math.max(-30,Math.min(30,Math.round((+v||0)*100)/100));$('#ov').value=OFF;CUR=-1;upd();save()}
 
-/* ═══ seçim ═══
-   Seçim KAPALI: kelimeye / saate dokun → oradan çalmaya başlar.
-   Seçim AÇIK: 1 dokunuş = kelime · aynı kelimeye 2 dokunuş = cümle başlangıcı, sonra bitiş kelimesine dokun.
-   Seçim yapınca ses durur. Dokunmak Gemini’ye istek göndermez. */
+/* ═══ selection ═══
+   Select OFF: tap a word / timestamp → playback starts from there.
+   Select ON: 1 tap = word · double-tap the same word = sentence start, then tap the end word.
+   Selecting pauses the audio. Tapping does not send a request to Gemini. */
 const SEL={s:-1,e:-1}; let MOD=false,RM=false,ANC=-1,LAST={i:-1,t:0},ORIG='',rq=0;
 const secili=()=>(($('#ps').value)||'').trim()||ORIG;
 const rangeText=(a,z)=>W.slice(a,z+1).map(x=>x.w).join(' ');
 function toggleMod(){
   MOD=!MOD;$('#tg').classList.toggle('on',MOD);
-  if(!MOD)kapat(); else toast('Seçim açık · kelimeye dokun · 2 kez dokun = cümle başlangıcı, sonra bitiş kelimesi');
+  if(!MOD)kapat(); else toast('Select is on · tap a word · double-tap = sentence start, then tap the end word');
 }
 $('#out').addEventListener('click',e=>{
   const ts=e.target.closest('.ts');
@@ -570,7 +574,7 @@ function panel(){
   $('#pn').classList.add('on');$('#wrap').classList.add('pn');
   gorunur();
 }
-/* seçilen kelime panelin arkasında kalmasın: transkritin üst kısmına kaydır */
+/* keep the selected word from hiding behind the panel: scroll it to the upper part of the transcript */
 function gorunur(){
   const el=ELS[SEL.s]; if(!el)return;
   requestAnimationFrame(()=>{
@@ -584,36 +588,38 @@ function kapat(){
   rq++;SEL.s=SEL.e=-1;RM=false;ANC=-1;LAST={i:-1,t:0};ORIG='';paint();
   $('#pn').classList.remove('on');$('#wrap').classList.remove('pn');
 }
-function baglam(){ /* seçimin geçtiği cümle(ler) */
+function baglam(){ /* the sentence(s) the selection is in */
   let a=SEL.s,z=SEL.e;
   while(a>0&&!W[a-1].end)a--;
   while(z<W.length-1&&!W[z].end)z++;
   if(z-a>60){a=Math.max(a,SEL.s-30);z=Math.min(z,SEL.e+30)}
   return rangeText(a,z);
 }
-const cevre=()=>rangeText(Math.max(0,SEL.s-50),Math.min(W.length-1,SEL.e+50)); /* önce/sonra konuşulanlar */
+const cevre=()=>rangeText(Math.max(0,SEL.s-50),Math.min(W.length-1,SEL.e+50)); /* what is said before / after */
+/* AI answer cache (the language is part of the key) */
+const cKey=(kind,sent,sel)=>HL()+'|'+kind+'|'+sent+'|'+sel;
 function plan(){
   rq++;
-  if(RM){$('#pb').innerHTML='<div class="mini">📍 Başlangıç seçildi. Şimdi cümlenin bitiş kelimesine dokun.</div>';return}
-  const c=ls('pai1',{})['m|'+baglam()+'|'+secili()];
-  if(c)yaz('m',c); else $('#pb').innerHTML='<div class="mini">Dokunmak istek göndermez. Yukarıdaki butonlara bas ya da Gemini’ye yaz.</div>';
+  if(RM){$('#pb').innerHTML='<div class="mini">📍 Start selected. Now tap the end word of the sentence.</div>';return}
+  const c=ls('pai2',{})[cKey('m',baglam(),secili())];
+  if(c)yaz('m',c); else $('#pb').innerHTML='<div class="mini">Tapping does not send a request. Press the buttons above or write to Gemini.</div>';
 }
 
-/* ── ➕ Rehbere ekle ── */
+/* ── ➕ Add to my words ── */
 let LASTM='',WL=[];
 async function ekle(k,m,e){
   k=(k||'').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'').replace(/\s+/g,' ').trim();
   m=(m||'').trim();
-  if(!k||!m)return toast('Kelime ve karşılık boş olamaz');
-  if(!window.fbAdd)return toast('Firebase henüz yüklenmedi, internet?');
+  if(!k||!m)return toast('Word and meaning cannot be empty');
+  if(!window.fbAdd)return toast('Firebase is not loaded yet, check your internet?');
   try{
     const r=await window.fbAdd(k,m,e||'');
-    toast(r==='var'?`‘${k}’ zaten kayıtlı`:`✓ ‘${k}’ → ${GRUP} grubuna eklendi`);
-  }catch(x){toast('Hata: '+x.message)}
+    toast(r==='var'?`‘${k}’ is already saved`:`✓ ‘${k}’ added to the ${GRUP} group`);
+  }catch(x){toast('Error: '+x.message)}
 }
 function ctxSent(){try{return SEL.s>=0?baglam():''}catch{return ''}}
 function eklem(){
-  const k=prompt('Rehbere eklenecek kelime / kalıp (istersen düzelt):',secili());
+  const k=prompt('Word / phrase to add to my words (edit if you like):',secili());
   if(k===null)return;
   ekle(k,LASTM,ctxSent());
 }
@@ -622,30 +628,30 @@ function eklel(i){const x=WL[i];if(x)ekle(x[0],x[1],ctxSent())}
 function yaz(kind,t,q){
   const el=$('#pb');
   if(kind==='m'){
-    const m=t.match(/^Anlam:\s*(.+)$/m),n=t.match(/^Not:\s*([\s\S]+)$/m);
+    const m=t.match(/^Meaning:\s*(.+)$/m),n=t.match(/^Note:\s*([\s\S]+)$/m);
     LASTM=m?m[1].trim():'';
-    el.innerHTML=m?`<div class="am">${esc(m[1])}</div>${n?`<div>${esc(n[1].trim())}</div>`:''}<button class="addm" onclick="eklem()">➕ Rehbere ekle (${esc(GRUP)} grubu)</button>`:esc(t);
+    el.innerHTML=m?`<div class="am">${esc(m[1])}</div>${n?`<div>${esc(n[1].trim())}</div>`:''}<button class="addm" onclick="eklem()">➕ Add to my words (${esc(GRUP)} group)</button>`:esc(t);
   }else if(kind==='w'){
     WL=[];
     el.innerHTML=t.split('\n').map(l=>{
       l=l.trim();if(!l)return '';
-      const c=l.match(/^Çeviri:\s*(.+)$/i);
-      if(c){WL.push([secili(),c[1].trim()]);return`<div class="tr">${esc(c[1])}<button class="add" onclick="eklel(${WL.length-1})" title="Tüm seçimi rehbere ekle">➕</button></div>`}
+      const c=l.match(/^Translation:\s*(.+)$/i);
+      if(c){WL.push([secili(),c[1].trim()]);return`<div class="tr">${esc(c[1])}<button class="add" onclick="eklel(${WL.length-1})" title="Add the whole selection to my words">➕</button></div>`}
       const k=l.indexOf('=');
-      if(k>0){const a=l.slice(0,k).trim(),b=l.slice(k+1).trim();WL.push([a,b]);return`<div class="wl"><b>${esc(a)}</b> = ${esc(b)}<button class="add" onclick="eklel(${WL.length-1})" title="Rehbere ekle">➕</button></div>`}
+      if(k>0){const a=l.slice(0,k).trim(),b=l.slice(k+1).trim();WL.push([a,b]);return`<div class="wl"><b>${esc(a)}</b> = ${esc(b)}<button class="add" onclick="eklel(${WL.length-1})" title="Add to my words">➕</button></div>`}
       return`<div class="wl">${esc(l)}</div>`;
     }).join('');
   }else el.innerHTML=`<div class="mini" style="margin:0 0 .4rem">❓ ${esc(q)}</div><div>${esc(t)}</div>`;
 }
-/* kind: m = anlamı · w = kelime kelime · q = kendi mesajım */
+/* kind: m = meaning · w = word by word · q = my own message */
 async function sor(kind){
-  if(SEL.s<0)return toast('Önce bir şey seç');
-  const sel=secili();if(!sel)return toast('Seçili metin boş');
-  const q=kind==='q'?($('#qi').value||'').trim():'';if(kind==='q'&&!q)return toast('Bir şey yaz');
-  const my=++rq,sent=baglam(),cache=ls('pai1',{}),ck=kind+'|'+sent+'|'+sel,cv=cevre();
+  if(SEL.s<0)return toast('Select something first');
+  const sel=secili();if(!sel)return toast('Selected text is empty');
+  const q=kind==='q'?($('#qi').value||'').trim():'';if(kind==='q'&&!q)return toast('Type something');
+  const my=++rq,sent=baglam(),cache=ls('pai2',{}),ck=cKey(kind,sent,sel),cv=cevre();
   if(kind!=='q'&&cache[ck]){yaz(kind,cache[ck]);return}
   $('#pb').textContent='⏳';
-  const n=sel.split(/\s+/).length;let prompt,max;
+  const n=sel.split(/\s+/).length,HLN=HN();let prompt,max;
   const head=`This is an automatic transcript of a spoken English podcast (it may contain small recognition errors).
 Surrounding transcript: """${cv}"""
 Sentence: "${sent}"
@@ -653,26 +659,26 @@ Selected part: "${sel}"`;
   if(kind==='m'){
     max=600;
     prompt=`${head}
-What does the selected part mean IN THIS SENTENCE? Answer in Turkish, plain text, exactly this format:
-Anlam: the Turkish meaning it has in this sentence (if the selected part is short: 1-5 words that would fit in the sentence; if it is a whole sentence or longer: a natural Turkish translation)
-Not: max 25 words in Turkish: if it is a phrasal verb, idiom, slang or abbreviation say so; if inflected, give the base form; if it has another common meaning that does NOT apply here, mention it briefly.
-Write in TURKISH.`;
+What does the selected part mean IN THIS SENTENCE? Answer in ${HLN}, plain text, exactly this format:
+Meaning: the ${HLN} meaning it has in this sentence (if the selected part is short: 1-5 words that would fit in the sentence; if it is a whole sentence or longer: a natural ${HLN} translation)
+Note: max 25 words in ${HLN}: if it is a phrasal verb, idiom, slang or abbreviation say so; if inflected, give the base form; if it has another common meaning that does NOT apply here, mention it briefly.
+Write in ${HLN}.`;
   }else if(kind==='w'){
     max=Math.min(2500,500+45*n);
     prompt=`${head}
-Go through the selected part from start to end and give the Turkish meaning of EACH word as it is used in this context. One line per word, exactly "word = Turkish meaning". Do not skip any word. If several words form a phrasal verb, idiom or fixed expression, put them together on ONE line (e.g. "give up = vazgeçmek"). Last line, exactly: "Çeviri: natural Turkish translation of the whole selected part".
-Plain text, no markdown. Write in TURKISH.`;
+Go through the selected part from start to end and give the ${HLN} meaning of EACH word as it is used in this context. One line per word, exactly "word = ${HLN} meaning". Do not skip any word. If several words form a phrasal verb, idiom or fixed expression, put them together on ONE line (e.g. "give up = ${HLN} meaning of the phrasal verb"). Last line, exactly: "Translation: natural ${HLN} translation of the whole selected part".
+Plain text, no markdown. Write in ${HLN}.`;
   }else{
     max=900;
     prompt=`${head}
-The listener asks (possibly in Turkish): "${q}"
-Answer in Turkish, plain text, no markdown, max 90 words. Answer about the selected part, using the sentence and surrounding transcript for context.`;
+The listener asks (possibly in ${HLN}): "${q}"
+Answer in ${HLN}, plain text, no markdown, max 90 words. Answer about the selected part, using the sentence and surrounding transcript for context.`;
   }
   try{
     const r=await gem(prompt,max);
-    if(kind!=='q'){cache[ck]=r;const ks=Object.keys(cache);if(ks.length>300)delete cache[ks[0]];st('pai1',cache)}
+    if(kind!=='q'){cache[ck]=r;const ks=Object.keys(cache);if(ks.length>300)delete cache[ks[0]];st('pai2',cache)}
     if(my===rq)yaz(kind,r,q);
-  }catch(e){if(my===rq)$('#pb').innerHTML=`<span style="color:var(--rd)">Hata: ${esc(e.message)}</span><br><button class="go" style="margin-top:.5rem" onclick="sor('${kind}')">Tekrar dene</button>`}
+  }catch(e){if(my===rq)$('#pb').innerHTML=`<span style="color:var(--rd)">Error: ${esc(e.message)}</span><br><button class="go" style="margin-top:.5rem" onclick="sor('${kind}')">Try again</button>`}
 }
 function sayS(){
   const t=secili();if(!t||!window.speechSynthesis)return;
@@ -680,7 +686,7 @@ function sayS(){
 }
 </script>
 
-<!-- Firebase: rehber.html ile aynı veritabanı; kelimeler 'sozler' koleksiyonuna eklenir -->
+<!-- Firebase: same database as the word-learning page; words are added to the 'sozler' collection -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
@@ -690,9 +696,10 @@ const db=getFirestore(initializeApp({
   messagingSenderId:"234991221431",appId:"1:234991221431:web:da04cfca423a00704cab32"}));
 window.fbAdd=async(kelime,karsiligi,ornek)=>{
   const id=kelime.replace(/[\/\\]/g,'|');
-  if(id==='.'||id==='..')throw new Error('Geçersiz kelime');
+  if(id==='.'||id==='..')throw new Error('Invalid word');
   const ref=doc(db,'sozler',id);
   if((await getDoc(ref)).exists())return 'var';
+  /* 'Örnek yok' is the "no example" value stored in the database, keep it as is */
   await setDoc(ref,{kelime,karsiligi,ornek_cumle:ornek||'Örnek yok',puan:0,bes_gecme:0,bes_ustunde_mi:false,yazilmali:false,qrup:window.GRUP_ADI||'Podcast'});
   return 'ok';
 };
